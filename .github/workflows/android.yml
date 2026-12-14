@@ -1,0 +1,34 @@
+name: Android
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'question_bank/**', 'scripts/**', '*.gradle.kts', 'gradle/**', 'gradle.properties', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android platform
+        run: sdkmanager 'platforms;android-37.2' 'build-tools;37.0.0'
+      - name: Unit tests and unsigned arm64 APK
+        run: bash gradlew :app:testDebugUnitTest :app:assembleRelease --console=plain --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-arm64
+          path: |
+            app/build/outputs/apk/release/app-release-unsigned.apk
+            app/build/test-results/testDebugUnitTest/TEST-*.xml
+          if-no-files-found: error
+          retention-days: 7
