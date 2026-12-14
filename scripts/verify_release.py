@@ -68,6 +68,8 @@ def check_originals(questions):
 def check_questions(questions):
     assert len(questions) == ORIGINAL_COUNT + ADDITIONS, f"Unexpected question count: {len(questions)}"
     assert len({q["id"] for q in questions}) == len(questions), "Duplicate question IDs"
+    assert len({q["question"].strip() for q in questions}) == len(questions), "Repeated prompts"
+    assert len({q["explanation"].strip() for q in questions}) == len(questions), "Repeated explanations"
     assert {q["grade"] for q in questions} == set(range(1, 7)), "Expected primary grades 1 through 6"
     boilerplate = ("对应的正确答案是", "由原判断题转换", "原问题的答案是")
     for q in questions:

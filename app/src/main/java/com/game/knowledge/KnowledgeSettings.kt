@@ -1,13 +1,18 @@
 package com.game.knowledge
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -86,9 +91,11 @@ private fun QuestionSettings(
     val topics = remember(pool,filter.domain) {
         pool.filter { it.domain == filter.domain }.groupingBy { it.topic }.eachCount().toSortedMap()
     }
+    val topicPanel = remember { BringIntoViewRequester() }
+    var revealTopics by remember { mutableStateOf(false) }
     StoryCard(Modifier.fillMaxWidth(),PaleMint) {
-        TitleLine("学习年级","课堂、闯关和对决共用。选几年级，就只出这个年级的题。")
-        FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp)) {
+        TitleLine("学习年级","课堂、闯关和对决只出所选年级的题。")
+        FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
             ((1..6).toList()+(-1)).forEach { grade ->
                 ScopeChoice(if (grade == -1) "小学全年级" else "${grade}年级", filter.grade == grade) {
                     if (grade != filter.grade) onFilter(QuestionFilter(grade))
@@ -96,32 +103,47 @@ private fun QuestionSettings(
             }
         }
         if (gradePool.any { it.extension }) {
+            val feedback=LocalKidFeedback.current
             SettingToggle("加入拓展题","少量课外见闻，关闭后只练基础题。",filter.includeExtension) {
+                feedback?.tap()
                 onFilter(filter.copy(includeExtension=it))
             }
         }
-        TitleLine("知识领域","先选领域，再挑感兴趣的主题。")
-        FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp)) {
+        TitleLine("知识领域","选定领域后，还可以挑选主题。")
+        FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
             ScopeChoice("全部（${pool.size}）",filter.domain=="全部") {
                 onFilter(filter.copy(domain="全部",topic="全部"))
             }
             subjects.forEach { (name, size) ->
                 ScopeChoice("$name（$size）",filter.domain==name) {
-                    if (name != filter.domain) onFilter(filter.copy(domain=name,topic="全部"))
+                    if (name != filter.domain) {
+                        revealTopics = true
+                        onFilter(filter.copy(domain=name,topic="全部"))
+                    }
                 }
             }
         }
         if (topics.size > 1) {
-            TitleLine("细分主题")
-            FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp)) {
-                ScopeChoice("全部",filter.topic=="全部") { onFilter(filter.copy(topic="全部")) }
-                topics.forEach { (name,size) ->
-                    ScopeChoice("$name（$size）",filter.topic==name) { onFilter(filter.copy(topic=name)) }
+            Column(Modifier.fillMaxWidth().bringIntoViewRequester(topicPanel).padding(bottom=4.dp),
+                verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                TitleLine("${filter.domain} · 细分主题")
+                FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                    ScopeChoice("全部",filter.topic=="全部") { onFilter(filter.copy(topic="全部")) }
+                    topics.forEach { (name,size) ->
+                        ScopeChoice("$name（$size）",filter.topic==name) { onFilter(filter.copy(topic=name)) }
+                    }
                 }
             }
         }
+        LaunchedEffect(filter.domain) {
+            if (revealTopics && topics.size>1) {
+                withFrameNanos { }
+                topicPanel.bringIntoView()
+            }
+            revealTopics = false
+        }
         TitleLine("每轮题数")
-        FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp)) {
+        FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
             listOf(5,10,20,30).forEach { n ->
                 ScopeChoice("${n}题",count==n) {onCount(n)}
             }
@@ -130,7 +152,7 @@ private fun QuestionSettings(
             else "共 ${available} 题，每轮抽 ${count} 题，优先出没见过的题。",
             color=Ink,fontSize=14.sp,fontWeight=FontWeight.Bold)
         if (filter.domain!="全部" || filter.includeExtension)
-            KidLink("恢复本年级全部基础题",{ onFilter(QuestionFilter(filter.grade)) })
+            KidLink("恢复当前年级范围的基础题",{ onFilter(QuestionFilter(filter.grade)) })
     }
 }
 
@@ -237,16 +259,16 @@ private fun InteractionSettings(
 
 @Composable
 private fun SettingToggle(title:String,desc:String,selected:Boolean,onChange:(Boolean)->Unit) {
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(15.dp))
+    Row(Modifier.fillMaxWidth().heightIn(min=48.dp).clip(RoundedCornerShape(15.dp))
             .background(Color.White.copy(alpha=.72f))
-            .clickable { onChange(!selected) }
+            .toggleable(value=selected,role=Role.Switch,onValueChange=onChange)
             .padding(horizontal=13.dp,vertical=12.dp),
         verticalAlignment=Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             PinyinText(title,color=Ink,fontSize=16.sp,fontWeight=FontWeight.Black)
             PinyinText(desc,color=Ink.copy(alpha=.72f),fontSize=12.sp)
         }
-        PinyinText(if(selected) "🟢 开" else "⚪ 关",color=Ink,
-            fontSize=14.sp,fontWeight=FontWeight.ExtraBold)
+        Switch(checked=selected,onCheckedChange=null,
+            colors=SwitchDefaults.colors(checkedTrackColor=Ink,checkedThumbColor=Color.White))
     }
 }

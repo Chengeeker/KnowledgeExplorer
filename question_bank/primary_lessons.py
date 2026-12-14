@@ -73,7 +73,7 @@ def add_lessons(rows):
             else:
                 n=a*b
                 q=f"{place}有{n*4}{unit}{item}，其中25%已经取走。取走的有多少{unit}？"
-                note=f"25%表示每100份中的25份，正好是四分之一。把{n*4}平均分成4份，其中一份是{n}。"
+                note=f"25%表示每100份中的25份，正好是四分之一。把{n*4}{unit}{item}平均分成4份，取走一份就是{n}{unit}。"
                 picture="fraction:1:4"
             lesson(code,g,math,"生活中的计算",q,n,nearby(n),note,picture)
 
@@ -90,7 +90,7 @@ def add_lessons(rows):
             line="、".join("□" if j==hole else str(x) for j,x in enumerate(seq))
             sign = "加" if seq[0]<seq[-1] else "减"
             lesson(f"step-{i}",g,math,"数列与规律",f"每次{sign}相同的数，{line}。方框里填几？",
-                   n,nearby(n),f"看相邻的两项，每次{sign}{step}。从{seq[hole-1]}再{sign}{step}，正好得到{n}。",
+                   n,nearby(n),f"从{seq[0]}到{seq[1]}，每次{sign}{step}。从{seq[hole-1]}再{sign}{step}，正好得到{n}。",
                    "steps:"+":".join(map(str,seq)))
 
     def clock(minutes):
@@ -191,7 +191,7 @@ def add_lessons(rows):
             if g==1:
                 ans=10-a
                 q=f"一份{thing}{a}元，付10元。应找回几元？"
-                note=f"从{a}数到10，还要加{ans}。付的10元分成货款{a}元和找回的{ans}元。"
+                note=f"从{a}数到10，还要加{ans}。付的10元分成买{thing}的{a}元和找回的{ans}元。"
                 fig=f"bar:{ans}:{a}"
             elif g==2:
                 ans=a+b
@@ -234,7 +234,7 @@ def add_lessons(rows):
             elif g==2:
                 ans=first+second+third
                 q=f"小文三次{sport}的记录是{first}、{second}、{third}次，合起来是多少次？"
-                note=f"三次都要算。先算前两次共{first+second}，再加最后的{third}，一共{ans}次。"
+                note=f"三次{sport}都要算。先算前两次{first}＋{second}＝{first+second}，再加最后的{third}，一共{ans}次。"
                 fig=f"chart:{first}:{second}:{third}"
             elif g==3:
                 ans=third-first
@@ -244,7 +244,7 @@ def add_lessons(rows):
             elif g==4:
                 ans=third*3-first-second
                 q=f"三天{sport}平均每天{third}次，前两天分别是{first}和{second}次，第三天多少次？"
-                note=f"总数等于平均数乘天数。{third}×3＝{third*3}，减去前两天的{first+second}，还剩{ans}次。"
+                note=f"三天{sport}总数为{third}×3＝{third*3}次。依次减去第一天的{first}次和第二天的{second}次，还剩{ans}次。"
                 fig=f"chart:{first}:{second}:{ans}"
             elif g==5:
                 ans=second
@@ -252,9 +252,10 @@ def add_lessons(rows):
                 note=f"把总时间分成每份{first}分钟，能分几份就是几天。{first*second}÷{first}＝{ans}。"
                 fig=""
             else:
+                second=8+i
                 ans=second
                 q=f"两人练{sport}的时间比为1∶2，共计{3*second}分钟，练得少的用了几分钟？"
-                note=f"两人的时间合起来有3份，其中1份是{3*second}÷3＝{second}分钟。"
+                note=f"两人练{sport}的时间合起来有3份，其中1份是{3*second}÷3＝{second}分钟。"
                 fig="fraction:1:3"
             lesson(f"sport-{i}",g,math,"运动记录",q,ans,nearby(ans),note,fig)
 
@@ -267,11 +268,11 @@ def add_lessons(rows):
             q=f"{place}门前的小旗从第一面起，按{'、'.join(block)}循环。第{pos}面是什么颜色？"
             if g<3:
                 chain=[block[j%k] for j in range(pos)]
-                note=f"数到第{k}面后，从第一种颜色重新开始。按顺序数，第{pos}面是{correct}色。"
+                note=f"{place}门前的旗子每{k}面排成一组。按{'、'.join(block)}的顺序重复，第{pos}面是{correct}色。"
             else:
                 chain=block
                 sets,left=divmod(pos-1,k)
-                note=f"每{k}面一组。跳过{sets}整组的{sets*k}面，再从组头数到第{left+1}面，得到{correct}色。"
+                note=f"{place}门前从{block[0]}旗开始，每{k}面一组。跳过{sets}整组的{sets*k}面，再从组头数到第{left+1}面，得到{correct}色。"
             lesson(f"repeat-{i}",g,math,"循环规律",q,correct,[c for c in colours if c!=correct],note,
                    "path:"+":".join(chain))
 
@@ -286,7 +287,7 @@ def add_lessons(rows):
             elif g==2:
                 ans=last-begin+1
                 q=f"去{place}的车从第{begin}站到第{last}站，每站都停。两头都算，共停靠几站？"
-                note=f"站号相差{last-begin}，表示有这么多段，还要把起点也算上，共{ans}站。"
+                note=f"第{begin}站到第{last}站共有{last-begin}段。算上起点和每一段的终点，共停{ans}站。"
                 fig="steps:"+":".join(map(str,range(begin,last+1)))
             elif g==3:
                 ans=(last-begin)*b
@@ -306,7 +307,7 @@ def add_lessons(rows):
             else:
                 ans=a*b
                 q=f"环绕{place}一周的步道长{a*b*5}米，每5米插一面旗，起点和终点重合，共插几面？"
-                note=f"绕一周共有{ans}段。最后一段的终点就是出发点，只需在每段的起点各插一面。"
+                note=f"绕{place}一周共有{a*b*5}÷5＝{ans}段。最后一段的终点就是出发点，只需在每段的起点各插一面。"
                 fig=""
             lesson(f"trip-{i}",g,math,"路程与间隔",q,ans,nearby(ans,step=100 if g==4 else 1),note,fig)
 
@@ -324,7 +325,7 @@ def add_lessons(rows):
             text,k=prompts[g]
             note=[f"{x}早于{y}，{y}又早于{z}。{w}最后到，所以最先到的是{x}。",
                   f"把每个“后面”连起来，{x}在前，接下来是{y}，再往后才是{z}和{w}。",
-                  f"两头分别是{x}和{w}。中间两人里{z}来得晚，所以紧挨着最后一人的是{z}。",
+                  f"到{place}的第一人是{x}，最后一人是{w}。中间两人里{z}比{y}来得晚，所以紧挨着最后一人的是{z}。",
                   f"{x}在{y}前，{z}紧跟{y}。{w}不能在前两人前面，也不能插到紧跟的两人中间，只能排最后。"][g-3]
             lesson(f"order-{i}",g,math,"推理与排序",text,names[k],[v for v in names if v!=names[k]],note,"path:"+":".join(names))
 
@@ -337,7 +338,7 @@ def add_lessons(rows):
             if g==3:
                 text=f"游览车的到站表为{listing}。{clock(times[k])}到哪一站？"
                 answer=route[k]
-                note=f"先找到{clock(times[k])}，和这个时刻写在一起的是{answer}。读表时把地点和时间一一对应。"
+                note=f"这趟车从{route[0]}出发。找到第{k+1}个时间{clock(times[k])}，和它写在一起的是{answer}。读表时把地点和时间一一对应。"
             elif g==4:
                 text=f"参观顺序为{listing}。{route[k]}安排在几点？"
                 answer=clock(times[k])
@@ -416,10 +417,10 @@ def add_lessons(rows):
             what=["这件事发生在什么时候","谁在等人","等候的地点在哪里","句中的人正在做什么"][g-3]
             idx=g-3
             text=f"“{roles[0]}，{x}{roles[2]}{roles[3]}。”{what}？"
-            note=[f"圈出表示时间的词，“{roles[0]}”既写了星期几，也写了这一天的哪个时段。",
-                  f"“等”前面说的是{x}，后面的{y}是被等的人。可以先把地点遮起来读一读。",
+            note=[f"读到“{x}在{place}门口”前，先圈出“{roles[0]}”。它既写了星期几，也写了这一天的哪个时段。",
+                  f"遮住“{roles[2]}”再读一遍，“{x}等{y}”。在等人的是{x}，被等的人是{y}。",
                   f"“{roles[2]}”告诉我们等候的地点，前面的{roles[0]}说的是时间。",
-                  f"去掉时间和地点，句子可以读成“{x}等{y}”。这里写的动作是“{roles[3]}”。"][idx]
+                  f"去掉“{roles[0]}”和“{roles[2]}”，句子可以读成“{x}等{y}”。这里写的动作是“{roles[3]}”。"][idx]
             opts=[roles[0],roles[1],place+"门口",roles[3]]
             if idx==1:
                 opts=[x,y,z,w]
@@ -471,6 +472,8 @@ def finish_lessons(output):
             q["topic"]="天气与观察"
         if q["id"].startswith("GK6-") and 1181 <= int(q["id"][4:]) <= 1186:
             q["topic"]="图形与测量"
+        if q["id"] in {"GK6-1178","GK6-1179","GK6-1180","GK6-1187","GK6-1188","GK6-1189"}:
+            q["topic"]="比、分数与百分数"
         if q["topic"]=="化学与物理基础":
             q["topic"]="身边的物质与变化"
 
@@ -481,7 +484,7 @@ def finish_lessons(output):
 
 
 def validate(rows):
-    for field in ("id","question"):
+    for field in ("id","question","explanation"):
         repeated = [k for k,c in Counter(q[field].strip() for q in rows).items() if c>1]
         if repeated:
             raise ValueError(f"Duplicate {field}: {repeated[:5]}")
