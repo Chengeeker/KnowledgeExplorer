@@ -20,7 +20,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlin.random.Random
 
 internal object DuelSeatLayout {
@@ -47,11 +52,48 @@ internal object DuelRaceNotice {
 
 private data class DuelFeedback(val selected:String,val correct:Boolean)
 
+/** Only active play counts towards either player's time or scheduled turns. */
+internal class DuelClock(private val timeMs: () -> Long) {
+    private val playing = MutableStateFlow(false)
+    private var accumulated = 0L
+    private var start = 0L
+    val active get() = playing.value
+    fun now():Long = accumulated + if (active) timeMs() - start else 0L
+
+    fun setRunning(value:Boolean) {
+        if (active == value) return
+        if (value) start = timeMs() else accumulated = now()
+        playing.value = value
+    }
+
+    suspend fun waitFor(duration:Long) {
+        val target = now() + duration
+        while (true) {
+            playing.first { it }
+            val remaining = target - now()
+            if (remaining <= 0L) return
+            delay(remaining)
+        }
+    }
+}
+
 @Composable
 fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
-               aiLevel:Int,onBack:()->Unit,onAgain:()->Unit,onHome:()->Unit,
+               aiLevel:Int,paused:Boolean,onBack:()->Unit,onAgain:()->Unit,onHome:()->Unit,
                onCompleted:()->Unit) {
     if(questions.isEmpty()) return
+    val clock = remember(questions) { DuelClock(SystemClock::elapsedRealtime) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(clock,lifecycle,paused) {
+        val observer = LifecycleEventObserver { owner, _ ->
+            clock.setRunning(!paused && owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+        }
+        lifecycle.addObserver(observer)
+        onDispose {
+            lifecycle.removeObserver(observer)
+            clock.setRunning(false)
+        }
+    }
     val activity=LocalContext.current as? Activity
     val feedback=LocalKidFeedback.current
     DisposableEffect(activity,vsAi) {
@@ -68,8 +110,8 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
     var rightScore by remember(questions) {mutableIntStateOf(0)}
     var leftTime by remember(questions) {mutableLongStateOf(0L)}
     var rightTime by remember(questions) {mutableLongStateOf(0L)}
-    var leftStarted by remember(questions) {mutableLongStateOf(SystemClock.elapsedRealtime())}
-    var rightStarted by remember(questions) {mutableLongStateOf(SystemClock.elapsedRealtime())}
+    var leftStarted by remember(questions) {mutableLongStateOf(clock.now())}
+    var rightStarted by remember(questions) {mutableLongStateOf(clock.now())}
     var leftFeedback by remember(questions) {mutableStateOf<DuelFeedback?>(null)}
     var rightFeedback by remember(questions) {mutableStateOf<DuelFeedback?>(null)}
     var wrongLeft by remember(questions) {mutableStateOf(false)}
@@ -79,7 +121,7 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
     val rightQ=questions.getOrNull(if(speed) raceIndex else rightIndex)
 
     fun submit(side:Int,answer:String) {
-        if(finished || (speed && raceWinner>=0)) return
+        if(!clock.active || finished || (speed && raceWinner>=0)) return
         val q=if(side==0) leftQ else rightQ
         if(q==null) return
         if(speed && (if(side==0) wrongLeft else wrongRight)) return
@@ -88,7 +130,7 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
         if(!vsAi || side==0) {
             if(correct) feedback?.success() else feedback?.error()
         }
-        val duration=(SystemClock.elapsedRealtime()-(if(side==0) leftStarted else rightStarted))
+        val duration=(clock.now()-(if(side==0) leftStarted else rightStarted))
             .coerceAtLeast(0L)
         if(speed) {
             if(!correct) {
@@ -121,14 +163,14 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
     // Wrong speed answers briefly lock only the player who made the mistake.
     LaunchedEffect(wrongLeft,raceIndex) {
         if(wrongLeft) {
-            delay(850)
+            clock.waitFor(850)
             wrongLeft=false
             if(raceWinner<0) leftFeedback=null
         }
     }
     LaunchedEffect(wrongRight,raceIndex) {
         if(wrongRight) {
-            delay(850)
+            clock.waitFor(850)
             wrongRight=false
             if(raceWinner<0) rightFeedback=null
         }
@@ -136,24 +178,24 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
     // Accuracy: players advance independently, without forcing the other player forward.
     LaunchedEffect(leftFeedback,leftIndex,speed) {
         if(!speed && leftFeedback!=null) {
-            delay(1300)
+            clock.waitFor(1300)
             leftIndex++
             leftFeedback=null
-            leftStarted=SystemClock.elapsedRealtime()
+            leftStarted=clock.now()
         }
     }
     LaunchedEffect(rightFeedback,rightIndex,speed) {
         if(!speed && rightFeedback!=null) {
-            delay(1300)
+            clock.waitFor(1300)
             rightIndex++
             rightFeedback=null
-            rightStarted=SystemClock.elapsedRealtime()
+            rightStarted=clock.now()
         }
     }
     LaunchedEffect(raceWinner,raceIndex,speed) {
         if(speed && raceWinner>=0) {
             // Give both players enough time to read the successful-buzz notice.
-            delay(DuelRaceNotice.SUCCESS_DISPLAY_MS)
+            clock.waitFor(DuelRaceNotice.SUCCESS_DISPLAY_MS)
             if(raceIndex+1>=questions.size) done=true
             else {
                 raceIndex++
@@ -162,7 +204,7 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
                 rightFeedback=null
                 wrongLeft=false
                 wrongRight=false
-                val now=SystemClock.elapsedRealtime()
+                val now=clock.now()
                 leftStarted=now
                 rightStarted=now
             }
@@ -179,7 +221,7 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
     // Each question receives a fresh fixed-range randomized response delay.
     LaunchedEffect(aiIndex,vsAi,aiLevel,speed,questions) {
         if(vsAi && !finished && rightQ!=null) {
-            delay(DuelRules.reactionMs(aiLevel))
+            clock.waitFor(DuelRules.reactionMs(aiLevel))
             questions.getOrNull(aiIndex)?.let { submitCurrentAi(it.answer) }
         }
     }
@@ -221,7 +263,7 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
                                 BoxWithConstraints(Modifier.fillMaxSize()) {
                                     val availablePaneHeight=maxHeight
                                     Column(Modifier.fillMaxSize()
-                                        .verticalScroll(rememberScrollState())){
+                                        .verticalScroll(key(leftQ.id) { rememberScrollState() })){
                                         DuelQuestion(leftQ,"🔵 你的题目",leftFeedback,reveal,
                                             speed && (raceWinner>=0||wrongLeft) ||
                                                 !speed && leftFeedback!=null,
@@ -243,7 +285,7 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
                                 horizontalAlignment=Alignment.CenterHorizontally) {
                                 PinyinText("🤖 AI 对手",fontSize=27.sp,color=Ink,
                                     fontWeight=FontWeight.Black)
-                                PinyinText(listOf("简单","中等","困难","噩梦")[aiLevel.coerceIn(0,3)],
+                                PinyinText(DuelRules.speedLabels[aiLevel.coerceIn(0,3)],
                                     fontSize=21.sp,color=Sea,fontWeight=FontWeight.Bold)
                                 PinyinText("🔵 $leftScore : $rightScore 🤖",
                                     fontSize=29.sp,color=Ink,fontWeight=FontWeight.Black)
@@ -259,7 +301,7 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
                     }
                 }
             } else {
-        Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState())
+        Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(key(leftQ?.id) { rememberScrollState() })
             .padding(15.dp),horizontalAlignment=Alignment.CenterHorizontally,
             verticalArrangement=Arrangement.spacedBy(12.dp)) {
             TopLine("🤖 AI 知识对决",onBack,"🔵 $leftScore : $rightScore 🤖",vibrateOnBack=false)
@@ -278,7 +320,7 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
                     Modifier.fillMaxWidth(),false,{ submit(0,it) })
             } else PinyinText("✅ 你已完成，等待 AI……",color=Ink,fontSize=21.sp)
             StoryCard(Modifier.fillMaxWidth(),SoftBlue) {
-                PinyinText("🤖 AI · ${listOf("简单","中等","困难","噩梦")[aiLevel.coerceIn(0,3)]}",
+                PinyinText("🤖 AI · ${DuelRules.speedLabels[aiLevel.coerceIn(0,3)]}",
                     fontSize=16.sp,fontWeight=FontWeight.Black,color=Ink)
                 val mayReveal=if(speed) raceWinner>=0 else
                     rightFeedback!=null && (leftIndex>rightIndex ||
@@ -389,7 +431,7 @@ private fun RotatedSeat(q:KnowledgeQuestion?,side:Int,total:Int,
                     BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)){
                         val availablePaneHeight=maxHeight
                         Column(Modifier.fillMaxSize()
-                            .verticalScroll(rememberScrollState())){
+                            .verticalScroll(key(q.id) { rememberScrollState() })){
                             DuelQuestion(q,"第 ${index+1}/$total 题",
                                 feedback,reveal,disabled,
                                 Modifier.fillMaxWidth().heightIn(min=availablePaneHeight),
@@ -398,7 +440,7 @@ private fun RotatedSeat(q:KnowledgeQuestion?,side:Int,total:Int,
                     }
                 } else {
                     Column(Modifier.fillMaxWidth().weight(1f)
-                        .verticalScroll(rememberScrollState())){
+                        .verticalScroll(key(q.id) { rememberScrollState() })){
                         DuelQuestion(q,"第 ${index+1}/$total 题",
                             feedback,reveal,disabled,Modifier.fillMaxWidth(),true,onAnswer)
                     }

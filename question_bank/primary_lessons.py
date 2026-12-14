@@ -89,8 +89,10 @@ def add_lessons(rows):
             n=seq[hole]
             line="、".join("□" if j==hole else str(x) for j,x in enumerate(seq))
             sign = "加" if seq[0]<seq[-1] else "减"
+            # Show the rule with two adjacent clues that the child can see.
+            left,right = seq[-2:] if hole < 2 else seq[:2]
             lesson(f"step-{i}",g,math,"数列与规律",f"每次{sign}相同的数，{line}。方框里填几？",
-                   n,nearby(n),f"从{seq[0]}到{seq[1]}，每次{sign}{step}。从{seq[hole-1]}再{sign}{step}，正好得到{n}。",
+                   n,nearby(n),f"从{left}到{right}，每次{sign}{step}。从{seq[hole-1]}再{sign}{step}，正好得到{n}。",
                    "steps:"+":".join(map(str,seq)))
 
     def clock(minutes):
@@ -150,7 +152,7 @@ def add_lessons(rows):
             path = [days[(today+(j if forward else -j))%7] for j in range(abs(delta)%7+1)]
             weeks,tail=divmod(offset,7)
             note = (f"每7天又回到同一个星期几。{offset}天里有{weeks}整周，还剩{tail}天。" if weeks else
-                    "今天不算作第1天。从今天所在的格子开始数。")
+                    "今天不算，明天才是第1天。")
             note += f"从{days[today]}往{'后' if forward else '前'}数{tail}天，是{days[target]}。"
             if not tail:
                 note=f"{offset}天正好是{weeks}整周。相隔整周，星期不变，还是{days[today]}。"
@@ -233,13 +235,13 @@ def add_lessons(rows):
                 fig=f"dots:{first}:{second}"
             elif g==2:
                 ans=first+second+third
-                q=f"小文三次{sport}的记录是{first}、{second}、{third}次，合起来是多少次？"
-                note=f"三次{sport}都要算。先算前两次{first}＋{second}＝{first+second}，再加最后的{third}，一共{ans}次。"
+                q=f"小文连续三天{sport}，每天的次数分别是{first}、{second}、{third}。三天一共多少次？"
+                note=f"先算前两天的{sport}次数，{first}＋{second}＝{first+second}。再加上第三天的{third}次，三天共{ans}次。"
                 fig=f"chart:{first}:{second}:{third}"
             elif g==3:
                 ans=third-first
                 q=f"连续三天{sport}的记录是{first}、{second}、{third}次。最多与最少相差几次？"
-                note=f"最高的柱子表示{third}次，最矮的表示{first}次。相差{third}－{first}＝{ans}次。"
+                note=f"最长的横条表示{third}次，最短的表示{first}次。相差{third}－{first}＝{ans}次。"
                 fig=f"chart:{first}:{second}:{third}"
             elif g==4:
                 ans=third*3-first-second
@@ -350,7 +352,7 @@ def add_lessons(rows):
                 note=f"按时刻从早到晚排列，{clock(times[k-1])}到{route[k-1]}之后，下一站是{clock(times[k])}到{route[k]}。"
             else:
                 k=i%3
-                text=f"校车到站表为{listing}。{clock(times[k]+1)}时校车已过了哪一站，尚未到下一站？"
+                text=f"校车按表行驶，依次到达{listing}。到{clock(times[k]+1)}为止，最近到过的是哪一站？"
                 answer=route[k]
                 note=f"{clock(times[k]+1)}在{clock(times[k])}和{clock(times[k+1])}之间，刚经过{route[k]}，还没到{route[k+1]}。"
             opts=list(map(clock,times)) if g==4 else route
@@ -515,5 +517,18 @@ def validate(rows):
                 assert 0<vals[0]<=vals[1]
             if key=="clock":
                 assert 0<=vals[0]<vals[1]<1440
+            if key=="chart":
+                # LessonExplanation labels each bar as day 1, 2, 3.
+                assert len(vals)==3 and "三天" in q["question"],q["id"]
+                if q.get("family")=="sport":
+                    expected={2:sum(vals),3:max(vals)-min(vals),4:vals[-1]}
+                    assert int(q["answer"])==expected[q["grade"]],q["id"]
+            if q.get("family")=="step":
+                assert key=="steps" and len(set(b-a for a,b in zip(vals,vals[1:])))==1,q["id"]
+                hole=vals.index(int(q["answer"]))
+                shown=["□" if i==hole else str(n) for i,n in enumerate(vals)]
+                assert "、".join(shown) in q["question"],q["id"]
+                assert any(note.startswith(f"从{a}到{b}，") for a,b in zip(shown,shown[1:])
+                           if "□" not in (a,b)),q["id"]
     print("PRIMARY_LESSONS_OK",len(rows),"illustrated",sum(bool(q.get("diagram")) for q in rows),
           "extra",sum(bool(q.get("extension")) for q in rows))

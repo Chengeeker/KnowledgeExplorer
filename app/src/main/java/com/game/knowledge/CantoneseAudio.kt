@@ -8,6 +8,7 @@ import android.media.PlaybackParams
 import android.media.audiofx.LoudnessEnhancer
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.io.File
 
@@ -28,6 +29,8 @@ class CantoneseSpeaker(context:Context) {
     private var loudness:LoudnessEnhancer?=null
     private var closed=false
     private var playbackEpoch=0L
+    var playbackFailed by mutableStateOf(false)
+        private set
     var onSpeakingChanged:((Boolean)->Unit)?=null
     init {
         system.onSpeakingChanged={ speaking -> onSpeakingChanged?.invoke(speaking) }
@@ -81,12 +84,13 @@ class CantoneseSpeaker(context:Context) {
             val epoch=playbackEpoch
             http.generate(clean,slow) {file->
                 if(closed || epoch!=playbackEpoch)return@generate
-                if(file!=null)playFile(file)
-                else if(system.ready)system.speak(clean,slow,volumePercent)
+                if(file==null || !playFile(file)) {
+                    playbackFailed=!(system.ready && system.speak(clean,slow,volumePercent))
+                }
             }
             return true
         }
-        return system.speak(clean,slow,volumePercent)
+        return system.speak(clean,slow,volumePercent).also { playbackFailed=!it }
     }
     fun previewOnline(text:String,slow:Boolean=false) {
         if(closed || !http.available || text.isBlank()) return
@@ -99,7 +103,7 @@ class CantoneseSpeaker(context:Context) {
     fun speak(word:CantoneseWord,slow:Boolean=false,phrase:String?=null):Boolean {
         if(closed) return false
         val sample=sampleFile(word.id)
-        if(sample.isFile) return playFile(sample,slow)
+        if(sample.isFile) return playFile(sample,slow).also { playbackFailed=!it }
         val text=phrase ?: word.traditional
         return speakText(text,slow)
     }
@@ -112,8 +116,14 @@ class CantoneseSpeaker(context:Context) {
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                     .setUsage(AudioAttributes.USAGE_MEDIA).build())
                 setDataSource(file.absolutePath)
-                setOnCompletionListener { stop() }
-                setOnErrorListener { _,_,_ -> stop();true }
+                setOnCompletionListener { completed-> if(player===completed)stop() }
+                setOnErrorListener { failed,_,_->
+                    if(player===failed) {
+                        stop()
+                        playbackFailed=true
+                    }
+                    true
+                }
                 prepare()
                 if(slow) runCatching { playbackParams=PlaybackParams().setSpeed(.8f) }
                 player=this
@@ -125,6 +135,8 @@ class CantoneseSpeaker(context:Context) {
         }.getOrElse {stop();false}
     }
     fun stop() {
+        http.detach()
+        playbackFailed=false
         system.stop()
         playbackEpoch++
         val effect=loudness

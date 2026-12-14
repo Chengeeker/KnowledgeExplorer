@@ -15,6 +15,7 @@ import java.util.Locale
 import java.util.concurrent.Executors
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.Call
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -154,7 +155,51 @@ private class LegadoArithmetic(private val expression:String) {
     }
 }
 
+// Submissions and delivery run on the main thread. Only the network call crosses
+// threads. Repeated taps on the same line share one request and the newest listener.
+internal class CantoneseSpeechRequests {
+    class Job(val key:String,var deliver:((File?)->Unit)?) {
+        @Volatile private var call:Call?=null
+        @Volatile var cancelled=false
+            private set
+        fun bind(request:Call) {
+            call=request
+            if(cancelled)request.cancel()
+        }
+        fun cancel() {
+            cancelled=true
+            call?.cancel()
+        }
+    }
+
+    private var active:Job?=null
+
+    fun submit(key:String,deliver:(File?)->Unit):Job? {
+        val old=active
+        if(old!=null && old.key==key) {
+            old.deliver=deliver
+            return null
+        }
+        cancel()
+        return Job(key,deliver).also {active=it}
+    }
+
+    fun detach():Job?=active?.also {it.deliver=null}
+
+    fun finish(job:Job):Boolean {
+        if(active!==job)return false
+        active=null
+        return true
+    }
+
+    fun cancel() {
+        active?.cancel()
+        active=null
+    }
+}
+
 internal class CantoneseHttpTts(private val app:Context) {
+    private val requests=CantoneseSpeechRequests()
     private val prefs=app.getSharedPreferences("cantonese_http_tts",Context.MODE_PRIVATE)
     private val worker=Executors.newSingleThreadExecutor()
     private val main=Handler(Looper.getMainLooper())
@@ -219,6 +264,7 @@ internal class CantoneseHttpTts(private val app:Context) {
         }
     }
     fun toggle(value:Boolean) {
+        if(!value)cancelPending()
         enabled=value
         prefs.edit().putBoolean("enabled",value).apply()
     }
@@ -237,16 +283,42 @@ internal class CantoneseHttpTts(private val app:Context) {
         return listOf("mp3","wav","ogg","aac").map{File(cache,base+"."+it)}
             .firstOrNull{it.isFile && it.length()>100}
     }
+    // stop() is also called just before speaking. Give the new tap the rest of
+    // this main-thread turn to reclaim an identical request before cancelling it.
+    fun detach() {
+        val job=requests.detach() ?: return
+        main.post {
+            if(job.deliver==null && requests.finish(job)) {
+                job.cancel()
+                busy=false
+                status="已停止语音请求"
+            }
+        }
+    }
+
+    private fun cancelPending() {
+        requests.cancel()
+        if(busy)status="已停止语音请求"
+        busy=false
+    }
+
     fun generate(text:String,slow:Boolean,onResult:(File?)->Unit) {
         val rule=selected
         if(!enabled || rule==null){onResult(null);return}
-        cached(text,slow)?.let{onResult(it);return}
-        if(busy){status="上一次语音尚在生成";onResult(null);return}
+        cached(text,slow)?.let{
+            cancelPending()
+            status="音频已就绪："+rule.name
+            onResult(it)
+            return
+        }
+        val job=requests.submit(key(rule,text,slow),onResult) ?: return
         busy=true
         status="正在请求 "+rule.name
         worker.execute{
-            val result=runCatching{fetch(rule,text,slow)}
+            if(job.cancelled)return@execute
+            val result=runCatching{fetch(rule,text,slow,job)}
             main.post{
+                if(!requests.finish(job))return@post
                 busy=false
                 val file=result.getOrNull()
                 status=if(file!=null)"音频已就绪："+rule.name
@@ -256,11 +328,11 @@ internal class CantoneseHttpTts(private val app:Context) {
                             repeat(6){if(cause.cause!=null && cause.cause!==cause)cause=cause.cause!!}
                             cause.javaClass.simpleName+": "+(cause.message ?: "未知错误")
                         } ?: "未知错误").take(240)
-                onResult(file)
+                job.deliver?.invoke(file)
             }
         }
     }
-    private fun fetch(rule:LegadoHttpVoice,text:String,slow:Boolean):File {
+    private fun fetch(rule:LegadoHttpVoice,text:String,slow:Boolean,job:CantoneseSpeechRequests.Job):File {
         if(rule.requiresLogin)error("需要登录鉴权：请改为带有效凭据的 HTTP 规则")
         val options=LegadoTtsRequestCompiler.compile(rule.url,text,0)
         val url=options.url.toHttpUrl().newBuilder()
@@ -288,7 +360,9 @@ internal class CantoneseHttpTts(private val app:Context) {
                 else "application/x-www-form-urlencoded; charset=utf-8"
             builder.post(options.body.toRequestBody(mime.toMediaTypeOrNull()))
         } else builder.get()
-        return client.newCall(builder.build()).execute().use {response->
+        val call=client.newCall(builder.build())
+        job.bind(call)
+        return call.execute().use {response->
             if(!response.isSuccessful)error("HTTP "+response.code+
                 " / "+(response.header("Content-Type") ?: "未知响应类型"))
             val contentLength=response.body?.contentLength() ?: -1
@@ -321,7 +395,8 @@ internal class CantoneseHttpTts(private val app:Context) {
                 mime.startsWith("audio/aac") ->"aac"
                 else->error("返回的不是可识别音频，Content-Type: "+mime.take(70))
             }
-            val file=File(cache,key(rule,text,slow)+"."+format)
+            check(!job.cancelled)
+            val file=File(cache,job.key+"."+format)
             val temporary=File(cache,file.name+".part")
             try {
                 temporary.writeBytes(payload)
@@ -339,5 +414,5 @@ internal class CantoneseHttpTts(private val app:Context) {
             if(total>64_000_000L)it.delete()
         }
     }
-    fun close(){client.dispatcher.cancelAll();worker.shutdownNow()}
+    fun close(){cancelPending();client.dispatcher.cancelAll();worker.shutdownNow()}
 }

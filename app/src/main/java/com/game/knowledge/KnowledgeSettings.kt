@@ -192,7 +192,7 @@ private fun DuelSettings(
         if(withAi) {
             TitleLine("🤖 AI 反应速度","调整 AI 的答题反应时间，不代表题目更难。")
             FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp)) {
-                listOf("慢速","适中","快速","极速").forEachIndexed {i,s->
+                DuelRules.speedLabels.forEachIndexed {i,s->
                     SelectPill(s,aiLevel==i) {onAiLevel(i)}
                 }
             }

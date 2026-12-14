@@ -197,6 +197,25 @@ private fun MainModeTile(emoji:String,title:String,subtitle:String,
     }
 }
 
+// Standalone cards can refer to people, words or actions named only in the choices.
+// Generated exercises already include all of the clues in the question itself.
+internal class StudyPrompt(q:KnowledgeQuestion) {
+    val clues = if (q.family.isEmpty()) q.options.shuffled(kotlin.random.Random(q.id.hashCode()))
+        else emptyList()
+    val speech = if (clues.isEmpty()) q.question
+        else q.question + "请听四个选项。" + clues.joinToString("。")
+}
+
+@Composable
+internal fun StudyClues(prompt: StudyPrompt) {
+    if (prompt.clues.isEmpty()) return
+    Column(Modifier.fillMaxWidth(), verticalArrangement=Arrangement.spacedBy(5.dp)) {
+        prompt.clues.forEachIndexed { i, clue ->
+            PinyinText("${'A'+i}　$clue", fontSize=17.sp, lineHeight=24.sp, color=Ink)
+        }
+    }
+}
+
 @Composable
 fun StudyScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
                 autoRead:Boolean,onBack:()->Unit,onAgain:()->Unit,onPractice:()->Unit,onHome:()->Unit,
@@ -223,8 +242,9 @@ fun StudyScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
         thinkingClock=SystemClock.elapsedRealtime()
     }
     val waitSeconds=ExplanationGate.secondsRemaining(thinkingStartedAt,thinkingClock,ExplanationGate.STUDY_WAIT_MS)
+    val prompt=remember(q.id) { StudyPrompt(q) }
     LaunchedEffect(q.id,autoRead,narrator.ready) {
-        if(autoRead && narrator.ready) narrator.say(q.question)
+        if(autoRead && narrator.ready && !reveal) narrator.say(prompt.speech)
     }
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
         val tabletLandscape=ResponsiveWindowPolicy.tabletLandscape(maxWidth.value,maxHeight.value)
@@ -237,21 +257,23 @@ fun StudyScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
                 Row(Modifier.fillMaxWidth().weight(1f),
                     horizontalArrangement=Arrangement.spacedBy(17.dp)) {
                     EncyclopediaIllustration(q,Modifier.weight(.88f).fillMaxHeight())
-                    TabletStudyBody(q,reveal,narrator,thinkingStartedAt,waitSeconds,
-                        onReveal={journal?.opened(q.id);reveal=true},onNext={index++},
-                        onPrevious={index=(index-1).coerceAtLeast(0)},
-                        hasPrevious=index>0,modifier=Modifier.weight(1.12f).fillMaxHeight())
+                    key(q.id,reveal) {
+                        TabletStudyBody(q,prompt,reveal,narrator,thinkingStartedAt,waitSeconds,
+                            onReveal={journal?.opened(q.id);reveal=true},onNext={index++},
+                            onPrevious={index=(index-1).coerceAtLeast(0)},
+                            hasPrevious=index>0,modifier=Modifier.weight(1.12f).fillMaxHeight())
+                    }
                 }
             }
         } else {
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            Column(Modifier.fillMaxSize().verticalScroll(key(q.id) { rememberScrollState() })
                 .padding(horizontal=14.dp,vertical=12.dp),
                 verticalArrangement=Arrangement.spacedBy(13.dp)) {
                 TopLine("📖 科普小课堂",onBack,"${index+1}/${questions.size}",vibrateOnBack=false)
                 LinearProgressIndicator(progress={index.toFloat()/questions.size},
                     modifier=Modifier.fillMaxWidth(),color=Sea,trackColor=Color.White)
                 EncyclopediaIllustration(q,Modifier.fillMaxWidth().height(180.dp))
-                StudyBody(q,reveal,narrator,thinkingStartedAt,waitSeconds,
+                StudyBody(q,prompt,reveal,narrator,thinkingStartedAt,waitSeconds,
                     onReveal={journal?.opened(q.id);reveal=true},onNext={index++},
                     onPrevious={index=(index-1).coerceAtLeast(0)},
                     hasPrevious=index>0,modifier=Modifier.fillMaxWidth())
@@ -261,7 +283,7 @@ fun StudyScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
 }
 
 @Composable
-private fun StudyBody(q:KnowledgeQuestion,reveal:Boolean,narrator:MandarinNarrator,
+private fun StudyBody(q:KnowledgeQuestion,prompt:StudyPrompt,reveal:Boolean,narrator:MandarinNarrator,
                       startedAt:Long,waitSeconds:Long,onReveal:()->Unit,
                       onNext:()->Unit,onPrevious:()->Unit,hasPrevious:Boolean,
                       modifier:Modifier) {
@@ -279,12 +301,13 @@ private fun StudyBody(q:KnowledgeQuestion,reveal:Boolean,narrator:MandarinNarrat
                 enabled=narrator.ready)
             LargeAction("继续探索 →",onNext,Modifier.fillMaxWidth(),Coral)
         } else {
+            StudyClues(prompt)
             PinyinText(
                 if(waitSeconds>0) "🧠 先观察和思考，${waitSeconds} 秒后再揭晓答案"
                 else "✨ 思考时间到了，看看你猜得对不对！",
                 fontSize=14.sp,color=Ink,fontWeight=FontWeight.Bold
             )
-            KidLink("🔊 朗读题目",{narrator.say(q.question)},
+            KidLink("🔊 朗读题目",{narrator.say(prompt.speech)},
                 enabled=narrator.ready)
             LargeAction(if(waitSeconds>0) "🔒 先思考 ${waitSeconds} 秒" else "✨ 揭晓答案",{
                 // Never trust only a possibly stale UI countdown.
@@ -355,7 +378,7 @@ fun ChallengeScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
                 }
             }
         } else {
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            Column(Modifier.fillMaxSize().verticalScroll(key(q.id) { rememberScrollState() })
                 .padding(horizontal=14.dp,vertical=11.dp),
                 verticalArrangement=Arrangement.spacedBy(11.dp)) {
                 TopLine("🏆 知识大闯关",onBack,"${index+1}/${questions.size}  ·  ⭐$score",vibrateOnBack=false)

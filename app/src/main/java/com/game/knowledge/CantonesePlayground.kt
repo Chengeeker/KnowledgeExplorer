@@ -566,6 +566,7 @@ private fun CantoQuiz(mode:String,all:List<CantoneseWord>,playable:List<Cantones
     var index by remember(round) {mutableIntStateOf(0)}
     var answered by remember(round,batch,index) {mutableStateOf<String?>(null)}
     var wrong by remember(round,batch,index) {mutableIntStateOf(0)}
+    var showText by remember(round,batch,index) {mutableStateOf(false)}
     var score by remember(round) {mutableIntStateOf(0)}
     var ended by remember(round) {mutableStateOf(false)}
     val finished=index>=round.size
@@ -606,13 +607,18 @@ private fun CantoQuiz(mode:String,all:List<CantoneseWord>,playable:List<Cantones
         Text("第 ${index+1}/${round.size} 题",
             color=Sea,fontWeight=FontWeight.Bold)
         Text(if(mode==DIMSUM) "客人来点单啦！找找客人想吃的点心。"
-            else if(mode==REVIEW && !voice.hasAudio(target))"找一找「${target.meaning}」。${target.tip}。"
+            else if(!voice.hasAudio(target) || showText || voice.playbackFailed)
+                "找一找「${target.meaning}」。${target.tip}。"
             else "仔细听，看看说的是哪一样东西。",
             color=Ink,fontSize=16.sp)
         if(mode==DIMSUM) {
             Text("顾客：唔该，我想食「${if(traditional) target.traditional else target.hanzi}」",
                 fontSize=18.sp,fontWeight=FontWeight.Bold,color=Ink,
                 textAlign=TextAlign.Center)
+        }
+        if(mode!=DIMSUM && answered==null && voice.hasAudio(target)) {
+            if(voice.playbackFailed) Text("这次没能播放，先看文字练习吧。",color=Ink,fontSize=14.sp)
+            else if(!showText) KidLink("看文字提示",{showText=true},Modifier.heightIn(min=48.dp))
         }
         if(voice.hasAudio(target))
             LargeAction("🔊 再听一次粤语",{voice.speak(target,slow,

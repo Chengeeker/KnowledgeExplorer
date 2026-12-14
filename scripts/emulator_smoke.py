@@ -29,10 +29,18 @@ def snapshot(name):
 
 
 def locate(label, exact=False):
+    nodes=ET.Element("hierarchy")
     for _ in range(6):
         time.sleep(.6)
-        shell("uiautomator","dump","/sdcard/knowledge.xml")
-        nodes=ET.fromstring(adb("exec-out","cat","/sdcard/knowledge.xml"))
+        # Android may still be attaching the accessibility root on cold start.
+        # Never reuse a previous screen's XML after a failed dump.
+        path="/sdcard/knowledge.xml"
+        try:
+            if path not in shell("uiautomator","dump",path):
+                continue
+            nodes=ET.fromstring(adb("exec-out","cat",path))
+        except (ET.ParseError, subprocess.CalledProcessError):
+            continue
         for node in nodes.iter("node"):
             text=node.get("text","")
             if (text==label if exact else label in text):
@@ -83,7 +91,9 @@ try:
     tap("完成 ·")
     tap("科普小课堂")
     locate("四大发明")
-    time.sleep(3.5)
+    locate("A　")
+    locate("D　")
+    snapshot("tablet-clues")
     tap("✨ 揭晓答案", True)
     locate("☆ 收藏这张知识卡", True)
     snapshot("tablet-lesson")

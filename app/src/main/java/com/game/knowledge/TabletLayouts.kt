@@ -6,6 +6,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -18,7 +19,7 @@ import androidx.compose.ui.unit.sp
  */
 @Composable
 internal fun TabletStudyBody(
-    q:KnowledgeQuestion,reveal:Boolean,narrator:MandarinNarrator,
+    q:KnowledgeQuestion,prompt:StudyPrompt,reveal:Boolean,narrator:MandarinNarrator,
     startedAt:Long,waitSeconds:Long,
     onReveal:()->Unit,onNext:()->Unit,onPrevious:()->Unit,hasPrevious:Boolean,
     modifier:Modifier
@@ -39,8 +40,9 @@ internal fun TabletStudyBody(
                     fontWeight=FontWeight.Black)
                 LessonExplanation(q)
             } else {
+                StudyClues(prompt)
                 PinyinText(
-                    if(waitSeconds>0) "🧠 观察插画，先猜一猜。还有 ${waitSeconds} 秒就能揭晓。"
+                    if(waitSeconds>0) "🧠 先猜一猜。还有 ${waitSeconds} 秒就能揭晓。"
                     else "✨ 现在可以揭晓答案啦！",
                     color=Ink,fontSize=17.sp,lineHeight=25.sp)
             }
@@ -49,7 +51,7 @@ internal fun TabletStudyBody(
             horizontalArrangement=Arrangement.SpaceBetween) {
             KidLink(if(reveal) "🔊 听答案和解释" else "🔊 朗读题目",{
                 if(reveal) narrator.say(q.answer+"。"+q.explanation)
-                else narrator.say(q.question)
+                else narrator.say(prompt.speech)
             },enabled=narrator.ready)
             if(hasPrevious) KidLink("← 上一张",onPrevious)
         }
@@ -78,7 +80,7 @@ internal fun TabletChallengeBody(
         PinyinText("🎯 ${q.grade}年级 · ${q.domain} · ${q.topic}",
             color=Sea,fontSize=15.sp,fontWeight=FontWeight.ExtraBold)
         Column(Modifier.fillMaxWidth().weight(1f)
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(key(q.id,choice!=null) { rememberScrollState() }),
             verticalArrangement=Arrangement.spacedBy(9.dp)) {
             PinyinText(q.question,color=Ink,fontWeight=FontWeight.Black,
                 fontSize=26.sp,lineHeight=35.sp)

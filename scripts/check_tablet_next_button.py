@@ -12,12 +12,13 @@ study=tablet.split("internal fun TabletStudyBody(",1)[1].split("internal fun Tab
 quiz=tablet.split("internal fun TabletChallengeBody(",1)[1]
 assert study.index(".verticalScroll(rememberScrollState())") < study.index("LargeAction(\"继续探索")
 assert "Column(Modifier.fillMaxWidth().weight(1f)" in study
-assert quiz.index(".verticalScroll(rememberScrollState())") < quiz.index("options.chunked(2)")
+assert quiz.index(".verticalScroll(key(q.id,choice!=null) { rememberScrollState() })") < quiz.index("options.chunked(2)")
 assert quiz.index("options.chunked(2)") < quiz.index('LargeAction("下一题')
 assert "Column(Modifier.fillMaxWidth().weight(1f)" in quiz
 # There are no manual next actions in the duel: progression uses coroutine delays.
 duel=(ui/"Duel.kt").read_text("utf8")
-assert "delay(DuelRaceNotice.SUCCESS_DISPLAY_MS)" in duel
+assert "clock.waitFor(DuelRaceNotice.SUCCESS_DISPLAY_MS)" in duel
+assert "clock.waitFor(DuelRules.reactionMs(aiLevel))" in duel
 
 canto=(ui/"CantonesePlayground.kt").read_text("utf8")
 pages=canto.split('page in setOf(',1)[1].split(')',1)[0]

@@ -39,6 +39,14 @@ internal object QuestionFilterChoices {
     fun restore(all: List<KnowledgeQuestion>, saved: QuestionFilter): QuestionFilter {
         val grade = saved.grade.takeIf { it == -1 || it in 1..6 } ?: 1
         val base = QuestionFilter(grade, includeExtension = saved.includeExtension)
+        // Older settings allowed choosing a topic before choosing its domain.
+        if (saved.domain == "全部") {
+            if (saved.topic == "全部") return base
+            val owners = KnowledgeBank.matching(all, base.copy(topic = saved.topic))
+                .map { it.domain }.distinct()
+            return if (owners.size == 1) base.copy(domain = owners.single(), topic = saved.topic)
+                else base
+        }
         if (saved.domain !in domains(all, base)) return base
         val scoped = base.copy(domain = saved.domain)
         return if (saved.topic in topics(all, scoped)) scoped.copy(topic = saved.topic) else scoped
@@ -118,6 +126,13 @@ object KnowledgeBank {
             (filter.topic == "全部" || q.topic == filter.topic) &&
             (filter.kind == "全部" || q.kind == filter.kind)
         }
+    /** In 0.1.x the latest batch was stored in display order. The first ID now
+     * denotes the last card dealt so replaying a small topic can avoid it. */
+    internal fun recentIds(ids: List<String>, legacyBatchSize: Int = 0): Set<String> {
+        val n = legacyBatchSize.coerceIn(0, ids.size)
+        return (ids.take(n).asReversed() + ids.drop(n)).toSet()
+    }
+
     /** Prefer unseen questions across adjacent rounds while preserving no repeats inside one. */
     fun round(
         questions: List<KnowledgeQuestion>, filter: QuestionFilter, count: Int,
@@ -140,12 +155,19 @@ object KnowledgeBank {
         }
         val first = spaced(fresh.shuffled(random)).take(limit)
         if(first.size==limit) return first
-        val oldest = recent.sortedByDescending { age[it.id] }
-        return first + spaced(oldest).take(limit-first.size)
+        // Pick the oldest batch before randomising its display order. Otherwise
+        // a whole-topic round repeats forever in the same or reversed order.
+        val batch = recent.sortedByDescending { age[it.id] }.take(limit-first.size)
+        val replay = batch.shuffled(random).toMutableList()
+        if (first.isEmpty() && replay.size > 1 && replay.first().id == avoidIds.firstOrNull()) {
+            replay.add(replay.removeAt(0))
+        }
+        return first + spaced(replay)
     }
 }
 
 object DuelRules {
+    val speedLabels = listOf("慢速","适中","快速","极速")
     fun reactionMs(level: Int, random: Random = Random.Default): Long {
         val (min, max) = when (level.coerceIn(0,3)) {
             0 -> 6000L to 8000L
@@ -169,14 +191,15 @@ fun pictureFor(question: KnowledgeQuestion): String {
     val haystack = question.question + question.topic
     val specific = listOf(
         "眼睛" to "👀", "鼻子" to "👃", "耳朵" to "👂", "牙齿" to "🦷",
-        "蝴蝶" to "🦋", "蜻蜓" to "🪷", "青蛙" to "🐸", "蜗牛" to "🐌",
+        "蜻蜓" to "🔍", "鳄鱼" to "🐊", "火星" to "🔭",
+        "蝴蝶" to "🦋", "青蛙" to "🐸", "蜗牛" to "🐌",
         "蚂蚁" to "🐜", "蜜蜂" to "🐝", "熊猫" to "🐼", "老虎" to "🐯",
         "狮子" to "🦁", "鲸" to "🐳", "海豚" to "🐬", "企鹅" to "🐧",
         "乌龟" to "🐢", "章鱼" to "🐙", "鱼" to "🐟", "鸟" to "🐦",
         "猴子" to "🐒", "兔" to "🐇", "猫" to "🐱", "狗" to "🐶",
         "蛇" to "🐍", "恐龙" to "🦕", "植物" to "🌿", "花" to "🌷",
         "向日葵" to "🌻", "松树" to "🌲", "竹" to "🎋", "水稻" to "🌾",
-        "月亮" to "🌙", "太阳" to "☀️", "地球" to "🌍", "火星" to "🪐",
+        "月亮" to "🌙", "太阳" to "☀️", "地球" to "🌍",
         "星" to "✨", "云" to "☁️", "彩虹" to "🌈", "雨" to "🌧️",
         "雪" to "❄️", "风" to "🌬️", "火山" to "🌋", "山" to "⛰️",
         "海洋" to "🌊", "河流" to "🏞️", "沙漠" to "🏜️",

@@ -146,12 +146,14 @@ private fun WorldApp() {
         screen=next
     }
     fun start(next:String) {
-        val previous=prefs.getString("recentQuestionIds","").orEmpty().split(',')
+        val ids=prefs.getString("recentQuestionIds","").orEmpty().split(',')
             .filter { it.isNotBlank() }
-        val selected=KnowledgeBank.round(bank,filter,count,avoidIds=previous.toSet())
+        val previous=KnowledgeBank.recentIds(ids,
+            if (prefs.getBoolean("recentNewestFirst",false)) 0 else minOf(available.size,count))
+        val selected=KnowledgeBank.round(bank,filter,count,avoidIds=previous)
         if(selected.isEmpty()) {noQuestions=true;return}
-        prefs.edit().putString("recentQuestionIds",
-            (selected.map { it.id }+previous).distinct().take(120).joinToString(",")).apply()
+        prefs.edit().putBoolean("recentNewestFirst",true).putString("recentQuestionIds",
+            (selected.asReversed().map { it.id }+previous).distinct().take(120).joinToString(",")).apply()
         launchDeck(next,selected,practice=false)
     }
     fun home() {narrator.stop();audio.setNarrating(false);screen=HOME}
@@ -234,7 +236,7 @@ private fun WorldApp() {
                 CANTONESE -> CantonesePlayground(
                     onBack={home()},onNarrating={audio.setNarrating(it)})
                 DUEL -> key(sessionNonce) {DuelScreen(deck,withAi,duelMode=="速度优先",aiLevel,
-                    onBack={exitConfirm=true},onAgain={start(DUEL)},onHome={home()},
+                    onBack={exitConfirm=true},paused=exitConfirm,onAgain={start(DUEL)},onHome={home()},
                     onCompleted={roundCompleted=true})}
             }
             if(bank.isEmpty()) {

@@ -6578,10 +6578,10 @@
       "星期四",
       "星期一"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期一往后数1天，是星期二。",
+    "explanation": "今天不算，明天才是第1天。从星期一往后数1天，是星期二。",
     "diagram": "path:星期一:星期二",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期一往后数1天，是星期二。",
+    "source_explanation": "今天不算，明天才是第1天。从星期一往后数1天，是星期二。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -6710,10 +6710,10 @@
       "星期三",
       "星期二"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期二往后数1天，是星期三。",
+    "explanation": "今天不算，明天才是第1天。从星期二往后数1天，是星期三。",
     "diagram": "path:星期二:星期三",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期二往后数1天，是星期三。",
+    "source_explanation": "今天不算，明天才是第1天。从星期二往后数1天，是星期三。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -6842,10 +6842,10 @@
       "星期六",
       "星期五"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期三往后数1天，是星期四。",
+    "explanation": "今天不算，明天才是第1天。从星期三往后数1天，是星期四。",
     "diagram": "path:星期三:星期四",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期三往后数1天，是星期四。",
+    "source_explanation": "今天不算，明天才是第1天。从星期三往后数1天，是星期四。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -6974,10 +6974,10 @@
       "星期六",
       "星期四"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期四往后数1天，是星期五。",
+    "explanation": "今天不算，明天才是第1天。从星期四往后数1天，是星期五。",
     "diagram": "path:星期四:星期五",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期四往后数1天，是星期五。",
+    "source_explanation": "今天不算，明天才是第1天。从星期四往后数1天，是星期五。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -7106,10 +7106,10 @@
       "星期一",
       "星期日"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期五往后数1天，是星期六。",
+    "explanation": "今天不算，明天才是第1天。从星期五往后数1天，是星期六。",
     "diagram": "path:星期五:星期六",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期五往后数1天，是星期六。",
+    "source_explanation": "今天不算，明天才是第1天。从星期五往后数1天，是星期六。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -7238,10 +7238,10 @@
       "星期二",
       "星期日"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期六往后数1天，是星期日。",
+    "explanation": "今天不算，明天才是第1天。从星期六往后数1天，是星期日。",
     "diagram": "path:星期六:星期日",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期六往后数1天，是星期日。",
+    "source_explanation": "今天不算，明天才是第1天。从星期六往后数1天，是星期日。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -7370,10 +7370,10 @@
       "星期一",
       "星期日"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期日往后数1天，是星期一。",
+    "explanation": "今天不算，明天才是第1天。从星期日往后数1天，是星期一。",
     "diagram": "path:星期日:星期一",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期日往后数1天，是星期一。",
+    "source_explanation": "今天不算，明天才是第1天。从星期日往后数1天，是星期一。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -7502,10 +7502,10 @@
       "星期四",
       "星期五"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期一往后数2天，是星期三。",
+    "explanation": "今天不算，明天才是第1天。从星期一往后数2天，是星期三。",
     "diagram": "path:星期一:星期二:星期三",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期一往后数2天，是星期三。",
+    "source_explanation": "今天不算，明天才是第1天。从星期一往后数2天，是星期三。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -7634,10 +7634,10 @@
       "星期四",
       "星期六"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期二往后数2天，是星期四。",
+    "explanation": "今天不算，明天才是第1天。从星期二往后数2天，是星期四。",
     "diagram": "path:星期二:星期三:星期四",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期二往后数2天，是星期四。",
+    "source_explanation": "今天不算，明天才是第1天。从星期二往后数2天，是星期四。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -7766,10 +7766,10 @@
       "星期六",
       "星期四"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期三往后数2天，是星期五。",
+    "explanation": "今天不算，明天才是第1天。从星期三往后数2天，是星期五。",
     "diagram": "path:星期三:星期四:星期五",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期三往后数2天，是星期五。",
+    "source_explanation": "今天不算，明天才是第1天。从星期三往后数2天，是星期五。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -7898,10 +7898,10 @@
       "星期五",
       "星期六"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期四往后数2天，是星期六。",
+    "explanation": "今天不算，明天才是第1天。从星期四往后数2天，是星期六。",
     "diagram": "path:星期四:星期五:星期六",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期四往后数2天，是星期六。",
+    "source_explanation": "今天不算，明天才是第1天。从星期四往后数2天，是星期六。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -8030,10 +8030,10 @@
       "星期二",
       "星期日"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期五往后数2天，是星期日。",
+    "explanation": "今天不算，明天才是第1天。从星期五往后数2天，是星期日。",
     "diagram": "path:星期五:星期六:星期日",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期五往后数2天，是星期日。",
+    "source_explanation": "今天不算，明天才是第1天。从星期五往后数2天，是星期日。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -8162,10 +8162,10 @@
       "星期日",
       "星期三"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期六往后数2天，是星期一。",
+    "explanation": "今天不算，明天才是第1天。从星期六往后数2天，是星期一。",
     "diagram": "path:星期六:星期日:星期一",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期六往后数2天，是星期一。",
+    "source_explanation": "今天不算，明天才是第1天。从星期六往后数2天，是星期一。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -8294,10 +8294,10 @@
       "星期二",
       "星期一"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期日往后数2天，是星期二。",
+    "explanation": "今天不算，明天才是第1天。从星期日往后数2天，是星期二。",
     "diagram": "path:星期日:星期一:星期二",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期日往后数2天，是星期二。",
+    "source_explanation": "今天不算，明天才是第1天。从星期日往后数2天，是星期二。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -8426,10 +8426,10 @@
       "星期五",
       "星期三"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期一往后数3天，是星期四。",
+    "explanation": "今天不算，明天才是第1天。从星期一往后数3天，是星期四。",
     "diagram": "path:星期一:星期二:星期三:星期四",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期一往后数3天，是星期四。",
+    "source_explanation": "今天不算，明天才是第1天。从星期一往后数3天，是星期四。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -8558,10 +8558,10 @@
       "星期四",
       "星期五"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期二往后数3天，是星期五。",
+    "explanation": "今天不算，明天才是第1天。从星期二往后数3天，是星期五。",
     "diagram": "path:星期二:星期三:星期四:星期五",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期二往后数3天，是星期五。",
+    "source_explanation": "今天不算，明天才是第1天。从星期二往后数3天，是星期五。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -8690,10 +8690,10 @@
       "星期六",
       "星期日"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期三往后数3天，是星期六。",
+    "explanation": "今天不算，明天才是第1天。从星期三往后数3天，是星期六。",
     "diagram": "path:星期三:星期四:星期五:星期六",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期三往后数3天，是星期六。",
+    "source_explanation": "今天不算，明天才是第1天。从星期三往后数3天，是星期六。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -8822,10 +8822,10 @@
       "星期二",
       "星期日"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期四往后数3天，是星期日。",
+    "explanation": "今天不算，明天才是第1天。从星期四往后数3天，是星期日。",
     "diagram": "path:星期四:星期五:星期六:星期日",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期四往后数3天，是星期日。",
+    "source_explanation": "今天不算，明天才是第1天。从星期四往后数3天，是星期日。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -8954,10 +8954,10 @@
       "星期一",
       "星期三"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期五往后数3天，是星期一。",
+    "explanation": "今天不算，明天才是第1天。从星期五往后数3天，是星期一。",
     "diagram": "path:星期五:星期六:星期日:星期一",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期五往后数3天，是星期一。",
+    "source_explanation": "今天不算，明天才是第1天。从星期五往后数3天，是星期一。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -9086,10 +9086,10 @@
       "星期四",
       "星期一"
     ],
-    "explanation": "今天不算作第1天。从今天所在的格子开始数。从星期六往后数3天，是星期二。",
+    "explanation": "今天不算，明天才是第1天。从星期六往后数3天，是星期二。",
     "diagram": "path:星期六:星期日:星期一:星期二",
     "source": "万象探险家原创练习",
-    "source_explanation": "今天不算作第1天。从今天所在的格子开始数。从星期六往后数3天，是星期二。",
+    "source_explanation": "今天不算，明天才是第1天。从星期六往后数3天，是星期二。",
     "explanation_method": "primary_lesson",
     "family": "week"
   },
@@ -16283,7 +16283,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次跳绳的记录是4、5、6次，合起来是多少次？",
+    "question": "小文连续三天跳绳，每天的次数分别是4、5、6。三天一共多少次？",
     "answer": "15",
     "options": [
       "14",
@@ -16291,10 +16291,10 @@
       "15",
       "16"
     ],
-    "explanation": "三次跳绳都要算。先算前两次4＋5＝9，再加最后的6，一共15次。",
+    "explanation": "先算前两天的跳绳次数，4＋5＝9。再加上第三天的6次，三天共15次。",
     "diagram": "chart:4:5:6",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次跳绳都要算。先算前两次4＋5＝9，再加最后的6，一共15次。",
+    "source_explanation": "先算前两天的跳绳次数，4＋5＝9。再加上第三天的6次，三天共15次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -16415,7 +16415,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次踢毽子的记录是4、6、7次，合起来是多少次？",
+    "question": "小文连续三天踢毽子，每天的次数分别是4、6、7。三天一共多少次？",
     "answer": "17",
     "options": [
       "19",
@@ -16423,10 +16423,10 @@
       "18",
       "17"
     ],
-    "explanation": "三次踢毽子都要算。先算前两次4＋6＝10，再加最后的7，一共17次。",
+    "explanation": "先算前两天的踢毽子次数，4＋6＝10。再加上第三天的7次，三天共17次。",
     "diagram": "chart:4:6:7",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次踢毽子都要算。先算前两次4＋6＝10，再加最后的7，一共17次。",
+    "source_explanation": "先算前两天的踢毽子次数，4＋6＝10。再加上第三天的7次，三天共17次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -16547,7 +16547,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次拍球的记录是4、7、8次，合起来是多少次？",
+    "question": "小文连续三天拍球，每天的次数分别是4、7、8。三天一共多少次？",
     "answer": "19",
     "options": [
       "20",
@@ -16555,10 +16555,10 @@
       "21",
       "19"
     ],
-    "explanation": "三次拍球都要算。先算前两次4＋7＝11，再加最后的8，一共19次。",
+    "explanation": "先算前两天的拍球次数，4＋7＝11。再加上第三天的8次，三天共19次。",
     "diagram": "chart:4:7:8",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次拍球都要算。先算前两次4＋7＝11，再加最后的8，一共19次。",
+    "source_explanation": "先算前两天的拍球次数，4＋7＝11。再加上第三天的8次，三天共19次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -16679,7 +16679,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次拍手的记录是4、8、9次，合起来是多少次？",
+    "question": "小文连续三天拍手，每天的次数分别是4、8、9。三天一共多少次？",
     "answer": "21",
     "options": [
       "20",
@@ -16687,10 +16687,10 @@
       "21",
       "22"
     ],
-    "explanation": "三次拍手都要算。先算前两次4＋8＝12，再加最后的9，一共21次。",
+    "explanation": "先算前两天的拍手次数，4＋8＝12。再加上第三天的9次，三天共21次。",
     "diagram": "chart:4:8:9",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次拍手都要算。先算前两次4＋8＝12，再加最后的9，一共21次。",
+    "source_explanation": "先算前两天的拍手次数，4＋8＝12。再加上第三天的9次，三天共21次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -16811,7 +16811,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次跳绳的记录是5、6、7次，合起来是多少次？",
+    "question": "小文连续三天跳绳，每天的次数分别是5、6、7。三天一共多少次？",
     "answer": "18",
     "options": [
       "19",
@@ -16819,10 +16819,10 @@
       "18",
       "17"
     ],
-    "explanation": "三次跳绳都要算。先算前两次5＋6＝11，再加最后的7，一共18次。",
+    "explanation": "先算前两天的跳绳次数，5＋6＝11。再加上第三天的7次，三天共18次。",
     "diagram": "chart:5:6:7",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次跳绳都要算。先算前两次5＋6＝11，再加最后的7，一共18次。",
+    "source_explanation": "先算前两天的跳绳次数，5＋6＝11。再加上第三天的7次，三天共18次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -16943,7 +16943,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次踢毽子的记录是5、7、9次，合起来是多少次？",
+    "question": "小文连续三天踢毽子，每天的次数分别是5、7、9。三天一共多少次？",
     "answer": "21",
     "options": [
       "23",
@@ -16951,10 +16951,10 @@
       "22",
       "20"
     ],
-    "explanation": "三次踢毽子都要算。先算前两次5＋7＝12，再加最后的9，一共21次。",
+    "explanation": "先算前两天的踢毽子次数，5＋7＝12。再加上第三天的9次，三天共21次。",
     "diagram": "chart:5:7:9",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次踢毽子都要算。先算前两次5＋7＝12，再加最后的9，一共21次。",
+    "source_explanation": "先算前两天的踢毽子次数，5＋7＝12。再加上第三天的9次，三天共21次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -17075,7 +17075,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次拍球的记录是5、8、10次，合起来是多少次？",
+    "question": "小文连续三天拍球，每天的次数分别是5、8、10。三天一共多少次？",
     "answer": "23",
     "options": [
       "22",
@@ -17083,10 +17083,10 @@
       "25",
       "23"
     ],
-    "explanation": "三次拍球都要算。先算前两次5＋8＝13，再加最后的10，一共23次。",
+    "explanation": "先算前两天的拍球次数，5＋8＝13。再加上第三天的10次，三天共23次。",
     "diagram": "chart:5:8:10",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次拍球都要算。先算前两次5＋8＝13，再加最后的10，一共23次。",
+    "source_explanation": "先算前两天的拍球次数，5＋8＝13。再加上第三天的10次，三天共23次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -17207,7 +17207,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次拍手的记录是5、9、11次，合起来是多少次？",
+    "question": "小文连续三天拍手，每天的次数分别是5、9、11。三天一共多少次？",
     "answer": "25",
     "options": [
       "24",
@@ -17215,10 +17215,10 @@
       "26",
       "25"
     ],
-    "explanation": "三次拍手都要算。先算前两次5＋9＝14，再加最后的11，一共25次。",
+    "explanation": "先算前两天的拍手次数，5＋9＝14。再加上第三天的11次，三天共25次。",
     "diagram": "chart:5:9:11",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次拍手都要算。先算前两次5＋9＝14，再加最后的11，一共25次。",
+    "source_explanation": "先算前两天的拍手次数，5＋9＝14。再加上第三天的11次，三天共25次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -17339,7 +17339,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次跳绳的记录是6、7、9次，合起来是多少次？",
+    "question": "小文连续三天跳绳，每天的次数分别是6、7、9。三天一共多少次？",
     "answer": "22",
     "options": [
       "22",
@@ -17347,10 +17347,10 @@
       "23",
       "24"
     ],
-    "explanation": "三次跳绳都要算。先算前两次6＋7＝13，再加最后的9，一共22次。",
+    "explanation": "先算前两天的跳绳次数，6＋7＝13。再加上第三天的9次，三天共22次。",
     "diagram": "chart:6:7:9",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次跳绳都要算。先算前两次6＋7＝13，再加最后的9，一共22次。",
+    "source_explanation": "先算前两天的跳绳次数，6＋7＝13。再加上第三天的9次，三天共22次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -17471,7 +17471,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次踢毽子的记录是6、8、10次，合起来是多少次？",
+    "question": "小文连续三天踢毽子，每天的次数分别是6、8、10。三天一共多少次？",
     "answer": "24",
     "options": [
       "24",
@@ -17479,10 +17479,10 @@
       "26",
       "25"
     ],
-    "explanation": "三次踢毽子都要算。先算前两次6＋8＝14，再加最后的10，一共24次。",
+    "explanation": "先算前两天的踢毽子次数，6＋8＝14。再加上第三天的10次，三天共24次。",
     "diagram": "chart:6:8:10",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次踢毽子都要算。先算前两次6＋8＝14，再加最后的10，一共24次。",
+    "source_explanation": "先算前两天的踢毽子次数，6＋8＝14。再加上第三天的10次，三天共24次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -17603,7 +17603,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次拍球的记录是6、9、12次，合起来是多少次？",
+    "question": "小文连续三天拍球，每天的次数分别是6、9、12。三天一共多少次？",
     "answer": "27",
     "options": [
       "29",
@@ -17611,10 +17611,10 @@
       "28",
       "27"
     ],
-    "explanation": "三次拍球都要算。先算前两次6＋9＝15，再加最后的12，一共27次。",
+    "explanation": "先算前两天的拍球次数，6＋9＝15。再加上第三天的12次，三天共27次。",
     "diagram": "chart:6:9:12",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次拍球都要算。先算前两次6＋9＝15，再加最后的12，一共27次。",
+    "source_explanation": "先算前两天的拍球次数，6＋9＝15。再加上第三天的12次，三天共27次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -17735,7 +17735,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次拍手的记录是6、10、13次，合起来是多少次？",
+    "question": "小文连续三天拍手，每天的次数分别是6、10、13。三天一共多少次？",
     "answer": "29",
     "options": [
       "31",
@@ -17743,10 +17743,10 @@
       "29",
       "30"
     ],
-    "explanation": "三次拍手都要算。先算前两次6＋10＝16，再加最后的13，一共29次。",
+    "explanation": "先算前两天的拍手次数，6＋10＝16。再加上第三天的13次，三天共29次。",
     "diagram": "chart:6:10:13",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次拍手都要算。先算前两次6＋10＝16，再加最后的13，一共29次。",
+    "source_explanation": "先算前两天的拍手次数，6＋10＝16。再加上第三天的13次，三天共29次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -17867,7 +17867,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次跳绳的记录是7、8、11次，合起来是多少次？",
+    "question": "小文连续三天跳绳，每天的次数分别是7、8、11。三天一共多少次？",
     "answer": "26",
     "options": [
       "28",
@@ -17875,10 +17875,10 @@
       "25",
       "26"
     ],
-    "explanation": "三次跳绳都要算。先算前两次7＋8＝15，再加最后的11，一共26次。",
+    "explanation": "先算前两天的跳绳次数，7＋8＝15。再加上第三天的11次，三天共26次。",
     "diagram": "chart:7:8:11",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次跳绳都要算。先算前两次7＋8＝15，再加最后的11，一共26次。",
+    "source_explanation": "先算前两天的跳绳次数，7＋8＝15。再加上第三天的11次，三天共26次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -17999,7 +17999,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次踢毽子的记录是7、9、12次，合起来是多少次？",
+    "question": "小文连续三天踢毽子，每天的次数分别是7、9、12。三天一共多少次？",
     "answer": "28",
     "options": [
       "30",
@@ -18007,10 +18007,10 @@
       "29",
       "28"
     ],
-    "explanation": "三次踢毽子都要算。先算前两次7＋9＝16，再加最后的12，一共28次。",
+    "explanation": "先算前两天的踢毽子次数，7＋9＝16。再加上第三天的12次，三天共28次。",
     "diagram": "chart:7:9:12",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次踢毽子都要算。先算前两次7＋9＝16，再加最后的12，一共28次。",
+    "source_explanation": "先算前两天的踢毽子次数，7＋9＝16。再加上第三天的12次，三天共28次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -18131,7 +18131,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次拍球的记录是7、10、13次，合起来是多少次？",
+    "question": "小文连续三天拍球，每天的次数分别是7、10、13。三天一共多少次？",
     "answer": "30",
     "options": [
       "31",
@@ -18139,10 +18139,10 @@
       "30",
       "29"
     ],
-    "explanation": "三次拍球都要算。先算前两次7＋10＝17，再加最后的13，一共30次。",
+    "explanation": "先算前两天的拍球次数，7＋10＝17。再加上第三天的13次，三天共30次。",
     "diagram": "chart:7:10:13",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次拍球都要算。先算前两次7＋10＝17，再加最后的13，一共30次。",
+    "source_explanation": "先算前两天的拍球次数，7＋10＝17。再加上第三天的13次，三天共30次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -18263,7 +18263,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次拍手的记录是7、11、15次，合起来是多少次？",
+    "question": "小文连续三天拍手，每天的次数分别是7、11、15。三天一共多少次？",
     "answer": "33",
     "options": [
       "35",
@@ -18271,10 +18271,10 @@
       "32",
       "33"
     ],
-    "explanation": "三次拍手都要算。先算前两次7＋11＝18，再加最后的15，一共33次。",
+    "explanation": "先算前两天的拍手次数，7＋11＝18。再加上第三天的15次，三天共33次。",
     "diagram": "chart:7:11:15",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次拍手都要算。先算前两次7＋11＝18，再加最后的15，一共33次。",
+    "source_explanation": "先算前两天的拍手次数，7＋11＝18。再加上第三天的15次，三天共33次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -18395,7 +18395,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次跳绳的记录是8、9、13次，合起来是多少次？",
+    "question": "小文连续三天跳绳，每天的次数分别是8、9、13。三天一共多少次？",
     "answer": "30",
     "options": [
       "29",
@@ -18403,10 +18403,10 @@
       "32",
       "30"
     ],
-    "explanation": "三次跳绳都要算。先算前两次8＋9＝17，再加最后的13，一共30次。",
+    "explanation": "先算前两天的跳绳次数，8＋9＝17。再加上第三天的13次，三天共30次。",
     "diagram": "chart:8:9:13",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次跳绳都要算。先算前两次8＋9＝17，再加最后的13，一共30次。",
+    "source_explanation": "先算前两天的跳绳次数，8＋9＝17。再加上第三天的13次，三天共30次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -18527,7 +18527,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次踢毽子的记录是8、10、14次，合起来是多少次？",
+    "question": "小文连续三天踢毽子，每天的次数分别是8、10、14。三天一共多少次？",
     "answer": "32",
     "options": [
       "31",
@@ -18535,10 +18535,10 @@
       "34",
       "32"
     ],
-    "explanation": "三次踢毽子都要算。先算前两次8＋10＝18，再加最后的14，一共32次。",
+    "explanation": "先算前两天的踢毽子次数，8＋10＝18。再加上第三天的14次，三天共32次。",
     "diagram": "chart:8:10:14",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次踢毽子都要算。先算前两次8＋10＝18，再加最后的14，一共32次。",
+    "source_explanation": "先算前两天的踢毽子次数，8＋10＝18。再加上第三天的14次，三天共32次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -18659,7 +18659,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次拍球的记录是8、11、15次，合起来是多少次？",
+    "question": "小文连续三天拍球，每天的次数分别是8、11、15。三天一共多少次？",
     "answer": "34",
     "options": [
       "35",
@@ -18667,10 +18667,10 @@
       "33",
       "36"
     ],
-    "explanation": "三次拍球都要算。先算前两次8＋11＝19，再加最后的15，一共34次。",
+    "explanation": "先算前两天的拍球次数，8＋11＝19。再加上第三天的15次，三天共34次。",
     "diagram": "chart:8:11:15",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次拍球都要算。先算前两次8＋11＝19，再加最后的15，一共34次。",
+    "source_explanation": "先算前两天的拍球次数，8＋11＝19。再加上第三天的15次，三天共34次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -18791,7 +18791,7 @@
     "topic": "运动记录",
     "kind": "单选题",
     "stars": 2,
-    "question": "小文三次拍手的记录是8、12、16次，合起来是多少次？",
+    "question": "小文连续三天拍手，每天的次数分别是8、12、16。三天一共多少次？",
     "answer": "36",
     "options": [
       "36",
@@ -18799,10 +18799,10 @@
       "37",
       "38"
     ],
-    "explanation": "三次拍手都要算。先算前两次8＋12＝20，再加最后的16，一共36次。",
+    "explanation": "先算前两天的拍手次数，8＋12＝20。再加上第三天的16次，三天共36次。",
     "diagram": "chart:8:12:16",
     "source": "万象探险家原创练习",
-    "source_explanation": "三次拍手都要算。先算前两次8＋12＝20，再加最后的16，一共36次。",
+    "source_explanation": "先算前两天的拍手次数，8＋12＝20。再加上第三天的16次，三天共36次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -25603,10 +25603,10 @@
       "3",
       "1"
     ],
-    "explanation": "最高的柱子表示7次，最矮的表示5次。相差7－5＝2次。",
+    "explanation": "最长的横条表示7次，最短的表示5次。相差7－5＝2次。",
     "diagram": "chart:5:6:7",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示7次，最矮的表示5次。相差7－5＝2次。",
+    "source_explanation": "最长的横条表示7次，最短的表示5次。相差7－5＝2次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -25845,10 +25845,10 @@
       "2",
       "3"
     ],
-    "explanation": "最高的柱子表示8次，最矮的表示5次。相差8－5＝3次。",
+    "explanation": "最长的横条表示8次，最短的表示5次。相差8－5＝3次。",
     "diagram": "chart:5:7:8",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示8次，最矮的表示5次。相差8－5＝3次。",
+    "source_explanation": "最长的横条表示8次，最短的表示5次。相差8－5＝3次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -26087,10 +26087,10 @@
       "6",
       "5"
     ],
-    "explanation": "最高的柱子表示9次，最矮的表示5次。相差9－5＝4次。",
+    "explanation": "最长的横条表示9次，最短的表示5次。相差9－5＝4次。",
     "diagram": "chart:5:8:9",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示9次，最矮的表示5次。相差9－5＝4次。",
+    "source_explanation": "最长的横条表示9次，最短的表示5次。相差9－5＝4次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -26329,10 +26329,10 @@
       "4",
       "7"
     ],
-    "explanation": "最高的柱子表示10次，最矮的表示5次。相差10－5＝5次。",
+    "explanation": "最长的横条表示10次，最短的表示5次。相差10－5＝5次。",
     "diagram": "chart:5:9:10",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示10次，最矮的表示5次。相差10－5＝5次。",
+    "source_explanation": "最长的横条表示10次，最短的表示5次。相差10－5＝5次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -26571,10 +26571,10 @@
       "2",
       "3"
     ],
-    "explanation": "最高的柱子表示8次，最矮的表示6次。相差8－6＝2次。",
+    "explanation": "最长的横条表示8次，最短的表示6次。相差8－6＝2次。",
     "diagram": "chart:6:7:8",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示8次，最矮的表示6次。相差8－6＝2次。",
+    "source_explanation": "最长的横条表示8次，最短的表示6次。相差8－6＝2次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -26813,10 +26813,10 @@
       "6",
       "3"
     ],
-    "explanation": "最高的柱子表示10次，最矮的表示6次。相差10－6＝4次。",
+    "explanation": "最长的横条表示10次，最短的表示6次。相差10－6＝4次。",
     "diagram": "chart:6:8:10",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示10次，最矮的表示6次。相差10－6＝4次。",
+    "source_explanation": "最长的横条表示10次，最短的表示6次。相差10－6＝4次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -27055,10 +27055,10 @@
       "5",
       "4"
     ],
-    "explanation": "最高的柱子表示11次，最矮的表示6次。相差11－6＝5次。",
+    "explanation": "最长的横条表示11次，最短的表示6次。相差11－6＝5次。",
     "diagram": "chart:6:9:11",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示11次，最矮的表示6次。相差11－6＝5次。",
+    "source_explanation": "最长的横条表示11次，最短的表示6次。相差11－6＝5次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -27297,10 +27297,10 @@
       "5",
       "6"
     ],
-    "explanation": "最高的柱子表示12次，最矮的表示6次。相差12－6＝6次。",
+    "explanation": "最长的横条表示12次，最短的表示6次。相差12－6＝6次。",
     "diagram": "chart:6:10:12",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示12次，最矮的表示6次。相差12－6＝6次。",
+    "source_explanation": "最长的横条表示12次，最短的表示6次。相差12－6＝6次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -27539,10 +27539,10 @@
       "2",
       "4"
     ],
-    "explanation": "最高的柱子表示10次，最矮的表示7次。相差10－7＝3次。",
+    "explanation": "最长的横条表示10次，最短的表示7次。相差10－7＝3次。",
     "diagram": "chart:7:8:10",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示10次，最矮的表示7次。相差10－7＝3次。",
+    "source_explanation": "最长的横条表示10次，最短的表示7次。相差10－7＝3次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -27781,10 +27781,10 @@
       "3",
       "6"
     ],
-    "explanation": "最高的柱子表示11次，最矮的表示7次。相差11－7＝4次。",
+    "explanation": "最长的横条表示11次，最短的表示7次。相差11－7＝4次。",
     "diagram": "chart:7:9:11",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示11次，最矮的表示7次。相差11－7＝4次。",
+    "source_explanation": "最长的横条表示11次，最短的表示7次。相差11－7＝4次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -28023,10 +28023,10 @@
       "8",
       "6"
     ],
-    "explanation": "最高的柱子表示13次，最矮的表示7次。相差13－7＝6次。",
+    "explanation": "最长的横条表示13次，最短的表示7次。相差13－7＝6次。",
     "diagram": "chart:7:10:13",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示13次，最矮的表示7次。相差13－7＝6次。",
+    "source_explanation": "最长的横条表示13次，最短的表示7次。相差13－7＝6次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -28265,10 +28265,10 @@
       "6",
       "8"
     ],
-    "explanation": "最高的柱子表示14次，最矮的表示7次。相差14－7＝7次。",
+    "explanation": "最长的横条表示14次，最短的表示7次。相差14－7＝7次。",
     "diagram": "chart:7:11:14",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示14次，最矮的表示7次。相差14－7＝7次。",
+    "source_explanation": "最长的横条表示14次，最短的表示7次。相差14－7＝7次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -28507,10 +28507,10 @@
       "5",
       "3"
     ],
-    "explanation": "最高的柱子表示12次，最矮的表示8次。相差12－8＝4次。",
+    "explanation": "最长的横条表示12次，最短的表示8次。相差12－8＝4次。",
     "diagram": "chart:8:9:12",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示12次，最矮的表示8次。相差12－8＝4次。",
+    "source_explanation": "最长的横条表示12次，最短的表示8次。相差12－8＝4次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -28749,10 +28749,10 @@
       "7",
       "4"
     ],
-    "explanation": "最高的柱子表示13次，最矮的表示8次。相差13－8＝5次。",
+    "explanation": "最长的横条表示13次，最短的表示8次。相差13－8＝5次。",
     "diagram": "chart:8:10:13",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示13次，最矮的表示8次。相差13－8＝5次。",
+    "source_explanation": "最长的横条表示13次，最短的表示8次。相差13－8＝5次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -28991,10 +28991,10 @@
       "8",
       "6"
     ],
-    "explanation": "最高的柱子表示14次，最矮的表示8次。相差14－8＝6次。",
+    "explanation": "最长的横条表示14次，最短的表示8次。相差14－8＝6次。",
     "diagram": "chart:8:11:14",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示14次，最矮的表示8次。相差14－8＝6次。",
+    "source_explanation": "最长的横条表示14次，最短的表示8次。相差14－8＝6次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -29233,10 +29233,10 @@
       "7",
       "9"
     ],
-    "explanation": "最高的柱子表示16次，最矮的表示8次。相差16－8＝8次。",
+    "explanation": "最长的横条表示16次，最短的表示8次。相差16－8＝8次。",
     "diagram": "chart:8:12:16",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示16次，最矮的表示8次。相差16－8＝8次。",
+    "source_explanation": "最长的横条表示16次，最短的表示8次。相差16－8＝8次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -29475,10 +29475,10 @@
       "6",
       "7"
     ],
-    "explanation": "最高的柱子表示14次，最矮的表示9次。相差14－9＝5次。",
+    "explanation": "最长的横条表示14次，最短的表示9次。相差14－9＝5次。",
     "diagram": "chart:9:10:14",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示14次，最矮的表示9次。相差14－9＝5次。",
+    "source_explanation": "最长的横条表示14次，最短的表示9次。相差14－9＝5次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -29717,10 +29717,10 @@
       "8",
       "5"
     ],
-    "explanation": "最高的柱子表示15次，最矮的表示9次。相差15－9＝6次。",
+    "explanation": "最长的横条表示15次，最短的表示9次。相差15－9＝6次。",
     "diagram": "chart:9:11:15",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示15次，最矮的表示9次。相差15－9＝6次。",
+    "source_explanation": "最长的横条表示15次，最短的表示9次。相差15－9＝6次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -29959,10 +29959,10 @@
       "7",
       "9"
     ],
-    "explanation": "最高的柱子表示16次，最矮的表示9次。相差16－9＝7次。",
+    "explanation": "最长的横条表示16次，最短的表示9次。相差16－9＝7次。",
     "diagram": "chart:9:12:16",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示16次，最矮的表示9次。相差16－9＝7次。",
+    "source_explanation": "最长的横条表示16次，最短的表示9次。相差16－9＝7次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -30201,10 +30201,10 @@
       "10",
       "8"
     ],
-    "explanation": "最高的柱子表示17次，最矮的表示9次。相差17－9＝8次。",
+    "explanation": "最长的横条表示17次，最短的表示9次。相差17－9＝8次。",
     "diagram": "chart:9:13:17",
     "source": "万象探险家原创练习",
-    "source_explanation": "最高的柱子表示17次，最矮的表示9次。相差17－9＝8次。",
+    "source_explanation": "最长的横条表示17次，最短的表示9次。相差17－9＝8次。",
     "explanation_method": "primary_lesson",
     "family": "sport"
   },
@@ -35603,10 +35603,10 @@
       "22",
       "25"
     ],
-    "explanation": "从26到23，每次减3。从26再减3，正好得到23。",
+    "explanation": "从17到14，每次减3。从26再减3，正好得到23。",
     "diagram": "steps:26:23:20:17:14",
     "source": "万象探险家原创练习",
-    "source_explanation": "从26到23，每次减3。从26再减3，正好得到23。",
+    "source_explanation": "从17到14，每次减3。从26再减3，正好得到23。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35625,10 +35625,10 @@
       "28",
       "25"
     ],
-    "explanation": "从30到26，每次减4。从30再减4，正好得到26。",
+    "explanation": "从18到14，每次减4。从30再减4，正好得到26。",
     "diagram": "steps:30:26:22:18:14",
     "source": "万象探险家原创练习",
-    "source_explanation": "从30到26，每次减4。从30再减4，正好得到26。",
+    "source_explanation": "从18到14，每次减4。从30再减4，正好得到26。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35647,10 +35647,10 @@
       "28",
       "31"
     ],
-    "explanation": "从34到29，每次减5。从34再减5，正好得到29。",
+    "explanation": "从19到14，每次减5。从34再减5，正好得到29。",
     "diagram": "steps:34:29:24:19:14",
     "source": "万象探险家原创练习",
-    "source_explanation": "从34到29，每次减5。从34再减5，正好得到29。",
+    "source_explanation": "从19到14，每次减5。从34再减5，正好得到29。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35669,10 +35669,10 @@
       "32",
       "31"
     ],
-    "explanation": "从38到32，每次减6。从38再减6，正好得到32。",
+    "explanation": "从20到14，每次减6。从38再减6，正好得到32。",
     "diagram": "steps:38:32:26:20:14",
     "source": "万象探险家原创练习",
-    "source_explanation": "从38到32，每次减6。从38再减6，正好得到32。",
+    "source_explanation": "从20到14，每次减6。从38再减6，正好得到32。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35691,10 +35691,10 @@
       "36",
       "37"
     ],
-    "explanation": "从42到35，每次减7。从42再减7，正好得到35。",
+    "explanation": "从21到14，每次减7。从42再减7，正好得到35。",
     "diagram": "steps:42:35:28:21:14",
     "source": "万象探险家原创练习",
-    "source_explanation": "从42到35，每次减7。从42再减7，正好得到35。",
+    "source_explanation": "从21到14，每次减7。从42再减7，正好得到35。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35713,10 +35713,10 @@
       "38",
       "40"
     ],
-    "explanation": "从46到38，每次减8。从46再减8，正好得到38。",
+    "explanation": "从22到14，每次减8。从46再减8，正好得到38。",
     "diagram": "steps:46:38:30:22:14",
     "source": "万象探险家原创练习",
-    "source_explanation": "从46到38，每次减8。从46再减8，正好得到38。",
+    "source_explanation": "从22到14，每次减8。从46再减8，正好得到38。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35735,10 +35735,10 @@
       "43",
       "40"
     ],
-    "explanation": "从50到41，每次减9。从50再减9，正好得到41。",
+    "explanation": "从23到14，每次减9。从50再减9，正好得到41。",
     "diagram": "steps:50:41:32:23:14",
     "source": "万象探险家原创练习",
-    "source_explanation": "从50到41，每次减9。从50再减9，正好得到41。",
+    "source_explanation": "从23到14，每次减9。从50再减9，正好得到41。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35757,10 +35757,10 @@
       "45",
       "47"
     ],
-    "explanation": "从55到45，每次减10。从55再减10，正好得到45。",
+    "explanation": "从25到15，每次减10。从55再减10，正好得到45。",
     "diagram": "steps:55:45:35:25:15",
     "source": "万象探险家原创练习",
-    "source_explanation": "从55到45，每次减10。从55再减10，正好得到45。",
+    "source_explanation": "从25到15，每次减10。从55再减10，正好得到45。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35779,10 +35779,10 @@
       "47",
       "50"
     ],
-    "explanation": "从59到48，每次减11。从59再减11，正好得到48。",
+    "explanation": "从26到15，每次减11。从59再减11，正好得到48。",
     "diagram": "steps:59:48:37:26:15",
     "source": "万象探险家原创练习",
-    "source_explanation": "从59到48，每次减11。从59再减11，正好得到48。",
+    "source_explanation": "从26到15，每次减11。从59再减11，正好得到48。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35801,10 +35801,10 @@
       "51",
       "53"
     ],
-    "explanation": "从63到51，每次减12。从63再减12，正好得到51。",
+    "explanation": "从27到15，每次减12。从63再减12，正好得到51。",
     "diagram": "steps:63:51:39:27:15",
     "source": "万象探险家原创练习",
-    "source_explanation": "从63到51，每次减12。从63再减12，正好得到51。",
+    "source_explanation": "从27到15，每次减12。从63再减12，正好得到51。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35823,10 +35823,10 @@
       "25",
       "24"
     ],
-    "explanation": "从27到24，每次减3。从27再减3，正好得到24。",
+    "explanation": "从18到15，每次减3。从27再减3，正好得到24。",
     "diagram": "steps:27:24:21:18:15",
     "source": "万象探险家原创练习",
-    "source_explanation": "从27到24，每次减3。从27再减3，正好得到24。",
+    "source_explanation": "从18到15，每次减3。从27再减3，正好得到24。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35845,10 +35845,10 @@
       "28",
       "29"
     ],
-    "explanation": "从31到27，每次减4。从31再减4，正好得到27。",
+    "explanation": "从19到15，每次减4。从31再减4，正好得到27。",
     "diagram": "steps:31:27:23:19:15",
     "source": "万象探险家原创练习",
-    "source_explanation": "从31到27，每次减4。从31再减4，正好得到27。",
+    "source_explanation": "从19到15，每次减4。从31再减4，正好得到27。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35867,10 +35867,10 @@
       "31",
       "32"
     ],
-    "explanation": "从35到30，每次减5。从35再减5，正好得到30。",
+    "explanation": "从20到15，每次减5。从35再减5，正好得到30。",
     "diagram": "steps:35:30:25:20:15",
     "source": "万象探险家原创练习",
-    "source_explanation": "从35到30，每次减5。从35再减5，正好得到30。",
+    "source_explanation": "从20到15，每次减5。从35再减5，正好得到30。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35889,10 +35889,10 @@
       "34",
       "35"
     ],
-    "explanation": "从39到33，每次减6。从39再减6，正好得到33。",
+    "explanation": "从21到15，每次减6。从39再减6，正好得到33。",
     "diagram": "steps:39:33:27:21:15",
     "source": "万象探险家原创练习",
-    "source_explanation": "从39到33，每次减6。从39再减6，正好得到33。",
+    "source_explanation": "从21到15，每次减6。从39再减6，正好得到33。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35911,10 +35911,10 @@
       "37",
       "39"
     ],
-    "explanation": "从44到37，每次减7。从44再减7，正好得到37。",
+    "explanation": "从23到16，每次减7。从44再减7，正好得到37。",
     "diagram": "steps:44:37:30:23:16",
     "source": "万象探险家原创练习",
-    "source_explanation": "从44到37，每次减7。从44再减7，正好得到37。",
+    "source_explanation": "从23到16，每次减7。从44再减7，正好得到37。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35933,10 +35933,10 @@
       "41",
       "42"
     ],
-    "explanation": "从48到40，每次减8。从48再减8，正好得到40。",
+    "explanation": "从24到16，每次减8。从48再减8，正好得到40。",
     "diagram": "steps:48:40:32:24:16",
     "source": "万象探险家原创练习",
-    "source_explanation": "从48到40，每次减8。从48再减8，正好得到40。",
+    "source_explanation": "从24到16，每次减8。从48再减8，正好得到40。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35955,10 +35955,10 @@
       "44",
       "45"
     ],
-    "explanation": "从52到43，每次减9。从52再减9，正好得到43。",
+    "explanation": "从25到16，每次减9。从52再减9，正好得到43。",
     "diagram": "steps:52:43:34:25:16",
     "source": "万象探险家原创练习",
-    "source_explanation": "从52到43，每次减9。从52再减9，正好得到43。",
+    "source_explanation": "从25到16，每次减9。从52再减9，正好得到43。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35977,10 +35977,10 @@
       "47",
       "46"
     ],
-    "explanation": "从56到46，每次减10。从56再减10，正好得到46。",
+    "explanation": "从26到16，每次减10。从56再减10，正好得到46。",
     "diagram": "steps:56:46:36:26:16",
     "source": "万象探险家原创练习",
-    "source_explanation": "从56到46，每次减10。从56再减10，正好得到46。",
+    "source_explanation": "从26到16，每次减10。从56再减10，正好得到46。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -35999,10 +35999,10 @@
       "51",
       "48"
     ],
-    "explanation": "从60到49，每次减11。从60再减11，正好得到49。",
+    "explanation": "从27到16，每次减11。从60再减11，正好得到49。",
     "diagram": "steps:60:49:38:27:16",
     "source": "万象探险家原创练习",
-    "source_explanation": "从60到49，每次减11。从60再减11，正好得到49。",
+    "source_explanation": "从27到16，每次减11。从60再减11，正好得到49。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -36021,10 +36021,10 @@
       "52",
       "53"
     ],
-    "explanation": "从64到52，每次减12。从64再减12，正好得到52。",
+    "explanation": "从28到16，每次减12。从64再减12，正好得到52。",
     "diagram": "steps:64:52:40:28:16",
     "source": "万象探险家原创练习",
-    "source_explanation": "从64到52，每次减12。从64再减12，正好得到52。",
+    "source_explanation": "从28到16，每次减12。从64再减12，正好得到52。",
     "explanation_method": "primary_lesson",
     "family": "step"
   },
@@ -58675,7 +58675,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为超市08:00，博物馆08:05，游泳馆08:10，科技馆08:15。08:01时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达超市08:00，博物馆08:05，游泳馆08:10，科技馆08:15。到08:01为止，最近到过的是哪一站？",
     "answer": "超市",
     "options": [
       "博物馆",
@@ -58917,7 +58917,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为书店09:00，音乐厅09:10，少年宫09:20，商场09:30。09:11时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达书店09:00，音乐厅09:10，少年宫09:20，商场09:30。到09:11为止，最近到过的是哪一站？",
     "answer": "音乐厅",
     "options": [
       "商场",
@@ -59159,7 +59159,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为图书馆10:00，茶楼10:15，学校10:30，球场10:45。10:31时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达图书馆10:00，茶楼10:15，学校10:30，球场10:45。到10:31为止，最近到过的是哪一站？",
     "answer": "学校",
     "options": [
       "学校",
@@ -59401,7 +59401,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为博物馆11:00，游泳馆11:20，科技馆11:40，电影院12:00。11:01时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达博物馆11:00，游泳馆11:20，科技馆11:40，电影院12:00。到11:01为止，最近到过的是哪一站？",
     "answer": "博物馆",
     "options": [
       "电影院",
@@ -59643,7 +59643,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为音乐厅12:00，少年宫12:05，商场12:10，画室12:15。12:06时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达音乐厅12:00，少年宫12:05，商场12:10，画室12:15。到12:06为止，最近到过的是哪一站？",
     "answer": "少年宫",
     "options": [
       "少年宫",
@@ -59885,7 +59885,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为茶楼13:00，学校13:10，球场13:20，公园13:30。13:21时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达茶楼13:00，学校13:10，球场13:20，公园13:30。到13:21为止，最近到过的是哪一站？",
     "answer": "球场",
     "options": [
       "球场",
@@ -60127,7 +60127,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为游泳馆14:00，科技馆14:15，电影院14:30，车站14:45。14:01时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达游泳馆14:00，科技馆14:15，电影院14:30，车站14:45。到14:01为止，最近到过的是哪一站？",
     "answer": "游泳馆",
     "options": [
       "车站",
@@ -60369,7 +60369,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为少年宫08:00，商场08:20，画室08:40，花店09:00。08:21时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达少年宫08:00，商场08:20，画室08:40，花店09:00。到08:21为止，最近到过的是哪一站？",
     "answer": "商场",
     "options": [
       "商场",
@@ -60611,7 +60611,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为学校09:00，球场09:05，公园09:10，体育馆09:15。09:11时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达学校09:00，球场09:05，公园09:10，体育馆09:15。到09:11为止，最近到过的是哪一站？",
     "answer": "公园",
     "options": [
       "公园",
@@ -60853,7 +60853,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为科技馆10:00，电影院10:10，车站10:20，剧院10:30。10:01时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达科技馆10:00，电影院10:10，车站10:20，剧院10:30。到10:01为止，最近到过的是哪一站？",
     "answer": "科技馆",
     "options": [
       "科技馆",
@@ -61095,7 +61095,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为商场11:00，画室11:15，花店11:30，邮局11:45。11:16时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达商场11:00，画室11:15，花店11:30，邮局11:45。到11:16为止，最近到过的是哪一站？",
     "answer": "画室",
     "options": [
       "商场",
@@ -61337,7 +61337,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为球场12:00，公园12:20，体育馆12:40，超市13:00。12:41时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达球场12:00，公园12:20，体育馆12:40，超市13:00。到12:41为止，最近到过的是哪一站？",
     "answer": "体育馆",
     "options": [
       "体育馆",
@@ -61579,7 +61579,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为电影院13:00，车站13:05，剧院13:10，书店13:15。13:01时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达电影院13:00，车站13:05，剧院13:10，书店13:15。到13:01为止，最近到过的是哪一站？",
     "answer": "电影院",
     "options": [
       "电影院",
@@ -61821,7 +61821,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为画室14:00，花店14:10，邮局14:20，图书馆14:30。14:11时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达画室14:00，花店14:10，邮局14:20，图书馆14:30。到14:11为止，最近到过的是哪一站？",
     "answer": "花店",
     "options": [
       "花店",
@@ -62063,7 +62063,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为公园08:00，体育馆08:15，超市08:30，博物馆08:45。08:31时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达公园08:00，体育馆08:15，超市08:30，博物馆08:45。到08:31为止，最近到过的是哪一站？",
     "answer": "超市",
     "options": [
       "博物馆",
@@ -62305,7 +62305,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为车站09:00，剧院09:20，书店09:40，音乐厅10:00。09:01时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达车站09:00，剧院09:20，书店09:40，音乐厅10:00。到09:01为止，最近到过的是哪一站？",
     "answer": "车站",
     "options": [
       "书店",
@@ -62547,7 +62547,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为花店10:00，邮局10:05，图书馆10:10，茶楼10:15。10:06时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达花店10:00，邮局10:05，图书馆10:10，茶楼10:15。到10:06为止，最近到过的是哪一站？",
     "answer": "邮局",
     "options": [
       "茶楼",
@@ -62789,7 +62789,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为体育馆11:00，超市11:10，博物馆11:20，游泳馆11:30。11:21时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达体育馆11:00，超市11:10，博物馆11:20，游泳馆11:30。到11:21为止，最近到过的是哪一站？",
     "answer": "博物馆",
     "options": [
       "体育馆",
@@ -63031,7 +63031,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为剧院12:00，书店12:15，音乐厅12:30，少年宫12:45。12:01时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达剧院12:00，书店12:15，音乐厅12:30，少年宫12:45。到12:01为止，最近到过的是哪一站？",
     "answer": "剧院",
     "options": [
       "剧院",
@@ -63273,7 +63273,7 @@
     "topic": "读懂行程",
     "kind": "单选题",
     "stars": 6,
-    "question": "校车到站表为邮局13:00，图书馆13:20，茶楼13:40，学校14:00。13:21时校车已过了哪一站，尚未到下一站？",
+    "question": "校车按表行驶，依次到达邮局13:00，图书馆13:20，茶楼13:40，学校14:00。到13:21为止，最近到过的是哪一站？",
     "answer": "图书馆",
     "options": [
       "学校",
