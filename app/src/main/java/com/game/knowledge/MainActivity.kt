@@ -67,12 +67,17 @@ private fun WorldApp() {
     }
     val bank=remember {runCatching {KnowledgeBank.load(context)}.getOrElse {emptyList()}}
     var screen by rememberSaveable {mutableStateOf(HOME)}
-    // The old "幼小衔接" and 1年级 were identical; migrate silently to 1年级.
-    var grade by rememberSaveable {mutableIntStateOf(prefs.getInt("grade",1).let {if(it==0) 1 else it})}
-    var domain by rememberSaveable {mutableStateOf(prefs.getString("domain","全部") ?: "全部")}
-    var topic by rememberSaveable {mutableStateOf(prefs.getString("topic","全部") ?: "全部")}
-    var kind by rememberSaveable {mutableStateOf(prefs.getString("kind","全部") ?: "全部")}
-    var count by rememberSaveable {mutableIntStateOf(prefs.getInt("count",10))}
+    var filter by remember(bank) {
+        mutableStateOf(QuestionFilterChoices.restore(bank, QuestionFilter(
+            grade=prefs.getInt("grade",1),
+            domain=prefs.getString("domain","全部") ?: "全部",
+            topic=prefs.getString("topic","全部") ?: "全部",
+            includeExtension=prefs.getBoolean("includeExtension",false))))
+    }
+    var count by rememberSaveable {
+        mutableIntStateOf(prefs.getInt("count",10).takeIf { it in listOf(5,10,20,30) } ?: 10)
+    }
+    val available = remember(bank,filter) { KnowledgeBank.matching(bank,filter) }
     val tablet=remember {
         val c=context.resources.configuration
         c.smallestScreenWidthDp>=600 ||
@@ -99,11 +104,12 @@ private fun WorldApp() {
     LaunchedEffect(musicEnabled,musicVolume,soundEffects) {
         audio.configure(musicEnabled,musicVolume,soundEffects)
     }
-    val filter=QuestionFilter(grade,domain,topic,kind)
+
 
     fun save() {
-        prefs.edit().putInt("grade",grade).putString("domain",domain)
-            .putString("topic",topic).putString("kind",kind).putInt("count",count)
+        prefs.edit().putInt("grade",filter.grade).putString("domain",filter.domain)
+            .putString("topic",filter.topic).remove("kind")
+            .putBoolean("includeExtension",filter.includeExtension).putInt("count",count)
             .putBoolean("showPinyin",showPinyin)
             .putBoolean("autoRead",autoRead).putBoolean("pcmVoice",pcmVoice)
             .putBoolean("haptics",haptics)
@@ -145,7 +151,7 @@ private fun WorldApp() {
         PaintedBackground {
             when(screen) {
                 HOME -> HomeScreen(bank.size,prefs.getInt("played",0),
-                    scopeSummary = "${if(grade==-1) "全部年级" else "${grade}年级"} · ${domain}${if(topic=="全部") "" else " · ${topic}"} · 每轮${count}题",
+                    scopeSummary = QuestionFilterChoices.summary(filter,count,available.size),
                     onStudy={start(STUDY)},
                     onQuiz={start(QUIZ)},
                     onDuel={start(DUEL)},
@@ -158,7 +164,7 @@ private fun WorldApp() {
                     showPinyin=showPinyin,
                     musicEnabled=musicEnabled,musicVolume=musicVolume,soundEffects=soundEffects,
                     voiceReady=narrator.ready,voiceStatus=narrator.message,
-                    onFilter={grade=it.grade;domain=it.domain;topic=it.topic;kind=it.kind;save()},
+                    onFilter={filter=QuestionFilterChoices.restore(bank,it);save()},
                     onCount={count=it;save()},
                     onWithAi={withAi=it;save()},
                     onDuelMode={duelMode=it;save()},

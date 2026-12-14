@@ -20,6 +20,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
       - name: Install Android platform
         run: sdkmanager 'platforms;android-37.2' 'build-tools;37.0.0'
       - name: Unit tests and unsigned arm64 APK

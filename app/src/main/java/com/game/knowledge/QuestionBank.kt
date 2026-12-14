@@ -15,14 +15,17 @@ data class KnowledgeQuestion(
     val answer: String,
     val options: List<String>,
     val explanation: String,
-    val source: String
+    val source: String,
+    val extension: Boolean = false,
+    val diagram: String = ""
 )
 
 data class QuestionFilter(
     val grade: Int = 1, // -1: all grades, 1..6: matching curricular grade
     val domain: String = "全部",
     val topic: String = "全部",
-    val kind: String = "全部"
+    val kind: String = "全部",
+    val includeExtension: Boolean = false
 )
 
 /**
@@ -30,15 +33,35 @@ data class QuestionFilter(
  * grade literature is better than silently substituting older children's work.
  */
 internal object QuestionFilterChoices {
+    // Old "kind" values describe the source spreadsheet. All games use
+    // the same choices, so a stale kind must never hide available lessons.
+    fun restore(all: List<KnowledgeQuestion>, saved: QuestionFilter): QuestionFilter {
+        val grade = saved.grade.takeIf { it == -1 || it in 1..6 } ?: 1
+        val base = QuestionFilter(grade, includeExtension = saved.includeExtension)
+        if (saved.domain !in domains(all, base)) return base
+        val scoped = base.copy(domain = saved.domain)
+        return if (saved.topic in topics(all, scoped)) scoped.copy(topic = saved.topic) else scoped
+    }
+
+    fun summary(filter: QuestionFilter, count: Int, available: Int): String {
+        val grade = if (filter.grade == -1) "小学全年级" else "${filter.grade}年级"
+        val scope = listOfNotNull(grade, filter.domain.takeUnless { it == "全部" },
+            filter.topic.takeUnless { it == "全部" },
+            "含拓展".takeIf { filter.includeExtension })
+        return scope.joinToString(" · ") + " · 每轮${minOf(available,count)}题"
+    }
+
     /** Only categories with questions in the selected grade appear. */
     fun domains(all: List<KnowledgeQuestion>, filter: QuestionFilter): List<String> =
         all.asSequence().filter { filter.grade == -1 || it.grade == filter.grade }
+            .filter { filter.includeExtension || !it.extension }
             .map { it.domain }.distinct().sorted().toList()
 
     /** Topics are narrowed only after an explicit domain and grade selection. */
     fun topics(all: List<KnowledgeQuestion>, filter: QuestionFilter): List<String> =
         all.asSequence()
             .filter { filter.grade == -1 || it.grade == filter.grade }
+            .filter { filter.includeExtension || !it.extension }
             .filter { filter.domain == "全部" || it.domain == filter.domain }
             .map { it.topic }.distinct().sorted().toList()
 
@@ -50,8 +73,7 @@ internal object QuestionFilterChoices {
         all: List<KnowledgeQuestion>, filter: QuestionFilter, selected: String
     ): QuestionFilter {
         if (selected == "全部") return filter.copy(domain = "全部", topic = "全部")
-        val existsInGrade = all.any { it.domain == selected &&
-            (filter.grade == -1 || it.grade == filter.grade) }
+        val existsInGrade = selected in domains(all, filter)
         if (!existsInGrade) return filter
         val candidate = filter.copy(domain = selected, topic = "全部")
         return if (KnowledgeBank.matching(all, candidate).isEmpty())
@@ -82,13 +104,15 @@ object KnowledgeBank {
                 q.getString("topic"), q.getString("kind"), q.getInt("stars"),
                 q.getString("question"), q.getString("answer"),
                 (0 until opt.length()).map { opt.getString(it) },
-                q.getString("explanation"), q.optString("source", "")
+                q.getString("explanation"), q.optString("source", ""),
+                q.optBoolean("extension"), q.optString("diagram")
             )
         }
     }
     fun matching(questions: List<KnowledgeQuestion>, filter: QuestionFilter): List<KnowledgeQuestion> =
         questions.filter { q ->
             (filter.grade == -1 || q.grade == filter.grade) &&
+            (filter.includeExtension || !q.extension) &&
             (filter.domain == "全部" || q.domain == filter.domain) &&
             (filter.topic == "全部" || q.topic == filter.topic) &&
             (filter.kind == "全部" || q.kind == filter.kind)

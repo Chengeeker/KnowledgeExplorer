@@ -2,7 +2,8 @@ package com.game.knowledge
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
@@ -34,7 +35,7 @@ fun KnowledgeSettings(
     onMusicEnabled:(Boolean)->Unit,onMusicVolume:(Int)->Unit,onSoundEffects:(Boolean)->Unit,
     onVoicePreview: () -> Unit, onBack: () -> Unit
 ) {
-    val available = KnowledgeBank.matching(all, filter).size
+    val available = remember(all,filter) { KnowledgeBank.matching(all, filter).size }
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
         val wide = maxWidth >= 740.dp && maxWidth > maxHeight
         Column(Modifier.fillMaxSize().padding(horizontal=if(wide) 23.dp else 15.dp,vertical=13.dp)) {
@@ -64,7 +65,7 @@ fun KnowledgeSettings(
                 }
             }
             Spacer(Modifier.height(10.dp))
-            LargeAction("✅ 保存并返回首页",onBack,Modifier.fillMaxWidth())
+            LargeAction("完成 · 每轮${minOf(count,available)}题",onBack,Modifier.fillMaxWidth())
         }
     }
 }
@@ -75,72 +76,72 @@ private fun QuestionSettings(
     all:List<KnowledgeQuestion>,filter:QuestionFilter,count:Int,available:Int,
     onFilter:(QuestionFilter)->Unit,onCount:(Int)->Unit
 ) {
-    val domains = QuestionFilterChoices.domains(all,filter)
-    val topics = QuestionFilterChoices.topics(all,filter)
-    val totalPerDomain = all.filter { filter.grade == -1 || it.grade == filter.grade }
-        .groupingBy {it.domain}.eachCount()
+    val gradePool = remember(all,filter.grade) {
+        all.filter { filter.grade == -1 || it.grade == filter.grade }
+    }
+    val pool = remember(gradePool,filter.includeExtension) {
+        gradePool.filter { filter.includeExtension || !it.extension }
+    }
+    val subjects = remember(pool) { pool.groupingBy { it.domain }.eachCount().toSortedMap() }
+    val topics = remember(pool,filter.domain) {
+        pool.filter { it.domain == filter.domain }.groupingBy { it.topic }.eachCount().toSortedMap()
+    }
     StoryCard(Modifier.fillMaxWidth(),PaleMint) {
-        TitleLine("🎒 通用题库范围","科普、闯关、知识对决共用此处设置；选好后从首页直接开始。")
-        TitleLine("🎓 学习年级","题库按年级组织；不再重复设置与年级高度重合的星级难度。")
+        TitleLine("学习年级","课堂、闯关和对决共用。选几年级，就只出这个年级的题。")
         FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp)) {
-            (listOf(-1)+(1..6).toList()).forEach { g ->
-                SelectPill(if(g==-1) "全部年级" else "${g}年级",filter.grade==g) {
-                    onFilter(filter.copy(grade=g,domain="全部",topic="全部"))
+            ((1..6).toList()+(-1)).forEach { grade ->
+                ScopeChoice(if (grade == -1) "小学全年级" else "${grade}年级", filter.grade == grade) {
+                    if (grade != filter.grade) onFilter(QuestionFilter(grade))
                 }
             }
         }
-        TitleLine("🌍 知识领域",
-            "仅显示当前年级实际有题目的领域；括号是该年级可用题量。")
-        FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-            (listOf("全部")+domains).forEach { d ->
-                val title=if(d=="全部") "全部" else "$d（${totalPerDomain[d] ?: 0}）"
-                SelectPill(title,filter.domain==d) {
-                    onFilter(QuestionFilterChoices.selectDomain(all,filter,d))
+        if (gradePool.any { it.extension }) {
+            SettingToggle("加入拓展题","少量课外见闻，关闭后只练基础题。",filter.includeExtension) {
+                onFilter(filter.copy(includeExtension=it))
+            }
+        }
+        TitleLine("知识领域","先选领域，再挑感兴趣的主题。")
+        FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp)) {
+            ScopeChoice("全部（${pool.size}）",filter.domain=="全部") {
+                onFilter(filter.copy(domain="全部",topic="全部"))
+            }
+            subjects.forEach { (name, size) ->
+                ScopeChoice("$name（$size）",filter.domain==name) {
+                    if (name != filter.domain) onFilter(filter.copy(domain=name,topic="全部"))
                 }
             }
         }
-        PinyinText("各年级题目独立筛选，不会自动切换年级或混入高年级题。",
-            fontSize=12.sp,color=Ink.copy(alpha=.8f))
-        TitleLine("🔖 细分主题",
-            if(filter.domain=="全部") "先选择知识领域，可以更容易找到对应细分主题。"
-            else "当前领域：${filter.domain} · 共 ${topics.size} 个可选主题")
-        if(filter.domain=="全部") {
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement=Arrangement.spacedBy(7.dp)) {
-                (listOf("全部")+topics).forEach { t ->
-                    SelectPill(t,filter.topic==t) {
-                        onFilter(QuestionFilterChoices.selectTopic(all,filter,t))
-                    }
-                }
-            }
-        } else {
+        if (topics.size > 1) {
+            TitleLine("细分主题")
             FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp)) {
-                (listOf("全部")+topics).forEach { t ->
-                    SelectPill(t,filter.topic==t) {
-                        onFilter(QuestionFilterChoices.selectTopic(all,filter,t))
-                    }
+                ScopeChoice("全部",filter.topic=="全部") { onFilter(filter.copy(topic="全部")) }
+                topics.forEach { (name,size) ->
+                    ScopeChoice("$name（$size）",filter.topic==name) { onFilter(filter.copy(topic=name)) }
                 }
             }
         }
-        TitleLine("📂 题库原始题型","这是题目来源分类，不会改变当前四选一的作答方式。")
-        FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp)) {
-            (listOf("全部")+all.map{it.kind}.distinct().sorted()).forEach { k ->
-                SelectPill(k,filter.kind==k) {onFilter(filter.copy(kind=k))}
-            }
-        }
-        TitleLine("🎲 每轮题数")
+        TitleLine("每轮题数")
         FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp)) {
             listOf(5,10,20,30).forEach { n ->
-                SelectPill("${n}题",count==n) {onCount(n)}
+                ScopeChoice("${n}题",count==n) {onCount(n)}
             }
         }
-        PinyinText(
-            if(available>0) "当前有 ${available} 道匹配题目，每局随机抽取 ${minOf(available,count)} 道且不重复。"
-            else "⚠️ 当前组合没有匹配题目，请放宽领域、主题或原始题型。",
-            color=if(available>0) Ink else Color(0xFFA74634),fontSize=14.sp,
-            fontWeight=FontWeight.Bold
-        )
+        PinyinText(if (available < count) "这个范围共有 ${available} 题，本轮全部练习，不重复、不跨年级。"
+            else "共 ${available} 题，每轮抽 ${count} 题，优先出没见过的题。",
+            color=Ink,fontSize=14.sp,fontWeight=FontWeight.Bold)
+        if (filter.domain!="全部" || filter.includeExtension)
+            KidLink("恢复本年级全部基础题",{ onFilter(QuestionFilter(filter.grade)) })
     }
+}
+
+@Composable
+private fun ScopeChoice(label:String, selected:Boolean, onClick:()->Unit) {
+    val feedback = LocalKidFeedback.current
+    FilterChip(selected=selected,onClick={feedback?.tap();onClick()},
+        modifier=Modifier.heightIn(min=48.dp),
+        colors=FilterChipDefaults.filterChipColors(containerColor=Color.White,selectedContainerColor=Yellow),
+        label={ PinyinText(if(selected) "✓ $label" else label,color=Ink,fontSize=14.sp,
+            fontWeight=if(selected) FontWeight.Bold else FontWeight.Medium) })
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -167,9 +168,9 @@ private fun DuelSettings(
             else "分别完成同一组题；答对数量优先，同分比较总用时。",
             color=Ink,fontSize=13.sp)
         if(withAi) {
-            TitleLine("🤖 AI 对手强度","调整 AI 的答题反应时间，不代表题目更难。")
+            TitleLine("🤖 AI 反应速度","调整 AI 的答题反应时间，不代表题目更难。")
             FlowRow(horizontalArrangement=Arrangement.spacedBy(7.dp)) {
-                listOf("简单","中等","困难","噩梦").forEachIndexed {i,s->
+                listOf("慢速","适中","快速","极速").forEachIndexed {i,s->
                     SelectPill(s,aiLevel==i) {onAiLevel(i)}
                 }
             }
