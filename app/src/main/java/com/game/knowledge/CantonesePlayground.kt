@@ -43,6 +43,7 @@ private const val LISTEN_ANSWER="listen_answer"
 private const val TASK="task"
 private const val TIME="time"
 private const val PRICE="price"
+private const val REVIEW="review"
 
 @Composable
 internal fun CantonesePicture(word:CantoneseWord,size:Int) {
@@ -77,6 +78,10 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
     var traditional by rememberSaveable { mutableStateOf(prefs.getBoolean("traditional",false)) }
     var slow by rememberSaveable { mutableStateOf(prefs.getBoolean("slow",false)) }
     var favorites by remember {mutableStateOf(prefs.getStringSet("known",emptySet())?.toSet() ?: emptySet())}
+    var needsReview by remember {
+        mutableStateOf(prefs.getStringSet("wordReview",emptySet())?.toSet() ?: emptySet())
+    }
+    var lastActivity by remember {mutableStateOf(prefs.getString("lastActivity",null))}
     var completed by remember {mutableIntStateOf(prefs.getInt("rounds",0))}
     var sampleRevision by remember {mutableIntStateOf(0)}
     var recordingKey by remember {mutableStateOf<String?>(null)}
@@ -144,11 +149,20 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
         if(recordingKey!=null) finishRecording(save=false)
         voice.stop()
         notice=""
+        if(next!=HUB && next!=REVIEW) {
+            lastActivity=next
+            prefs.edit().putString("lastActivity",next).apply()
+        }
         page=next
     }
     fun rememberWord(word:CantoneseWord) {
         favorites=favorites+word.id
         prefs.edit().putStringSet("known",favorites).apply()
+    }
+    fun firstAttempt(word:CantoneseWord,correct:Boolean) {
+        if(correct)rememberWord(word)
+        needsReview=if(correct)needsReview-word.id else needsReview+word.id
+        prefs.edit().putStringSet("wordReview",needsReview).apply()
     }
     fun finishRound() {
         completed++
@@ -157,13 +171,16 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
 
     // Keep page header and next action on-screen for landscape quizzes.
     // Hub, lessons, speaking exercises and phones retain normal scrolling.
+    val hubScroll=rememberScrollState()
+    val exerciseScroll=key(page){rememberScrollState()}
     CompositionLocalProvider(LocalShowPinyin provides false) {
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+            val columns=if(maxWidth>=680.dp)2 else 1
             val tabletQuiz=ResponsiveWindowPolicy.tabletLandscape(maxWidth.value,maxHeight.value) &&
-                page in setOf(LISTEN,DIMSUM,BRIDGE,TREASURE,DIALOGUE,
+                page in setOf(REVIEW,LISTEN,DIMSUM,BRIDGE,TREASURE,DIALOGUE,
                     SENTENCE,LISTEN_ANSWER,TASK,TIME,PRICE)
             Column(Modifier.fillMaxSize()
-                .then(if(tabletQuiz) Modifier else Modifier.verticalScroll(rememberScrollState()))
+                .then(if(tabletQuiz) Modifier else Modifier.verticalScroll(if(page==HUB)hubScroll else exerciseScroll))
                 .padding(horizontal=16.dp,vertical=12.dp),
                 verticalArrangement=Arrangement.spacedBy(if(tabletQuiz) 8.dp else 13.dp)) {
             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
@@ -185,37 +202,33 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
                     StoryCard(Modifier.fillMaxWidth(),Color(0xFFFFF2D5)) {
                         Text("🌟 今日想玩啲咩？",fontWeight=FontWeight.Black,
                             fontSize=22.sp,color=Ink)
-                        Text("先听、先玩，不用考试！普通话和粤语各有自己的读法。",
-                            color=Ink,fontSize=14.sp)
-                        Text("已认识 ${favorites.size}/${all.size} 个表达 · 完成 ${completed} 轮小游戏",
-                            color=Sea,fontSize=14.sp,fontWeight=FontWeight.Bold)
+                        val knownWords=words.count {it.id in favorites}
+                        val knownPhrases=expressions.count {it.id in favorites}
+                        Text("已认识 $knownWords/${words.size} 个词 · $knownPhrases/${expressions.size} 句短语",
+                            color=Ink,fontSize=15.sp,fontWeight=FontWeight.Bold)
+                        Text("完成 ${completed} 轮小游戏",color=Sea,fontSize=14.sp)
+                        val last=activityGroups.flatMap {it.second}.firstOrNull {it.page==lastActivity}
+                        if(last!=null) {
+                            val resume=last.page !in setOf(LISTEN,DIMSUM,TREASURE,BRIDGE)
+                            LargeAction(if(resume)"继续 · ${last.title}" else "再玩 · ${last.title}",
+                                {open(last.page)},Modifier.fillMaxWidth())
+                        }
+                        val pending=words.count {it.id in needsReview}
+                        if(pending>0) KidPill("再练一练 · $pending 个词",
+                            {open(REVIEW)},Modifier.fillMaxWidth(),height=48.dp)
                     }
                     Text("✨ 粤语乐园经典玩法",fontSize=20.sp,
                         fontWeight=FontWeight.Black,color=Ink)
-                    CantoModeCard("🍎","粤语词语宝典","看图片、听读音、学生活中的词语",
-                        Color(0xFFE5F8EC)) {open(WORDS)}
-                    CantoModeCard("👂","粤语小耳朵","听一个粤语词，找出正确的图片",
-                        Color(0xFFE0F1FF)) {open(LISTEN)}
-                    CantoModeCard("🥟","点心小掌柜","客人想吃什么？帮茶楼点菜",
-                        Color(0xFFFFE9D9)) {open(DIMSUM)}
-                    CantoModeCard("🎤","跟我讲粤语","听示范、自己录音回放，想讲才讲",
-                        Color(0xFFF5E8FF)) {open(SPEAK)}
-                    CantoModeCard("🧩","粤普变变变","从普通话的意思，找到对应的粤语词",
-                        Color(0xFFE4F6EC)) {open(BRIDGE)}
-                    CantoModeCard("🗺️","生活寻宝","听提示，在广东生活场景中找物品",
-                        Color(0xFFFFF1D8)) {open(TREASURE)}
-                    CantoModeCard("🧩","句子拼拼乐","把词语排成一句粤语。",
-                        Color(0xFFE4F6EC)) {open(SENTENCE)}
-                    CantoModeCard("👂","听一听","听提问，选回答。",
-                        Color(0xFFE0F1FF)) {open(LISTEN_ANSWER)}
-                    CantoModeCard("🎭","生活小任务","跟着目标，完成一段生活对话。",
-                        Color(0xFFFFE9D9)) {open(TASK)}
-                    CantoModeCard("🕒","听懂时间","听粤语报时，选出正确时间。",
-                        Color(0xFFFFF1D8)) {open(TIME)}
-                    CantoModeCard("💰","听听多少钱","听价格，填金额。",
-                        Color(0xFFE5F8EC)) {open(PRICE)}
-                    CantoModeCard("💬","对话小剧场","遇到不同情况，挑出合适的粤语短句。",
-                        Color(0xFFEEE8FF)) {open(DIALOGUE)}
+                    activityGroups.forEach { (title,activities)->
+                        Text(title,fontSize=17.sp,color=Sea,fontWeight=FontWeight.Bold)
+                        activities.chunked(columns).forEach {items->
+                            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                                items.forEach {item->
+                                    CantoModeCard(item,Modifier.weight(1f)){open(item.page)}
+                                }
+                            }
+                        }
+                    }
                     StoryCard(Modifier.fillMaxWidth(),Color.White) {
                         Text("🔤 学习小设置",fontSize=18.sp,
                             fontWeight=FontWeight.Black,color=Ink)
@@ -250,6 +263,15 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
                     recordingKey=recordingKey,
                     onStopRecord={finishRecording()},
                     onNotice={notice=it})
+                REVIEW -> {
+                    // Do not shrink the active round when a correct answer clears a review item.
+                    val pool=remember(words){words.filter {it.id in needsReview}}
+                    if(pool.isEmpty()) LargeAction("复习完成，返回乐园",{open(HUB)},Modifier.fillMaxWidth())
+                    else CantoQuiz(mode=REVIEW,all=words,playable=pool,voice=voice,
+                        slow=slow,showJyutping=showJyutping,traditional=traditional,
+                        onAttempt=::firstAttempt,onCompleted=::finishRound,
+                        tabletLandscape=tabletQuiz,onReviewDone={open(HUB)})
+                }
                 LISTEN -> {
                     val playable=remember(words,voice.ready,sampleRevision) {
                         words.filter {voice.hasAudio(it)}
@@ -265,7 +287,7 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
                     } else CantoQuiz(
                         mode=LISTEN,all=words,playable=playable,voice=voice,
                         slow=slow,showJyutping=showJyutping,traditional=traditional,
-                        onRecognized=::rememberWord,onCompleted=::finishRound,
+                        onAttempt=::firstAttempt,onCompleted=::finishRound,
                     tabletLandscape=tabletQuiz)
                 }
                 DIMSUM -> {
@@ -273,18 +295,18 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
                     CantoQuiz(
                         mode=DIMSUM,all=food,playable=food,voice=voice,
                         slow=slow,showJyutping=showJyutping,traditional=traditional,
-                        onRecognized=::rememberWord,onCompleted=::finishRound,
+                        onAttempt=::firstAttempt,onCompleted=::finishRound,
                     tabletLandscape=tabletQuiz)
                 }
                 BRIDGE -> CantoneseChallengeScreen(
                     mode=CantoneseChallengeMode.BRIDGE,words=all,
                     showJyutping=showJyutping,traditional=traditional,slow=slow,
-                    voice=voice,onRecognized=::rememberWord,onCompleted=::finishRound,
+                    voice=voice,onAttempt=::firstAttempt,onCompleted=::finishRound,
                     tabletLandscape=tabletQuiz)
                 TREASURE -> CantoneseChallengeScreen(
                     mode=CantoneseChallengeMode.TREASURE,words=all,
                     showJyutping=showJyutping,traditional=traditional,slow=slow,
-                    voice=voice,onRecognized=::rememberWord,onCompleted=::finishRound,
+                    voice=voice,onAttempt=::firstAttempt,onCompleted=::finishRound,
                     tabletLandscape=tabletQuiz)
                 DIALOGUE -> CantoneseWebsiteChoiceGameScreen(
                     mode=CantoneseWebsiteGame.REPLY,slow=slow,voice=voice,
@@ -305,7 +327,7 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
                     slow=slow,voice=voice,onCompleted=::finishRound,
                     tabletLandscape=tabletQuiz)
                 SPEAK -> CantoSpeakScreen(
-                    entries=all,showJyutping=showJyutping,traditional=traditional,
+                    entries=all,known=favorites,onRecognized=::rememberWord,showJyutping=showJyutping,traditional=traditional,
                     slow=slow,voice=voice,recorder=recorder,
                     recordingKey=recordingKey,recordingPractice=recordingPractice,
                     onRequestRecord=::requestRecord,onStopRecord={finishRecording()},
@@ -327,17 +349,52 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
     }
 }
 
+private data class CantoActivity(val emoji:String,val title:String,val subtitle:String,
+                                 val tint:Color,val page:String)
+
+private val activityGroups=listOf(
+    "认词和跟读" to listOf(
+        CantoActivity("🍎","粤语词语宝典","看图片、听读音、学生活中的词语",
+            Color(0xFFE5F8EC),WORDS),
+        CantoActivity("👂","粤语小耳朵","听一个粤语词，找出正确的图片",
+            Color(0xFFE0F1FF),LISTEN),
+        CantoActivity("🧩","粤普变变变","从普通话的意思，找到对应的粤语词",
+            Color(0xFFE4F6EC),BRIDGE),
+        CantoActivity("🎤","跟我讲粤语","听示范、自己录音回放，想讲才讲",
+            Color(0xFFF5E8FF),SPEAK),
+    ),
+    "听懂生活用语" to listOf(
+        CantoActivity("🗺️","生活寻宝","听提示，在广东生活场景中找物品",
+            Color(0xFFFFF1D8),TREASURE),
+        CantoActivity("👂","听一听","听提问，选回答。",
+            Color(0xFFE0F1FF),LISTEN_ANSWER),
+        CantoActivity("🕒","听懂时间","听粤语报时，选出正确时间。",
+            Color(0xFFFFF1D8),TIME),
+        CantoActivity("💰","听听多少钱","听价格，填金额。",
+            Color(0xFFE5F8EC),PRICE),
+    ),
+    "试着说完整句子" to listOf(
+        CantoActivity("🥟","点心小掌柜","客人想吃什么？帮茶楼点菜",
+            Color(0xFFFFE9D9),DIMSUM),
+        CantoActivity("🧩","句子拼拼乐","把词语排成一句粤语。",
+            Color(0xFFE4F6EC),SENTENCE),
+        CantoActivity("💬","对话小剧场","遇到不同情况，挑出合适的粤语短句。",
+            Color(0xFFEEE8FF),DIALOGUE),
+        CantoActivity("🎭","生活小任务","跟着目标，完成一段生活对话。",
+            Color(0xFFFFE9D9),TASK),
+    )
+)
+
 @Composable
-private fun CantoModeCard(emoji:String,title:String,subtitle:String,
-                          tint:Color,onClick:()->Unit) {
+private fun CantoModeCard(item:CantoActivity,modifier:Modifier,onClick:()->Unit) {
     val feedback=LocalKidFeedback.current
-    StoryCard(Modifier.fillMaxWidth().clickable {feedback?.tap();onClick()},tint) {
+    StoryCard(modifier.clickable {feedback?.tap();onClick()},item.tint) {
         Row(verticalAlignment=Alignment.CenterVertically,
             horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Text(emoji,fontSize=39.sp)
+            Text(item.emoji,fontSize=35.sp)
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)) {
-                Text(title,fontSize=20.sp,fontWeight=FontWeight.Black,color=Ink)
-                Text(subtitle,fontSize=13.sp,color=Ink)
+                Text(item.title,fontSize=20.sp,fontWeight=FontWeight.Black,color=Ink)
+                Text(item.subtitle,fontSize=14.sp,color=Ink)
             }
             Text("›",fontSize=28.sp,color=Sea)
         }
@@ -413,9 +470,18 @@ private fun CantoLibrary(words:List<CantoneseWord>,showJyutping:Boolean,
                          sampleRevision:Int,onRecord:(CantoneseWord)->Unit,
                          recordingKey:String?,onStopRecord:()->Unit,
                          onNotice:(String)->Unit) {
-    var category by remember {mutableStateOf(CantoneseBank.categories.first())}
-    var index by remember(category) {mutableIntStateOf(0)}
-    val group=words.filter {it.category==category}
+    val prefs=LocalContext.current.getSharedPreferences("cantonese_learning",Context.MODE_PRIVATE)
+    var category by remember {
+        mutableStateOf(CantoneseBank.categories.firstOrNull {it==prefs.getString("libraryCategory",null)}
+            ?: CantoneseBank.categories.first())
+    }
+    val group=remember(words,category){words.filter {it.category==category}}
+    var index by remember(category){mutableIntStateOf(prefs.getInt("card.$category",0)
+        .coerceIn(0,group.lastIndex.coerceAtLeast(0)))}
+    LaunchedEffect(category,index) {
+        voice.stop()
+        prefs.edit().putString("libraryCategory",category).putInt("card.$category",index).apply()
+    }
     val word=group.getOrNull(index) ?: return
     StoryCard(Modifier.fillMaxWidth(),Color.White) {
         Text("📚 词语宝典 · ${index+1}/${group.size}",color=Sea,
@@ -469,16 +535,17 @@ private fun CantoLibrary(words:List<CantoneseWord>,showJyutping:Boolean,
 @Composable
 private fun CantoQuiz(mode:String,all:List<CantoneseWord>,playable:List<CantoneseWord>,
                       voice:CantoneseSpeaker,slow:Boolean,showJyutping:Boolean,
-                      traditional:Boolean,onRecognized:(CantoneseWord)->Unit,
-                      onCompleted:()->Unit,tabletLandscape:Boolean=false) {
-    val round=remember(playable,mode) {CantoneseRules.newRound(playable,5)}
+                      traditional:Boolean,onAttempt:(CantoneseWord,Boolean)->Unit,
+                      onCompleted:()->Unit,tabletLandscape:Boolean=false,onReviewDone:()->Unit={}) {
+    var batch by remember(mode){mutableIntStateOf(0)}
+    val round=remember(playable,mode,batch) {CantoneseRules.newRound(playable,5)}
     var index by remember(round) {mutableIntStateOf(0)}
-    var answered by remember(index) {mutableStateOf<String?>(null)}
-    var wrong by remember(index) {mutableIntStateOf(0)}
+    var answered by remember(round,batch,index) {mutableStateOf<String?>(null)}
+    var wrong by remember(round,batch,index) {mutableIntStateOf(0)}
     var score by remember(round) {mutableIntStateOf(0)}
     var ended by remember(round) {mutableStateOf(false)}
     val finished=index>=round.size
-    LaunchedEffect(index,voice.ready,round) {
+    LaunchedEffect(index,voice.ready,round,batch) {
         if(!finished && !ended) {
             val item=round[index]
             if(voice.hasAudio(item)) {
@@ -493,27 +560,29 @@ private fun CantoQuiz(mode:String,all:List<CantoneseWord>,playable:List<Cantones
             Color(0xFFE4F7E7)) {
             Text("🎉 真叻！完成啦！",fontSize=25.sp,color=Ink,
                 fontWeight=FontWeight.Black)
-            Text("这轮认识了 ${round.size} 个词 · 第一次就选对了 ${score} 题",
+            Text("这轮练习了 ${round.size} 个词 · 第一次就选对了 ${score} 题",
                 color=Ink,fontSize=17.sp)
             Text("答错也没关系，喜欢才会慢慢学会！",color=Sea)
-            LargeAction("🔁 再玩一轮",{
-                index=0;score=0;answered=null;ended=false
+            if(mode==REVIEW) LargeAction("返回粤语乐园",onReviewDone,Modifier.fillMaxWidth())
+            else LargeAction("🔁 再玩一轮",{
+                index=0;score=0;answered=null;ended=false;batch++
             },Modifier.fillMaxWidth())
         }
         return
     }
     val target=round[index]
-    val options=remember(round,index,all) {CantoneseRules.options(all,target)}
+    val options=remember(round,index,all,batch) {CantoneseRules.options(all,target)}
     StoryCard(if(tabletLandscape) Modifier.fillMaxSize() else Modifier.fillMaxWidth(),
         if(mode==DIMSUM) Color(0xFFFFF0DC) else Color(0xFFE8F5FF)) {
         Column(Modifier.fillMaxWidth().then(if(tabletLandscape)
             Modifier.weight(1f).verticalScroll(rememberScrollState()) else Modifier),
             verticalArrangement=Arrangement.spacedBy(10.dp)) {
-        Text(if(mode==DIMSUM) "🥟 点心小掌柜" else "👂 粤语小耳朵",
+        Text(when(mode){DIMSUM->"🥟 点心小掌柜";REVIEW->"再练一练";else->"👂 粤语小耳朵"},
             fontSize=22.sp,fontWeight=FontWeight.Black,color=Ink)
         Text("第 ${index+1}/${round.size} 题",
             color=Sea,fontWeight=FontWeight.Bold)
         Text(if(mode==DIMSUM) "客人来点单啦！找找客人想吃的点心。"
+            else if(mode==REVIEW && !voice.hasAudio(target))"找一找「${target.meaning}」。${target.tip}。"
             else "仔细听，看看说的是哪一样东西。",
             color=Ink,fontSize=16.sp)
         if(mode==DIMSUM) {
@@ -546,11 +615,14 @@ private fun CantoQuiz(mode:String,all:List<CantoneseWord>,playable:List<Cantones
                         // mixer suppresses feedback while TTS is still playing.
                         voice.stop()
                         if(option.id==target.id) {
-                            if(answered==null && wrong==0) score++
+                            if(wrong==0) {
+                                score++
+                                onAttempt(target,true)
+                            }
                             answered=target.id
-                            onRecognized(target)
                             feedback?.success()
                         } else {
+                            if(wrong==0)onAttempt(target,false)
                             wrong++
                             answered=option.id
                             feedback?.error()
@@ -569,11 +641,11 @@ private fun CantoQuiz(mode:String,all:List<CantoneseWord>,playable:List<Cantones
             }
         }
         if(answered==target.id) {
-            Text("✅ 答对了！${target.hanzi} · ${target.meaning}",
+            Text("✅ 答对了！${target.explain(showJyutping)}",
                 fontSize=17.sp,fontWeight=FontWeight.Black,color=Ink)
 
         } else if(answered!=null) {
-            Text("🌱 差一点，再听一次，再选选看！",
+            Text("再想一想。${target.tip}。",
                 color=Ink,fontSize=15.sp)
         } else {
             Text("不会也没关系，可以反复听，也可以和家人一起猜。",
@@ -593,19 +665,30 @@ private fun CantoQuiz(mode:String,all:List<CantoneseWord>,playable:List<Cantones
 }
 @Composable
 private fun CantoSpeakScreen(
-    entries:List<CantoneseWord>,showJyutping:Boolean,traditional:Boolean,slow:Boolean,
+    entries:List<CantoneseWord>,known:Set<String>,onRecognized:(CantoneseWord)->Unit,
+    showJyutping:Boolean,traditional:Boolean,slow:Boolean,
     voice:CantoneseSpeaker,recorder:CantoneseVoiceRecorder,
     recordingKey:String?,recordingPractice:Boolean,
     onRequestRecord:(CantoneseWord,Boolean)->Unit,
     onStopRecord:()->Unit,onDeleteSample:(CantoneseWord)->Unit
 ) {
-    var kind by remember {mutableStateOf("word")}
-    var index by remember(kind) {mutableIntStateOf(0)}
-    val choices=entries.filter {it.kind==kind}
+    val prefs=LocalContext.current.getSharedPreferences("cantonese_learning",Context.MODE_PRIVATE)
+    var kind by remember {mutableStateOf(if(prefs.getString("speakKind",null)=="phrase")"phrase" else "word")}
+    val all=remember(kind,entries){entries.filter {it.kind==kind}}
+    val topics=remember(all){listOf("全部")+all.map {it.category}.distinct()}
+    var topic by remember(kind,topics) {
+        mutableStateOf(topics.firstOrNull {it==prefs.getString("topic.$kind",null)} ?: topics.first())
+    }
+    val choices=remember(all,topic){if(topic=="全部")all else all.filter {it.category==topic}}
+    val positionKey=if(topic=="全部")"speak.$kind" else "speak.$kind.$topic"
+    var index by remember(positionKey){mutableIntStateOf(prefs.getInt(positionKey,0)
+        .coerceIn(0,choices.lastIndex.coerceAtLeast(0)))}
     val item=choices.getOrNull(index) ?: return
     val practice=recorder.practiceFile()
     // A recording belongs only to the card it was made for.
-    LaunchedEffect(kind,index) {
+    LaunchedEffect(positionKey,index) {
+        prefs.edit().putString("speakKind",kind).putString("topic.$kind",topic)
+            .putInt(positionKey,index).apply()
         voice.stop()
         if(recordingKey==null) practice.delete()
     }
@@ -614,9 +697,16 @@ private fun CantoSpeakScreen(
         Text("想开口就模仿；不想讲也可以只听。这里不给发音打分。",
             color=Ink,fontSize=14.sp)
         Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
-            SelectPill("👋 学词语",kind=="word"){kind="word"}
-            SelectPill("💬 生活短句",kind=="phrase"){kind="phrase"}
+            SelectPill("👋 学词语",kind=="word"){if(recordingKey==null)kind="word"}
+            SelectPill("💬 生活短句",kind=="phrase"){if(recordingKey==null)kind="phrase"}
         }
+        if(recordingKey==null) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                topics.forEach {name-> SelectPill(name,name==topic){topic=name} }
+            }
+        }
+        Text("$topic · ${index+1}/${choices.size}",color=Ink,fontSize=15.sp,fontWeight=FontWeight.Bold)
         Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally,
             verticalArrangement=Arrangement.spacedBy(8.dp)) {
             CantoReading(item,traditional,showJyutping,large=true)
@@ -651,7 +741,9 @@ private fun CantoSpeakScreen(
             KidPill("🗑️ 删除这条家长示范音",{onDeleteSample(item)},
                 Modifier.fillMaxWidth())
         }
-        Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        KidPill(if(item.id in known)"✓ 已认识" else "我认识了",
+            {onRecognized(item)},Modifier.fillMaxWidth(),height=48.dp)
+        if(recordingKey==null) Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             KidPill("← 上一个",{index=(index-1+choices.size)%choices.size},
                 Modifier.weight(1f))
             KidPill("下一个 →",{index=(index+1)%choices.size},Modifier.weight(1f))

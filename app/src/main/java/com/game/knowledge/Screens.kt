@@ -21,7 +21,7 @@ import android.os.SystemClock
 import kotlinx.coroutines.delay
 
 @Composable
-fun HomeScreen(total:Int,played:Int,scopeSummary:String,onStudy:()->Unit,onQuiz:()->Unit,onDuel:()->Unit,onCantonese:()->Unit,onSettings:()->Unit) {
+fun HomeScreen(total:Int,played:Int,scopeSummary:String,onJournal:()->Unit,onStudy:()->Unit,onQuiz:()->Unit,onDuel:()->Unit,onCantonese:()->Unit,onSettings:()->Unit) {
     val feedback=LocalKidFeedback.current
     val reading=LocalShowPinyin.current
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -87,8 +87,7 @@ fun HomeScreen(total:Int,played:Int,scopeSummary:String,onStudy:()->Unit,onQuiz:
                         Modifier.weight(1f).heightIn(min=if(reading) 174.dp else 150.dp),
                         tablet=true)
                 }
-                PinyinText("所有模式使用同一套离线百科题库，无需联网。",
-                    fontSize=if(reading) 11.sp else 13.sp,color=Ink.copy(alpha=.72f))
+                KidPill("📖 我的探索 · 今日复习、错题与收藏",onJournal,Modifier.fillMaxWidth(),PaleMint)
             }
         } else {
         val wide=maxWidth>=680.dp
@@ -153,9 +152,7 @@ fun HomeScreen(total:Int,played:Int,scopeSummary:String,onStudy:()->Unit,onQuiz:
                 Color(0xFFDDECFB),onDuel,Modifier.fillMaxWidth())
             MainModeTile("🦁","粤语乐园","听粤语、点心小掌柜、词语宝典与自愿跟读",
                 Color(0xFFF1E5FF),onCantonese,Modifier.fillMaxWidth())
-            PinyinText("所有模式使用相同的百科题库，游戏无需联网。",
-                fontSize=if(reading) 11.sp else 13.sp,
-                color=Ink.copy(alpha=.75f),modifier=Modifier.padding(bottom=10.dp))
+            KidPill("📖 我的探索 · 今日复习、错题与收藏",onJournal,Modifier.fillMaxWidth(),PaleMint)
         }
 
         }
@@ -202,7 +199,7 @@ private fun MainModeTile(emoji:String,title:String,subtitle:String,
 
 @Composable
 fun StudyScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
-                autoRead:Boolean,onBack:()->Unit,onAgain:()->Unit,onHome:()->Unit,
+                autoRead:Boolean,onBack:()->Unit,onAgain:()->Unit,onPractice:()->Unit,onHome:()->Unit,
                 onCompleted:()->Unit) {
     var index by remember(questions) { mutableIntStateOf(0) }
     var reveal by remember(index) { mutableStateOf(false) }
@@ -210,10 +207,11 @@ fun StudyScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
     if(index >= questions.size) {
         LaunchedEffect(questions) { onCompleted() }
         ResultPage("🌈 发现新知识！","你已经看完 ${questions.size} 张百科知识卡！",
-            onHome,onAgain,"再探索一组")
+            onHome,onAgain,"再探索一组",onPractice)
         return
     }
     val q=questions[index]
+    val journal=LocalJournal.current
     val thinkingStartedAt=remember(q.id) {SystemClock.elapsedRealtime()}
     var thinkingClock by remember(q.id) {mutableLongStateOf(thinkingStartedAt)}
     LaunchedEffect(q.id) {
@@ -239,7 +237,7 @@ fun StudyScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
                     horizontalArrangement=Arrangement.spacedBy(17.dp)) {
                     EncyclopediaIllustration(q,Modifier.weight(.88f).fillMaxHeight())
                     TabletStudyBody(q,reveal,narrator,thinkingStartedAt,waitSeconds,
-                        onReveal={reveal=true},onNext={index++},
+                        onReveal={journal?.opened(q.id);reveal=true},onNext={index++},
                         onPrevious={index=(index-1).coerceAtLeast(0)},
                         hasPrevious=index>0,modifier=Modifier.weight(1.12f).fillMaxHeight())
                 }
@@ -253,7 +251,7 @@ fun StudyScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
                     modifier=Modifier.fillMaxWidth(),color=Sea,trackColor=Color.White)
                 EncyclopediaIllustration(q,Modifier.fillMaxWidth().height(180.dp))
                 StudyBody(q,reveal,narrator,thinkingStartedAt,waitSeconds,
-                    onReveal={reveal=true},onNext={index++},
+                    onReveal={journal?.opened(q.id);reveal=true},onNext={index++},
                     onPrevious={index=(index-1).coerceAtLeast(0)},
                     hasPrevious=index>0,modifier=Modifier.fillMaxWidth())
             }
@@ -275,8 +273,7 @@ private fun StudyBody(q:KnowledgeQuestion,reveal:Boolean,narrator:MandarinNarrat
             HorizontalDivider(color=Color(0xFFD2E8DB))
             PinyinText("原来答案是……",fontSize=16.sp,color=Sea,fontWeight=FontWeight.Bold)
             PinyinText(q.answer,fontSize=27.sp,color=Ink,fontWeight=FontWeight.Black)
-            if(q.explanation.isNotBlank())
-                PinyinText(q.explanation,fontSize=17.sp,color=Ink,lineHeight=26.sp)
+            LessonExplanation(q)
             KidLink("🔊 听答案和解释",{narrator.say(q.answer+"。"+q.explanation)},
                 enabled=narrator.ready)
             LargeAction("继续探索 →",onNext,Modifier.fillMaxWidth(),Coral)
@@ -304,7 +301,7 @@ private fun StudyBody(q:KnowledgeQuestion,reveal:Boolean,narrator:MandarinNarrat
 @Composable
 fun ChallengeScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
                     autoRead:Boolean,onBack:()->Unit,onAgain:()->Unit,
-                    onFinished:(Int)->Unit,onHome:()->Unit,onCompleted:()->Unit) {
+                    onFinished:(Int)->Unit,onRetry:(List<KnowledgeQuestion>)->Unit,onHome:()->Unit,onCompleted:()->Unit) {
     if(questions.isEmpty()) return
     var index by remember(questions) { mutableIntStateOf(0) }
     var score by remember(questions) { mutableIntStateOf(0) }
@@ -313,10 +310,11 @@ fun ChallengeScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
     val mistakes=remember(questions) { mutableStateListOf<KnowledgeQuestion>() }
     if(index>=questions.size) {
         LaunchedEffect(questions) {onFinished(score);onCompleted()}
-        QuizResultScreen(questions.size,score,mistakes,onAgain,onHome)
+        QuizResultScreen(questions.size,score,mistakes,onAgain,onHome) { onRetry(mistakes.toList()) }
         return
     }
     val q=questions[index]
+    val journal=LocalJournal.current
     val thinkingStartedAt=remember(q.id) {SystemClock.elapsedRealtime()}
     var thinkingClock by remember(q.id) {mutableLongStateOf(thinkingStartedAt)}
     LaunchedEffect(q.id) {
@@ -346,6 +344,7 @@ fun ChallengeScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
                         onChoose={value->
                             if(choice==null){
                                 choice=value
+                                journal?.answer(q.id,value==q.answer)
                                 if(value==q.answer){feedback?.success();score++}
                                 else {feedback?.error();mistakes.add(q)}
                             }
@@ -366,6 +365,7 @@ fun ChallengeScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
                     onChoose={value->
                         if(choice==null) {
                             choice=value
+                            journal?.answer(q.id,value==q.answer)
                             if(value==q.answer) {feedback?.success();score++}
                             else {feedback?.error();mistakes.add(q)}
                         }
@@ -400,8 +400,7 @@ private fun ChallengeBody(q:KnowledgeQuestion,options:List<String>,choice:String
             PinyinText("正确答案：${q.answer}",fontSize=17.sp,fontWeight=FontWeight.Bold,color=Ink)
             KidLink("🔊 朗读答案和解析",{narrator.say(q.answer+"。"+q.explanation)},
                 enabled=narrator.ready)
-            if(q.explanation.isNotBlank())
-                PinyinText(q.explanation,fontSize=15.sp,color=Ink,lineHeight=22.sp)
+            LessonExplanation(q)
             LargeAction("下一题 →",onNext,Modifier.fillMaxWidth(),Coral)
         } else {
             PinyinText("选择你认为正确的答案",fontSize=13.sp,color=Ink.copy(alpha=.75f))
@@ -420,7 +419,7 @@ private fun ChallengeBody(q:KnowledgeQuestion,options:List<String>,choice:String
 }
 
 @Composable
-fun ResultPage(title:String,details:String,onBack:()->Unit,onAgain:()->Unit,againLabel:String) {
+fun ResultPage(title:String,details:String,onBack:()->Unit,onAgain:()->Unit,againLabel:String,onPractice:()->Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
         val tabletLandscape=ResponsiveWindowPolicy.tabletLandscape(maxWidth.value,maxHeight.value)
         if(tabletLandscape) {
@@ -432,14 +431,15 @@ fun ResultPage(title:String,details:String,onBack:()->Unit,onAgain:()->Unit,agai
                     }
                 }
                 StoryCard(Modifier.weight(1.15f).fillMaxHeight()){
-                    Column(Modifier.fillMaxSize(),
+                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
                         horizontalAlignment=Alignment.CenterHorizontally,
                         verticalArrangement=Arrangement.SpaceEvenly){
                         PinyinText(title,fontSize=32.sp,fontWeight=FontWeight.Black,
                             color=Ink,textAlign=TextAlign.Center)
                         PinyinText(details,fontSize=21.sp,color=Ink,
                             textAlign=TextAlign.Center)
-                        LargeAction(againLabel,onAgain,Modifier.fillMaxWidth(),Coral)
+                        LargeAction("练练刚才学的",onPractice,Modifier.fillMaxWidth(),Sea)
+                        KidPill(againLabel,onAgain,Modifier.fillMaxWidth())
                         KidPill("🏠 返回首页",onBack,Modifier.fillMaxWidth())
                     }
                 }
@@ -451,7 +451,8 @@ fun ResultPage(title:String,details:String,onBack:()->Unit,onAgain:()->Unit,agai
                 PinyinText("🌻",fontSize=90.sp)
                 PinyinText(title,fontSize=30.sp,fontWeight=FontWeight.Black,color=Ink)
                 PinyinText(details,fontSize=18.sp,color=Ink,textAlign=TextAlign.Center)
-                LargeAction(againLabel,onAgain,Modifier.fillMaxWidth(),Coral)
+                LargeAction("练练刚才学的",onPractice,Modifier.fillMaxWidth(),Sea)
+                        KidPill(againLabel,onAgain,Modifier.fillMaxWidth())
                 KidLink("返回首页",onBack)
             }
         }

@@ -37,7 +37,7 @@ internal fun TabletStudyBody(
                     fontSize=19.sp,fontWeight=FontWeight.Black)
                 PinyinText(q.answer,color=Ink,fontSize=30.sp,
                     fontWeight=FontWeight.Black)
-                PinyinText(q.explanation,color=Ink,fontSize=17.sp,lineHeight=26.sp)
+                LessonExplanation(q)
             } else {
                 PinyinText(
                     if(waitSeconds>0) "🧠 观察插画，先猜一猜。还有 ${waitSeconds} 秒就能揭晓。"
@@ -88,7 +88,7 @@ internal fun TabletChallengeBody(
                     color=Sea,fontSize=20.sp,fontWeight=FontWeight.Black)
                 PinyinText("正确答案：${q.answer}",fontSize=18.sp,
                     color=Ink,fontWeight=FontWeight.Black)
-                PinyinText("💡 ${q.explanation}",color=Ink,fontSize=16.sp,lineHeight=23.sp)
+                LessonExplanation(q)
             } else {
                 PinyinText("请选择正确答案；答题不需要等待倒计时。",
                     fontSize=14.sp,color=Ink.copy(alpha=.75f))

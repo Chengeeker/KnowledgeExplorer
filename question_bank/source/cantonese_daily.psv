@@ -1,0 +1,85 @@
+id|kind|category|hanzi|traditional|jyutping|meaning|emoji|tip
+route_left|word|方向位置|左边|左邊|zo2 bin1|左侧|⬅️|伸出左手，指一指自己左边的东西
+route_right|word|方向位置|右边|右邊|jau6 bin1|右侧|➡️|和左边相对，试着举起右手
+route_straight|word|方向位置|直行|直行|zik6 haang4|一直往前走|⬆️|听到直行就沿着原来的方向走
+route_entry|word|方向位置|入口|入口|jap6 hau2|进去的地方|🚪|「入」是进去，进公园要先找入口
+route_exit|word|方向位置|出口|出口|ceot1 hau2|出去的地方|🚪|「出」是出去，离开车站时看出口标志
+route_corner|word|方向位置|路口|路口|lou6 hau2|道路交会的地方|🛣️|几条路在这里相接，常用来说明转弯的位置
+route_upstairs|word|方向位置|楼上|樓上|lau4 soeng6|上面的楼层|🏢|从一楼往二楼走，就是往楼上走
+route_downstairs|word|方向位置|楼下|樓下|lau4 haa6|下面的楼层|🏢|在二楼说一楼，可以说楼下
+route_on|word|方向位置|上车|上車|soeng5 ce1|登上车辆|🚌|「上」表示进入车里，例如排队上车
+route_off|word|方向位置|落车|落車|lok6 ce1|下车|🚏|到站离开车厢时说落车
+route_walk|word|方向位置|行路|行路|haang4 lou6|走路|🚶|「行」在这里读 haang4，表示步行
+route_cross|word|方向位置|过马路|過馬路|gwo3 maa5 lou6|穿过马路|🚸|从马路这一边走到对面，就叫过马路
+shop_buy|word|买卖购物|买嘢|買嘢|maai5 je5|买东西|🛍️|「嘢」指东西，去买嘢就是去购物
+shop_sell|word|买卖购物|卖嘢|賣嘢|maai6 je5|卖东西|🏪|买是 maai5，卖是 maai6，声调不同
+shop_wallet|word|买卖购物|银包|銀包|ngan4 baau1|钱包|👛|装钱的小包，广东话常叫银包
+shop_cash|word|买卖购物|现金|現金|jin6 gam1|纸币和硬币|💵|用纸币或硬币付钱就是用现金
+shop_price|word|买卖购物|价钱|價錢|gaa3 cin2|价格|🏷️|想知道价钱，可以问「几多钱」
+shop_change|word|买卖购物|找钱|找錢|zaau2 cin2|找回多付的钱|🪙|买三元的东西给了五元，店员要找回两元
+shop_one|word|买卖购物|一蚊|一蚊|jat1 man1|一元钱|🪙|问价时「蚊」指元，三蚊就是三元
+shop_receipt|word|买卖购物|收据|收據|sau1 geoi3|收款凭据|🧾|买完东西拿到的收据上可以看到金额
+shop_supermarket|word|买卖购物|超市|超市|ciu1 si5|超级市场|🏬|超市里有不同的货架，可以挑选要买的东西
+shop_cart|word|买卖购物|购物车|購物車|kau3 mat6 ce1|买东西用的手推车|🛒|在超市里推着它装选好的东西
+shop_pack|word|买卖购物|打包|打包|daa2 baau1|把食物包起来带走|🥡|在餐厅想带走点心，可以请店员帮忙打包
+shop_count|word|买卖购物|一共|一共|jat1 gung6|合在一起|➕|买了两样东西，可以问「一共几多钱」
+time_morning|word|时间日历|朝早|朝早|ziu1 zou2|早上|🌅|起床、吃早餐通常都在朝早
+time_noon|word|时间日历|中午|中午|zung1 ng5|正午前后|☀️|十二点左右常说中午
+time_afternoon|word|时间日历|下昼|下晝|haa6 zau3|下午|🌤️|下昼两点就是下午两点
+time_evening|word|时间日历|夜晚|夜晚|je6 maan5|晚上|🌙|天黑以后的一段时间
+time_today|word|时间日历|今日|今日|gam1 jat6|今天|📅|说今天发生的事，用今日
+time_tomorrow|word|时间日历|听日|聽日|ting1 jat6|明天|📆|今天的下一天就是听日
+time_yesterday|word|时间日历|琴日|琴日|kam4 jat6|昨天|📅|今天的前一天叫琴日
+time_now|word|时间日历|而家|而家|ji4 gaa1|现在|⌚|想问现在几点，可以说「而家几点」
+time_week|word|时间日历|星期|星期|sing1 kei4|一周|🗓️|一个星期有七日，从星期一到星期日
+time_clock|word|时间日历|钟|鐘|zung1|钟表|🕘|看钟就能知道时刻，九点钟也用这个字
+time_minute|word|时间日历|分钟|分鐘|fan1 zung1|计时单位分钟|⏱️|分针走一小格就是一分钟
+time_halfhour|word|时间日历|半个钟|半個鐘|bun3 go3 zung1|半小时|🕧|半个钟是三十分钟，「半个钟」说的是一段时间
+say_metro|phrase|问路出行|地铁站点去|地鐵站點去|dei6 tit3 zaam6 dim2 heoi3|地铁站怎么去|🚇|用「点去」向别人问路线
+say_stop|phrase|问路出行|巴士站喺边度|巴士站喺邊度|baa1 si6 zaam6 hai2 bin1 dou6|公交车站在哪里|🚏|想找一个地方，把地名放在「喺边度」前面
+say_turn|phrase|问路出行|请问边度落车|請問邊度落車|cing2 man6 bin1 dou6 lok6 ce1|请问在哪里下车|🚌|「落车」是下车，问之前加上请问更有礼貌
+say_go|phrase|问路出行|我想去公园|我想去公園|ngo5 soeng2 heoi3 gung1 jyun2|我想去公园|🌳|「我想去」后面接想去的地方
+say_right|phrase|问路出行|入口喺右边|入口喺右邊|jap6 hau2 hai2 jau6 bin1|入口在右边|➡️|「喺」表示在，后面接具体方位
+say_left|phrase|问路出行|出口喺左边|出口喺左邊|ceot1 hau2 hai2 zo2 bin1|出口在左边|⬅️|指路时可以一边指方向一边说左边
+say_walk_time|phrase|问路出行|行路要几耐|行路要幾耐|haang4 lou6 jiu3 gei2 noi6|走路要多久|🚶|「几耐」问要花多少时间
+say_next|phrase|问路出行|我搭下一班车|我搭下一班車|ngo5 daap3 haa6 jat1 baan1 ce1|我坐下一班车|🚉|「搭」表示乘坐，「下一班」指接着来的一班
+say_cost|phrase|点餐购物|呢个几多钱|呢個幾多錢|ni1 go3 gei2 do1 cin2|这个多少钱|🏷️|指着想买的东西，用「几多钱」问价格
+say_total|phrase|点餐购物|一共几多钱|一共幾多錢|jat1 gung6 gei2 do1 cin2|总共多少钱|🧾|加上「一共」就能问所有东西的总价
+say_two|phrase|点餐购物|我想买两个|我想買兩個|ngo5 soeng2 maai5 loeng5 go3|我想买两个|🍎|告诉店员要买的数量，例如两个苹果
+say_cheaper|phrase|点餐购物|有冇平啲嘅|有冇平啲嘅|jau5 mou5 peng4 di1 ge3|有没有便宜一点的|🛍️|问价时「平」表示便宜，「啲」表示一些
+say_water|phrase|点餐购物|唔该畀杯水我|唔該畀杯水我|m4 goi1 bei2 bui1 seoi2 ngo5|麻烦给我一杯水|🥛|「畀」是给，用「唔该」开头表示礼貌
+say_tea|phrase|点餐购物|我想食虾饺|我想食蝦餃|ngo5 soeng2 sik6 haa1 gaau2|我想吃虾饺|🥟|在茶楼把虾饺换成其他想吃的点心也可以
+say_here|phrase|点餐购物|我喺度食|我喺度食|ngo5 hai2 dou6 sik6|我在这里吃|🍽️|店员问是否带走，在店内吃就说「喺度食」
+say_pack|phrase|点餐购物|唔该帮我打包|唔該幫我打包|m4 goi1 bong1 ngo5 daa2 baau1|麻烦帮我打包|🥡|吃不完想带走时，请店员帮忙可以这样说
+say_time|phrase|约定时间|而家几点钟|而家幾點鐘|ji4 gaa1 gei2 dim2 zung1|现在几点钟|⌚|「几点钟」问的是钟面上的时刻
+say_clock|phrase|约定时间|而家九点半|而家九點半|ji4 gaa1 gau2 dim2 bun3|现在九点半|🕤|九点过三十分钟，就是九点半
+say_meet|phrase|约定时间|我哋几点见|我哋幾點見|ngo5 dei6 gei2 dim2 gin3|我们几点见面|🕒|约好见面后，用「几点」确认时间
+say_day|phrase|约定时间|听日星期几|聽日星期幾|ting1 jat6 sing1 kei4 gei2|明天星期几|📆|「听日」是明天，如果今天是星期五，明天就是星期六
+say_tomorrow|phrase|约定时间|听日见|聽日見|ting1 jat6 gin3|明天见|👋|和同学说再见时，告诉他明天还会见面
+say_weekend|phrase|约定时间|星期六去公园|星期六去公園|sing1 kei4 luk6 heoi3 gung1 jyun2|星期六去公园|🌳|先说星期六，再说要去的地方
+say_wait_five|phrase|约定时间|等我五分钟|等我五分鐘|dang2 ngo5 ng5 fan1 zung1|等我五分钟|⏳|用「五分钟」说明要等多长时间
+say_almost|phrase|约定时间|我就到啦|我就到啦|ngo5 zau6 dou3 laa1|我快到了|📍|快到约好的地点时，可以告诉等你的人
+say_teacher|phrase|校园交流|老师早晨|老師早晨|lou5 si1 zou2 san4|老师早上好|👋|早上见到老师，先称呼老师再问好
+say_class|phrase|校园交流|我返学啦|我返學啦|ngo5 faan1 hok6 laa1|我上学去了|🎒|出门时告诉家人自己要去上学
+say_pencil|phrase|校园交流|我想借支铅笔|我想借支鉛筆|ngo5 soeng2 ze3 zi1 jyun4 bat1|我想借一支铅笔|✏️|「支」是数铅笔的量词，口语里常省略一
+say_book|phrase|校园交流|呢本书系你嘅|呢本書係你嘅|ni1 bun2 syu1 hai6 nei5 ge3|这本书是你的|📕|「你嘅」表示你的，说清物品属于谁
+say_library|phrase|校园交流|我去图书馆借书|我去圖書館借書|ngo5 heoi3 tou4 syu1 gun2 ze3 syu1|我去图书馆借书|📚|先说去哪里，再说去那里做什么
+say_done|phrase|校园交流|我做完功课啦|我做完功課啦|ngo5 zou6 jyun4 gung1 fo3 laa1|我做完作业了|📒|「功课」指作业，「做完」表示已经完成
+say_game|phrase|校园交流|一齐去踢波|一齊去踢波|jat1 cai4 heoi3 tek3 bo1|一起去踢球|⚽|邀同学一起运动，踢球在粤语里常说踢波
+say_schooltime|phrase|校园交流|你几点放学|你幾點放學|nei5 gei2 dim2 fong3 hok6|你几点放学|🏫|问放学的时刻，可以用「下昼四点」回答
+say_home|phrase|家庭生活|我返到屋企啦|我返到屋企啦|ngo5 faan1 dou3 uk1 kei2 laa1|我到家了|🏠|「返到」表示已经回到，和正要回家不同
+say_table|phrase|家庭生活|大家嚟食饭啦|大家嚟食飯啦|daai6 gaa1 lai4 sik6 faan6 laa1|大家来吃饭啦|🍚|饭菜准备好了，用「嚟」叫家人过来
+say_help|phrase|家庭生活|我嚟帮手|我嚟幫手|ngo5 lai4 bong1 sau2|我来帮忙|🤝|看见家人在做家务，可以主动提出帮忙
+say_bowl|phrase|家庭生活|我去洗碗|我去洗碗|ngo5 heoi3 sai2 wun2|我去洗碗|🥣|吃完饭后，说说自己愿意做的家务
+say_hands|phrase|家庭生活|食饭之前要洗手|食飯之前要洗手|sik6 faan6 zi1 cin4 jiu3 sai2 sau2|吃饭前要洗手|🧼|「之前」提醒先做哪件事，先洗手再吃饭
+say_rain|phrase|家庭生活|记得带遮|記得帶遮|gei3 dak1 daai3 ze1|记得带伞|☔|下雨出门前提醒家人，广东话把雨伞叫遮
+say_drink|phrase|家庭生活|你想唔想饮水|你想唔想飲水|nei5 soeng2 m4 soeng2 jam2 seoi2|你想不想喝水|💧|「想唔想」是在问对方的意愿
+say_bedtime|phrase|家庭生活|够钟瞓觉啦|夠鐘瞓覺啦|gau3 zung1 fan3 gaau3 laa1|到睡觉时间了|🛏️|「够钟」表示到了该做某件事的时候
+say_repeat|phrase|礼貌求助|唔该再讲一次|唔該再講一次|m4 goi1 zoi3 gong2 jat1 ci3|麻烦再说一次|🔁|没有听清时，用「再讲一次」请别人重复
+say_slow|phrase|礼貌求助|唔该讲慢啲|唔該講慢啲|m4 goi1 gong2 maan6 di1|请说慢一点|🐢|对方说得太快，可以请他放慢语速
+say_understand|phrase|礼貌求助|我听得明|我聽得明|ngo5 teng1 dak1 ming4|我听得懂|👂|「听得明」表示听懂了对方的意思
+say_lost|phrase|礼貌求助|我听唔明|我聽唔明|ngo5 teng1 m4 ming4|我听不懂|❓|把「听得明」中的得换成唔，意思就变成听不懂
+say_teach|phrase|礼貌求助|你可唔可以教我|你可唔可以教我|nei5 ho2 m4 ho2 ji5 gaau3 ngo5|你能不能教我|🙋|遇到不会的事情，用「可唔可以」请求帮助
+say_excuse|phrase|礼貌求助|唔该借借|唔該借借|m4 goi1 ze3 ze3|麻烦让一下|🚶|有人挡住去路时，可以礼貌地请对方让一让
+say_welcome|phrase|礼貌求助|唔使客气|唔使客氣|m4 sai2 haak3 hei3|不用客气|🙂|对方道谢后，用「唔使」表示不用
+say_okay|phrase|礼貌求助|唔紧要|唔緊要|m4 gan2 jiu3|没关系|💛|朋友不小心碰到你并道歉时，可以这样回应

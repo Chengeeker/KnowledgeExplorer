@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 internal fun QuizResultScreen(
     total:Int,score:Int,mistakes:List<KnowledgeQuestion>,
-    onAgain:()->Unit,onHome:()->Unit
+    onAgain:()->Unit,onHome:()->Unit,onRetry:()->Unit
 ) {
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
         val tabletLandscape=ResponsiveWindowPolicy.tabletLandscape(maxWidth.value,maxHeight.value)
@@ -33,6 +33,7 @@ internal fun QuizResultScreen(
                         PinyinText("正确率 ${score*100/total}% · 错题 ${mistakes.size} 道",
                             fontSize=17.sp,color=Ink)
                     }
+                    if(mistakes.isNotEmpty()) KidPill("重练本轮错题",onRetry,Modifier.fillMaxWidth())
                     LargeAction("再挑战一轮",onAgain,Modifier.fillMaxWidth(),Coral)
                     KidPill("🏠 返回首页",onHome,Modifier.fillMaxWidth())
                 }
@@ -77,7 +78,8 @@ internal fun QuizResultScreen(
                             color=Ink.copy(alpha=.84f),lineHeight=19.sp)
                     }
                 }
-                LargeAction("再挑战一轮",onAgain,Modifier.fillMaxWidth(),Coral)
+                if(mistakes.isNotEmpty()) KidPill("重练本轮错题",onRetry,Modifier.fillMaxWidth())
+                    LargeAction("再挑战一轮",onAgain,Modifier.fillMaxWidth(),Coral)
                 KidLink("返回首页",onHome)
             }
         }
@@ -87,7 +89,7 @@ internal fun QuizResultScreen(
 @Composable
 internal fun DuelResultScreen(
     winner:Int,vsAi:Boolean,speed:Boolean,leftScore:Int,rightScore:Int,
-    leftTime:Long,rightTime:Long,onAgain:()->Unit,onHome:()->Unit
+    leftTime:Long,rightTime:Long,onAgain:()->Unit,onHome:()->Unit,questions:List<KnowledgeQuestion>
 ) {
     val result=when(winner){
         -1 -> "🤝 不分高下，平局！"
@@ -99,11 +101,12 @@ internal fun DuelResultScreen(
         if(tabletLandscape) {
             Row(Modifier.fillMaxSize().padding(24.dp),
                 horizontalArrangement=Arrangement.spacedBy(20.dp)) {
-                Column(Modifier.weight(.9f).fillMaxHeight(),
+                Column(Modifier.weight(.9f).fillMaxHeight().verticalScroll(rememberScrollState()),
                     horizontalAlignment=Alignment.CenterHorizontally,
                     verticalArrangement=Arrangement.SpaceEvenly) {
                     PinyinText("🏆 知识对决结束",fontSize=30.sp,
                         fontWeight=FontWeight.Black,color=Ink)
+                    RoundReview(questions)
                     LargeAction("再战一局",onAgain,Modifier.fillMaxWidth(),Coral)
                     KidPill("🏠 返回首页",onHome,Modifier.fillMaxWidth())
                 }
@@ -138,7 +141,8 @@ internal fun DuelResultScreen(
                         else "正确题数优先；平分时比较总用时",
                         fontSize=14.sp,color=Ink)
                 }
-                LargeAction("再战一局",onAgain,Modifier.fillMaxWidth(),Coral)
+                RoundReview(questions)
+                    LargeAction("再战一局",onAgain,Modifier.fillMaxWidth(),Coral)
                 KidLink("返回首页",onHome)
             }
         }

@@ -29,4 +29,17 @@ class StudyScopeTest {
         assertEquals(listOf(item),KnowledgeBank.round(bank,core,10))
         assertEquals("1年级 · 自然科学 · 每轮1题",QuestionFilterChoices.summary(core,10,1))
     }
+
+    @Test fun reviewCountsDifferentDaysAndReopensAfterAMistake() {
+        val missed = Recall(0,60)
+        assertTrue(missed.due(60))
+        val first = missed.next(true,60)
+        assertFalse(first.due(60))
+        assertTrue(first.due(61))
+        assertEquals(first,first.next(true,60))
+        val mastered = first.next(true,61)
+        assertEquals(2,mastered.streak)
+        assertFalse(mastered.due(62))
+        assertTrue(mastered.next(false,63).due(63))
+    }
 }

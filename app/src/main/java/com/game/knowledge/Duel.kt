@@ -191,7 +191,7 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
             else -> -1
         } else DuelRules.winnerByAccuracy(leftScore,rightScore,leftTime,rightTime)
         DuelResultScreen(winner,vsAi,speed,leftScore,rightScore,
-            leftTime,rightTime,onAgain,onHome)
+            leftTime,rightTime,onAgain,onHome,questions)
         return
     }
     if(vsAi) {

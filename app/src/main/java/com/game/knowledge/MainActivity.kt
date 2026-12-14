@@ -34,6 +34,7 @@ private const val SETTINGS = "settings"
 private const val STUDY = "study"
 private const val QUIZ = "quiz"
 private const val DUEL = "duel"
+private const val JOURNAL = "journal"
 private const val CANTONESE = "cantonese"
 
 @Composable
@@ -65,7 +66,21 @@ private fun WorldApp() {
             audio.close()
         }
     }
-    val bank=remember {runCatching {KnowledgeBank.load(context)}.getOrElse {emptyList()}}
+    val journal = remember { LearningJournal(prefs) }
+    val loading by produceState<List<KnowledgeQuestion>?>(null) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching { KnowledgeBank.load(context.applicationContext) }.getOrElse { emptyList() }
+        }
+    }
+    val bank = loading
+    if (bank == null) {
+        PaintedBackground {
+            Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center) {
+                PinyinText("正在打开知识库…",color=Ink,fontSize=20.sp)
+            }
+        }
+        return
+    }
     var screen by rememberSaveable {mutableStateOf(HOME)}
     var filter by remember(bank) {
         mutableStateOf(QuestionFilterChoices.restore(bank, QuestionFilter(
@@ -118,6 +133,14 @@ private fun WorldApp() {
             .putBoolean("withAi",withAi).putString("duelMode",duelMode)
             .putInt("aiLevel",aiLevel).apply()
     }
+    fun launchDeck(next:String, selected:List<KnowledgeQuestion>) {
+        if(selected.isEmpty()) {noQuestions=true;return}
+        narrator.stop()
+        deck=selected.take(count)
+        roundCompleted=false
+        sessionNonce++
+        screen=next
+    }
     fun start(next:String) {
         val previous=prefs.getString("recentQuestionIds","").orEmpty().split(',')
             .filter { it.isNotBlank() }
@@ -125,10 +148,7 @@ private fun WorldApp() {
         if(selected.isEmpty()) {noQuestions=true;return}
         prefs.edit().putString("recentQuestionIds",
             (selected.map { it.id }+previous).distinct().take(120).joinToString(",")).apply()
-        deck=selected
-        roundCompleted=false
-        sessionNonce++
-        screen=next
+        launchDeck(next,selected)
     }
     fun home() {narrator.stop();audio.setNarrating(false);screen=HOME}
     LaunchedEffect(screen,deck) {
@@ -146,17 +166,19 @@ private fun WorldApp() {
         }
     }
 
-    CompositionLocalProvider(LocalKidFeedback provides feedback,
+    CompositionLocalProvider(LocalKidFeedback provides feedback, LocalJournal provides journal,
         LocalShowPinyin provides showPinyin) {
         PaintedBackground {
             when(screen) {
                 HOME -> HomeScreen(bank.size,prefs.getInt("played",0),
                     scopeSummary = QuestionFilterChoices.summary(filter,count,available.size),
-                    onStudy={start(STUDY)},
+                    onJournal={screen=JOURNAL},onStudy={start(STUDY)},
                     onQuiz={start(QUIZ)},
                     onDuel={start(DUEL)},
                     onCantonese={narrator.stop();screen=CANTONESE},
                     onSettings={screen=SETTINGS})
+                JOURNAL -> JournalScreen(available,QuestionFilterChoices.summary(filter,count,available.size),
+                    onBack={home()},onOpen={items,quiz->launchDeck(if(quiz) QUIZ else STUDY,items)})
                 SETTINGS -> KnowledgeSettings(
                     all=bank,filter=filter,count=count,
                     withAi=withAi,duelMode=duelMode,aiLevel=aiLevel,
@@ -180,10 +202,10 @@ private fun WorldApp() {
                     onBack={save();home()}
                 )
                 STUDY -> key(sessionNonce) {StudyScreen(deck,narrator,autoRead,
-                    onBack={exitConfirm=true},onAgain={start(STUDY)},onHome={home()},
+                    onBack={exitConfirm=true},onAgain={start(STUDY)},onPractice={launchDeck(QUIZ,deck.shuffled())},onHome={home()},
                     onCompleted={roundCompleted=true})}
                 QUIZ -> key(sessionNonce) {ChallengeScreen(deck,narrator,autoRead,
-                    onBack={exitConfirm=true},onAgain={start(QUIZ)},onHome={home()},
+                    onBack={exitConfirm=true},onAgain={start(QUIZ)},onRetry={launchDeck(QUIZ,it.shuffled())},onHome={home()},
                     onCompleted={roundCompleted=true},
                     onFinished={correct->
                         prefs.edit().putInt("played",prefs.getInt("played",0)+1)

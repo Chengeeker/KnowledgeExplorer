@@ -49,12 +49,8 @@ internal object CantoneseChallengeRules {
 
     fun choices(target:CantoneseWord,entries:List<CantoneseWord>,
                 random:Random=Random.Default):List<CantoneseWord> {
-        val same=entries.filter {it.id!=target.id && it.category==target.category}
-        val others=entries.filter {it.id!=target.id && it.category!=target.category}
-        require(same.size+others.size>=3)
-        val chosen=(listOf(target)+same.shuffled(random).take(3)
-            +others.shuffled(random).take((3-same.size).coerceAtLeast(0))).take(4)
-        return chosen.shuffled(random)
+        require(entries.size>=4)
+        return CantoneseRules.options(entries,target,random)
     }
 }
 
@@ -66,7 +62,7 @@ internal fun CantoneseChallengeScreen(
     traditional:Boolean,
     slow:Boolean,
     voice:CantoneseSpeaker,
-    onRecognized:(CantoneseWord)->Unit,
+    onAttempt:(CantoneseWord,Boolean)->Unit,
     onCompleted:()->Unit,
     tabletLandscape:Boolean=false
 ) {
@@ -150,12 +146,15 @@ internal fun CantoneseChallengeScreen(
                                 feedback?.tap()
                                 voice.stop()
                                 if(option.id==current.id) {
-                                    if(selected==null && mistakes==0) correct++
+                                    if(mistakes==0) {
+                                        correct++
+                                        onAttempt(current,true)
+                                    }
                                     selected=current.id
-                                    onRecognized(current)
                                     feedback?.success()
                                     voice.speak(current,slow)
                                 } else {
+                                    if(mistakes==0)onAttempt(current,false)
                                     selected=option.id
                                     mistakes++
                                     feedback?.error()
@@ -174,11 +173,11 @@ internal fun CantoneseChallengeScreen(
                 }
             }
             if(selected==current.id) {
-                Text("✅ 答对啦！${current.meaning}，下次可以在生活中试着说。",
+                Text("✅ 答对啦！${current.explain(showJyutping)}",
                     color=Ink,fontSize=14.sp)
 
             } else {
-                Text(if(mistakes>0) "差一点，再试一次就好！" else
+                Text(if(mistakes>0) "想想看。${current.tip}。" else
                     "先听再猜，不会也没关系。",color=Ink,fontSize=13.sp)
             }
         }
