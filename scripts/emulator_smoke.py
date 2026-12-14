@@ -1,0 +1,84 @@
+"""Smoke test on a disposable GitHub Actions emulator. Never target a personal device."""
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+from xml.etree import ElementTree as ET
+
+if os.getenv("GITHUB_ACTIONS") != "true":
+    raise SystemExit("This smoke test is only for ephemeral CI emulators.")
+out = Path("smoke")
+out.mkdir(exist_ok=True)
+
+
+def adb(*args):
+    return subprocess.check_output(["adb", *map(str,args)], timeout=45)
+
+
+def shell(*args):
+    return adb("shell", *args).decode().strip()
+
+
+if shell("getprop","ro.kernel.qemu") != "1":
+    raise SystemExit("Expected a disposable emulator")
+
+
+def snapshot(name):
+    (out / (name+".png")).write_bytes(adb("exec-out","screencap","-p"))
+
+
+def locate(label, exact=False):
+    for _ in range(6):
+        time.sleep(.6)
+        shell("uiautomator","dump","/sdcard/knowledge.xml")
+        nodes=ET.fromstring(adb("exec-out","cat","/sdcard/knowledge.xml"))
+        for node in nodes.iter("node"):
+            text=node.get("text","")
+            if (text==label if exact else label in text):
+                print("Found",label,node.get("bounds"))
+                return list(map(int,re.findall(r"-?\d+",node.get("bounds"))))
+    print([el.get("text") for el in nodes.iter("node") if el.get("text")])
+    raise AssertionError("Missing control: "+label)
+
+
+def tap(label,exact=False):
+    left,top,right,bottom=locate(label,exact)
+    shell("input","tap",(left+right)//2,(top+bottom)//2)
+
+
+try:
+    print(adb("install","-r","app/build/outputs/apk/debug/app-debug.apk"))
+    shell("wm","size","1080x2160")
+    shell("wm","density","420")
+    shell("am","start","-W","-n","com.game.knowledge/.MainActivity")
+    locate("科普小课堂")
+    tap("修改")
+    locate("学习年级")
+    tap("3年级",True)
+    locate("加入拓展题")
+    snapshot("phone-grade")
+    tap("传统文化")
+    locate("四大发明")
+    tap("四大发明")
+    locate("✓ 四大发明")
+    snapshot("phone-scope")
+    tap("完成 ·")
+    locate("3年级 · 传统文化 · 四大发明")
+    shell("wm","density","240")
+    shell("wm","size","1920x1200")
+    time.sleep(2)
+    tap("修改")
+    locate("✓ 四大发明")
+    snapshot("tablet-scope")
+    tap("完成 ·")
+    tap("科普小课堂")
+    locate("四大发明")
+    time.sleep(3.5)
+    tap("揭晓答案")
+    locate("收藏")
+    snapshot("tablet-lesson")
+    print("SCOPE_AND_LESSON_SMOKE_OK")
+finally:
+    snapshot("last")
+    print(shell("logcat","-d","-b","crash")[-1400:])

@@ -212,6 +212,7 @@ fun StudyScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
     }
     val q=questions[index]
     val journal=LocalJournal.current
+    DisposableEffect(q.id) { onDispose { narrator.stop() } }
     val thinkingStartedAt=remember(q.id) {SystemClock.elapsedRealtime()}
     var thinkingClock by remember(q.id) {mutableLongStateOf(thinkingStartedAt)}
     LaunchedEffect(q.id) {
@@ -301,7 +302,7 @@ private fun StudyBody(q:KnowledgeQuestion,reveal:Boolean,narrator:MandarinNarrat
 @Composable
 fun ChallengeScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
                     autoRead:Boolean,onBack:()->Unit,onAgain:()->Unit,
-                    onFinished:(Int)->Unit,onRetry:(List<KnowledgeQuestion>)->Unit,onHome:()->Unit,onCompleted:()->Unit) {
+                    againLabel:String,onFinished:(Int)->Unit,onRetry:(List<KnowledgeQuestion>)->Unit,onHome:()->Unit,onCompleted:()->Unit) {
     if(questions.isEmpty()) return
     var index by remember(questions) { mutableIntStateOf(0) }
     var score by remember(questions) { mutableIntStateOf(0) }
@@ -310,11 +311,12 @@ fun ChallengeScreen(questions:List<KnowledgeQuestion>,narrator:MandarinNarrator,
     val mistakes=remember(questions) { mutableStateListOf<KnowledgeQuestion>() }
     if(index>=questions.size) {
         LaunchedEffect(questions) {onFinished(score);onCompleted()}
-        QuizResultScreen(questions.size,score,mistakes,onAgain,onHome) { onRetry(mistakes.toList()) }
+        QuizResultScreen(questions.size,score,mistakes,onAgain,onHome,againLabel) { onRetry(mistakes.toList()) }
         return
     }
     val q=questions[index]
     val journal=LocalJournal.current
+    DisposableEffect(q.id) { onDispose { narrator.stop() } }
     val thinkingStartedAt=remember(q.id) {SystemClock.elapsedRealtime()}
     var thinkingClock by remember(q.id) {mutableLongStateOf(thinkingStartedAt)}
     LaunchedEffect(q.id) {
@@ -452,7 +454,7 @@ fun ResultPage(title:String,details:String,onBack:()->Unit,onAgain:()->Unit,agai
                 PinyinText(title,fontSize=30.sp,fontWeight=FontWeight.Black,color=Ink)
                 PinyinText(details,fontSize=18.sp,color=Ink,textAlign=TextAlign.Center)
                 LargeAction("练练刚才学的",onPractice,Modifier.fillMaxWidth(),Sea)
-                        KidPill(againLabel,onAgain,Modifier.fillMaxWidth())
+                KidPill(againLabel,onAgain,Modifier.fillMaxWidth())
                 KidLink("返回首页",onBack)
             }
         }

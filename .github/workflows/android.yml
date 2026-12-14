@@ -20,11 +20,17 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+      - name: Rebuild lessons and check reproducibility
+        run: |
+          python3 question_bank/convert_bank.py
+          git diff --exit-code --ignore-space-at-eol -- question_bank/export
       - name: Install Android platform
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37.2' 'build-tools;37.0.0'
       - name: Unit tests and unsigned arm64 APK
         run: bash gradlew :app:testDebugUnitTest :app:assembleRelease --console=plain --stacktrace
+      - name: Check packaged lessons, test reports and routes
+        run: python3 scripts/verify_release.py --apk app/build/outputs/apk/release/app-release-unsigned.apk
       - uses: actions/upload-artifact@v4
         with:
           name: knowledge-arm64
@@ -33,3 +39,35 @@ jobs:
             app/build/test-results/testDebugUnitTest/TEST-*.xml
           if-no-files-found: error
           retention-days: 7
+
+  emulator:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ui]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Prepare debug APK for the ephemeral test device
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37.2' 'build-tools;37.0.0'
+          bash gradlew :app:assembleDebug --console=plain
+          sudo setfacl -m "u:$USER:rw" /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: python3 scripts/emulator_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layout-checks
+          path: smoke/*.png
+          retention-days: 3

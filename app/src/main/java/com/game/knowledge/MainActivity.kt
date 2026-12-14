@@ -111,6 +111,8 @@ private fun WorldApp() {
     var duelMode by rememberSaveable {mutableStateOf(prefs.getString("duelMode","速度优先") ?: "速度优先")}
     var aiLevel by rememberSaveable {mutableIntStateOf(prefs.getInt("aiLevel",0))}
     var deck by remember {mutableStateOf<List<KnowledgeQuestion>>(emptyList())}
+    var remaining by remember { mutableStateOf<List<KnowledgeQuestion>>(emptyList()) }
+    var targeted by remember { mutableStateOf(false) }
     var sessionNonce by rememberSaveable {mutableIntStateOf(0)}
     var exitConfirm by remember {mutableStateOf(false)}
     var noQuestions by remember {mutableStateOf(false)}
@@ -133,9 +135,11 @@ private fun WorldApp() {
             .putBoolean("withAi",withAi).putString("duelMode",duelMode)
             .putInt("aiLevel",aiLevel).apply()
     }
-    fun launchDeck(next:String, selected:List<KnowledgeQuestion>) {
+    fun launchDeck(next:String, selected:List<KnowledgeQuestion>, practice:Boolean=true) {
         if(selected.isEmpty()) {noQuestions=true;return}
         narrator.stop()
+        targeted=practice
+        remaining=if(practice && next==QUIZ) selected.drop(count) else emptyList()
         deck=selected.take(count)
         roundCompleted=false
         sessionNonce++
@@ -148,7 +152,7 @@ private fun WorldApp() {
         if(selected.isEmpty()) {noQuestions=true;return}
         prefs.edit().putString("recentQuestionIds",
             (selected.map { it.id }+previous).distinct().take(120).joinToString(",")).apply()
-        launchDeck(next,selected)
+        launchDeck(next,selected,practice=false)
     }
     fun home() {narrator.stop();audio.setNarrating(false);screen=HOME}
     LaunchedEffect(screen,deck) {
@@ -205,7 +209,23 @@ private fun WorldApp() {
                     onBack={exitConfirm=true},onAgain={start(STUDY)},onPractice={launchDeck(QUIZ,deck.shuffled())},onHome={home()},
                     onCompleted={roundCompleted=true})}
                 QUIZ -> key(sessionNonce) {ChallengeScreen(deck,narrator,autoRead,
-                    onBack={exitConfirm=true},onAgain={start(QUIZ)},onRetry={launchDeck(QUIZ,it.shuffled())},onHome={home()},
+                    onBack={exitConfirm=true},againLabel=when {
+                        remaining.isNotEmpty() -> "继续练习 · 还剩${remaining.size}题"
+                        targeted -> "返回我的探索"
+                        else -> "再挑战一轮"
+                    },
+                    onAgain={
+                        when {
+                            remaining.isNotEmpty() -> launchDeck(QUIZ,remaining)
+                            targeted -> { narrator.stop(); screen=JOURNAL }
+                            else -> start(QUIZ)
+                        }
+                    },
+                    onRetry={
+                        val pending=remaining
+                        launchDeck(QUIZ,it.shuffled())
+                        remaining=pending
+                    },onHome={home()},
                     onCompleted={roundCompleted=true},
                     onFinished={correct->
                         prefs.edit().putInt("played",prefs.getInt("played",0)+1)

@@ -103,6 +103,8 @@ def main():
     from runpy import run_path
     run_path(str(BASE/"merge_poetry_source.py"))
     run_path(str(BASE/"merge_poster_poetry.py"))
+    from primary_lessons import finish_lessons
+    parsed=finish_lessons(OUTPUT)
     run_path(str(BASE/"build_cantonese_bank.py"))
     (BASE/"judgment_conversions.json").write_text(json.dumps(conversions,ensure_ascii=False,indent=2),encoding="utf-8")
     (BASE/"review_mismatches.json").unlink(missing_ok=True)

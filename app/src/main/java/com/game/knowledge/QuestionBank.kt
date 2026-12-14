@@ -17,7 +17,8 @@ data class KnowledgeQuestion(
     val explanation: String,
     val source: String,
     val extension: Boolean = false,
-    val diagram: String = ""
+    val diagram: String = "",
+    val family: String = ""
 )
 
 data class QuestionFilter(
@@ -105,7 +106,7 @@ object KnowledgeBank {
                 q.getString("question"), q.getString("answer"),
                 (0 until opt.length()).map { opt.getString(it) },
                 q.getString("explanation"), q.optString("source", ""),
-                q.optBoolean("extension"), q.optString("diagram")
+                q.optBoolean("extension"), q.optString("diagram"), q.optString("family")
             )
         }
     }
@@ -122,9 +123,25 @@ object KnowledgeBank {
         questions: List<KnowledgeQuestion>, filter: QuestionFilter, count: Int,
         random: Random = Random.Default, avoidIds: Set<String> = emptySet()
     ): List<KnowledgeQuestion> {
-        val pool = matching(questions, filter).shuffled(random)
-        return (pool.filter { it.id !in avoidIds } +
-            pool.filter { it.id in avoidIds }).take(count.coerceAtLeast(1))
+        val pool = matching(questions,filter)
+        // Rotate through skills before showing another version of the same exercise.
+        // Choose within the recent bucket by age when the whole topic has been seen.
+        val age = avoidIds.withIndex().associate { it.value to it.index }
+        val (recent,fresh) = pool.partition { it.id in avoidIds }
+        val skills = mutableMapOf<String,Int>()
+        val limit = count.coerceAtLeast(1)
+        fun spaced(items:List<KnowledgeQuestion>):List<KnowledgeQuestion> {
+            return items.map { q ->
+                val key = q.family.ifEmpty { q.id }
+                val position = skills.getOrDefault(key,0)
+                skills[key] = position+1
+                position to q
+            }.sortedBy { it.first }.map { it.second }
+        }
+        val first = spaced(fresh.shuffled(random)).take(limit)
+        if(first.size==limit) return first
+        val oldest = recent.sortedByDescending { age[it.id] }
+        return first + spaced(oldest).take(limit-first.size)
     }
 }
 

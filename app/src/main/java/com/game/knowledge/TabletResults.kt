@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 internal fun QuizResultScreen(
     total:Int,score:Int,mistakes:List<KnowledgeQuestion>,
-    onAgain:()->Unit,onHome:()->Unit,onRetry:()->Unit
+    onAgain:()->Unit,onHome:()->Unit,againLabel:String,onRetry:()->Unit
 ) {
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
         val tabletLandscape=ResponsiveWindowPolicy.tabletLandscape(maxWidth.value,maxHeight.value)
@@ -34,7 +34,7 @@ internal fun QuizResultScreen(
                             fontSize=17.sp,color=Ink)
                     }
                     if(mistakes.isNotEmpty()) KidPill("重练本轮错题",onRetry,Modifier.fillMaxWidth())
-                    LargeAction("再挑战一轮",onAgain,Modifier.fillMaxWidth(),Coral)
+                    LargeAction(againLabel,onAgain,Modifier.fillMaxWidth(),Coral)
                     KidPill("🏠 返回首页",onHome,Modifier.fillMaxWidth())
                 }
                 StoryCard(Modifier.weight(1.2f).fillMaxHeight()) {
@@ -45,15 +45,14 @@ internal fun QuizResultScreen(
                         .verticalScroll(rememberScrollState()),
                         verticalArrangement=Arrangement.spacedBy(13.dp)){
                         if(mistakes.isEmpty())
-                            PinyinText("每轮都会优先抽取最近没做过的题，继续探索新知识吧！",
+                            PinyinText("隔天再来复习，看看哪些知识已经记牢了。",
                                 fontSize=17.sp,color=Sea)
                         mistakes.forEach {q->
                             PinyinText("• ${q.question}",fontSize=17.sp,
                                 fontWeight=FontWeight.Black,color=Ink)
                             PinyinText("正确答案：${q.answer}",fontSize=16.sp,
                                 fontWeight=FontWeight.Bold,color=Sea)
-                            PinyinText("💡 ${q.explanation}",fontSize=15.sp,
-                                lineHeight=23.sp,color=Ink)
+                            LessonExplanation(q)
                         }
                     }
                 }
@@ -74,12 +73,11 @@ internal fun QuizResultScreen(
                         PinyinText("• ${q.question}",fontSize=15.sp,
                             fontWeight=FontWeight.Bold,color=Ink)
                         PinyinText("答案：${q.answer}",fontSize=15.sp,color=Sea)
-                        PinyinText("💡 解析：${q.explanation}",fontSize=13.sp,
-                            color=Ink.copy(alpha=.84f),lineHeight=19.sp)
+                        LessonExplanation(q)
                     }
                 }
                 if(mistakes.isNotEmpty()) KidPill("重练本轮错题",onRetry,Modifier.fillMaxWidth())
-                    LargeAction("再挑战一轮",onAgain,Modifier.fillMaxWidth(),Coral)
+                LargeAction(againLabel,onAgain,Modifier.fillMaxWidth(),Coral)
                 KidLink("返回首页",onHome)
             }
         }

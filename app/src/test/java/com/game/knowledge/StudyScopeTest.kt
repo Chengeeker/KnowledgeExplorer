@@ -42,4 +42,16 @@ class StudyScopeTest {
         assertFalse(mastered.due(62))
         assertTrue(mastered.next(false,63).due(63))
     }
+
+    @Test fun variantsRotateEvenWhenOneSkillHasManyMoreCards() {
+        val examples=(1..20).map { item.copy(id="a$it",family="shop") }
+        val group=examples+item+item.copy(id="b",family="clock")
+        repeat(16) { seed ->
+            val deck=KnowledgeBank.round(group,QuestionFilter(),3,kotlin.random.Random(seed))
+            assertEquals(setOf("shop","clock",""),deck.map { it.family }.toSet())
+        }
+        val older=KnowledgeBank.round(examples,QuestionFilter(),4,
+            avoidIds=examples.map { it.id }.toSet())
+        assertEquals(listOf("a20","a19","a18","a17"),older.map { it.id })
+    }
 }
