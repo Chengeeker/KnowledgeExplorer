@@ -8,6 +8,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -44,6 +45,7 @@ private const val TASK="task"
 private const val TIME="time"
 private const val PRICE="price"
 private const val REVIEW="review"
+private const val STORIES="stories"
 
 @Composable
 internal fun CantonesePicture(word:CantoneseWord,size:Int) {
@@ -74,6 +76,7 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
     val recorder=remember {CantoneseVoiceRecorder(context.applicationContext)}
     val lifecycle=LocalLifecycleOwner.current.lifecycle
     var page by rememberSaveable { mutableStateOf(HUB) }
+    var returnToStory by rememberSaveable { mutableStateOf(false) }
     var showJyutping by rememberSaveable { mutableStateOf(prefs.getBoolean("jyutping",false)) }
     var traditional by rememberSaveable { mutableStateOf(prefs.getBoolean("traditional",false)) }
     var slow by rememberSaveable { mutableStateOf(prefs.getBoolean("slow",false)) }
@@ -139,11 +142,14 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
             onNarrating(false)
         }
     }
-    BackHandler(enabled=page!=HUB) {
+    fun goBack() {
         if(recordingKey!=null) finishRecording(save=false)
         voice.stop()
-        page=HUB
+        notice=""
+        page=if(page==SPEAK && returnToStory)STORIES else HUB
+        returnToStory=false
     }
+    BackHandler(enabled=page!=HUB) {goBack()}
 
     fun open(next:String) {
         if(recordingKey!=null) finishRecording(save=false)
@@ -172,7 +178,9 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
     // Keep page header and next action on-screen for landscape quizzes.
     // Hub, lessons, speaking exercises and phones retain normal scrolling.
     val hubScroll=rememberScrollState()
+    val storyScroll=rememberScrollState()
     val exerciseScroll=key(page){rememberScrollState()}
+    val scroll=when(page) {HUB->hubScroll;STORIES->storyScroll;else->exerciseScroll}
     CompositionLocalProvider(LocalShowPinyin provides false) {
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
             val columns=if(maxWidth>=680.dp)2 else 1
@@ -180,12 +188,12 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
                 page in setOf(REVIEW,LISTEN,DIMSUM,BRIDGE,TREASURE,DIALOGUE,
                     SENTENCE,LISTEN_ANSWER,TASK,TIME,PRICE)
             Column(Modifier.fillMaxSize()
-                .then(if(tabletQuiz) Modifier else Modifier.verticalScroll(if(page==HUB)hubScroll else exerciseScroll))
+                .then(if(tabletQuiz) Modifier else Modifier.verticalScroll(scroll))
                 .padding(horizontal=16.dp,vertical=12.dp),
                 verticalArrangement=Arrangement.spacedBy(if(tabletQuiz) 8.dp else 13.dp)) {
             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
                 KidPill("← 返回",{
-                    if(page==HUB) onBack() else open(HUB)
+                    if(page==HUB) onBack() else goBack()
                 })
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
@@ -263,6 +271,18 @@ fun CantonesePlayground(onBack:()->Unit,onNarrating:(Boolean)->Unit) {
                     recordingKey=recordingKey,
                     onStopRecord={finishRecording()},
                     onNotice={notice=it})
+                STORIES -> CantoneseStoryHouse(all,voice,slow,traditional,showJyutping) {entry->
+                    val index=all.filter {it.kind==entry.kind && it.category==entry.category}
+                        .indexOfFirst {it.id==entry.id}
+                    if(index>=0) {
+                        voice.stop()
+                        prefs.edit().putString("speakKind",entry.kind)
+                            .putString("topic.${entry.kind}",entry.category)
+                            .putInt("speak.${entry.kind}.${entry.category}",index).apply()
+                        returnToStory=true
+                        page=SPEAK
+                    }
+                }
                 REVIEW -> {
                     // Do not shrink the active round when a correct answer clears a review item.
                     val pool=remember(words){words.filter {it.id in needsReview}}
@@ -382,6 +402,10 @@ private val activityGroups=listOf(
             Color(0xFFEEE8FF),DIALOGUE),
         CantoActivity("🎭","生活小任务","跟着目标，完成一段生活对话。",
             Color(0xFFFFE9D9),TASK),
+    ),
+    "和家人一起玩" to listOf(
+        CantoActivity("📖","粤语故事屋","听六个小故事，挑一句跟读，再和家人演一演",
+            Color(0xFFFFF2D5),STORIES)
     )
 )
 
@@ -438,7 +462,7 @@ private fun CantoVoiceVolume(current:Int,onChange:(Int)->Unit,onPreview:()->Unit
 }
 
 @Composable
-private fun CantoToggle(label:String,checked:Boolean,onChange:(Boolean)->Unit) {
+internal fun CantoToggle(label:String,checked:Boolean,onChange:(Boolean)->Unit) {
     val feedback=LocalKidFeedback.current
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
         .background(Color(0xFFF4F9F6)).clickable {feedback?.tap();onChange(!checked)}
