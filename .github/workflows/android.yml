@@ -20,9 +20,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - uses: android-actions/setup-android@v3
       - name: Install Android platform
-        run: sdkmanager 'platforms;android-37.2' 'build-tools;37.0.0'
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37.2' 'build-tools;37.0.0'
       - name: Unit tests and unsigned arm64 APK
         run: bash gradlew :app:testDebugUnitTest :app:assembleRelease --console=plain --stacktrace
       - uses: actions/upload-artifact@v4
