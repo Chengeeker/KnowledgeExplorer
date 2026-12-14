@@ -71,6 +71,14 @@ def check_questions(questions):
     assert len({q["question"].strip() for q in questions}) == len(questions), "Repeated prompts"
     assert len({q["explanation"].strip() for q in questions}) == len(questions), "Repeated explanations"
     assert {q["grade"] for q in questions} == set(range(1, 7)), "Expected primary grades 1 through 6"
+    core = [q for q in questions if not q.get("extension")]
+    assert len(questions) - len(core) <= len(questions) // 50, "More than 2% extension items"
+    def scope(q):
+        return (q["grade"], q["domain"], q["topic"])
+    assert set(map(scope, core)) == set(map(scope, questions)), "Topic has no primary exercises"
+    for q in core:
+        if q["grade"] <= 2:
+            assert "光合作用" not in q["question"] + "".join(q["options"]), q["id"]
     boilerplate = ("对应的正确答案是", "由原判断题转换", "原问题的答案是")
     for q in questions:
         key = q["id"]

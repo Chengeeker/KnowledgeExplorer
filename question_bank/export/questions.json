@@ -10010,15 +10010,15 @@
     "topic": "生长与传播",
     "kind": "填空题",
     "stars": 1,
-    "question": "大多数绿色植物进行光合作用时，需要哪种气体？",
-    "answer": "二氧化碳",
+    "question": "光只从窗户那边照进来，豆苗的茎容易朝哪边弯？",
+    "answer": "有光的窗边",
     "options": [
-      "二氧化碳",
-      "氧气",
-      "氮气",
-      "氦气"
+      "有光的窗边",
+      "背光的墙角",
+      "花盆的底部",
+      "浇水的小壶"
     ],
-    "explanation": "绿色植物的叶子在阳光下，能用水和二氧化碳给自己做“食物”。这个过程叫光合作用。",
+    "explanation": "窗边的光从一侧照进来，豆苗的茎会慢慢朝有光的方向弯。每天在同一个位置画一画，就能看出变化。",
     "source": "https://www.ictr.edu.cn/download_center/ywjy.html",
     "source_explanation": "绿色植物利用光能把水和二氧化碳转为有机物。",
     "explanation_method": "manual_lower_primary"
@@ -10030,18 +10030,19 @@
     "topic": "生长与传播",
     "kind": "填空题",
     "stars": 1,
-    "question": "绿色植物光合作用时通常向外释放什么气体？",
-    "answer": "氧气",
+    "question": "种下一颗绿豆，先长出小根，接着嫩芽钻出土。再过几天通常会看到什么？",
+    "answer": "小叶子展开",
     "options": [
-      "氮气",
-      "氧气",
-      "二氧化碳",
-      "氦气"
+      "小叶子展开",
+      "豆荚已经成熟",
+      "长出了树皮",
+      "结出一串果实"
     ],
-    "explanation": "绿叶利用阳光制造养分时，还会把氧气放到空气中。这些氧气可以供人和许多动物呼吸。",
+    "explanation": "刚长出的小根会先钻进土里，嫩芽慢慢向上长，随后小叶子展开。每天画一张，就能给豆苗排出成长顺序。",
     "source": "https://www.ictr.edu.cn/download_center/ywjy.html",
     "source_explanation": "光合作用中释放氧气。",
-    "explanation_method": "manual_lower_primary"
+    "explanation_method": "manual_lower_primary",
+    "diagram": "path:长出小根:嫩芽出土:展开小叶"
   },
   {
     "id": "GK2-0229",
@@ -12311,18 +12312,19 @@
     "topic": "太阳与月球",
     "kind": "填空题",
     "stars": 1,
-    "question": "太阳光对地球上的绿色植物有什么重要作用？",
-    "answer": "提供光合作用所需的能量",
+    "question": "四盆豆苗浇水一样多，温度也一样。哪一盆更容易长得健壮？",
+    "answer": "白天能见到阳光的",
     "options": [
-      "提供光合作用所需的能量",
-      "让植物不再需要养分",
-      "直接提供土壤中的矿物盐",
-      "阻止植物吸收水分"
+      "白天能见到阳光的",
+      "一直盖着黑布的",
+      "整天放在暗柜里的",
+      "藏在不透光的箱子里的"
     ],
-    "explanation": "绿叶像一座小厨房。它用阳光提供的能量，把水和空气中的二氧化碳做成植物生长需要的养分。",
+    "explanation": "绿叶像一座小厨房，能借助阳光给植物制造养分。水分和温度都合适时，豆苗在有光的地方更容易长得健壮。",
     "source": "https://www.ictr.edu.cn/download_center/ywjy.html",
     "source_explanation": "植物利用太阳能合成有机物。",
-    "explanation_method": "manual_lower_primary"
+    "explanation_method": "manual_lower_primary",
+    "diagram": "path:阳光照在绿叶上:制造养分:豆苗生长"
   },
   {
     "id": "GK2-0343",
@@ -21653,20 +21655,21 @@
     "grade": 3,
     "domain": "自然科学",
     "topic": "简单物理",
-    "kind": "填空题",
+    "kind": "单选题",
     "stars": 2,
-    "question": "铁钉生锈是物理变化还是化学变化？",
-    "answer": "化学变化",
+    "question": "铁栏杆淋了很多次雨，表面多了一层红褐色、容易掉落的东西。它最可能是什么？",
+    "answer": "铁锈",
     "options": [
-      "只是形状变化",
-      "只是位置变化",
-      "化学变化",
-      "物理变化"
+      "铁锈",
+      "冰霜",
+      "水珠",
+      "白色盐粒"
     ],
-    "explanation": "铁锈和原来的铁在颜色、质地上都不同。有新物质生成是化学变化的线索。",
-    "source": "https://www.ictr.edu.cn/download_center/ywjy.html",
-    "source_explanation": "铁与环境发生化学反应。",
-    "explanation_method": "reviewed_upper"
+    "explanation": "铁长时间接触水和空气，表面容易出现红褐色的铁锈。铁锈比较松，和原来坚硬的铁不同。",
+    "source": "万象探险家·小学情境题",
+    "source_explanation": "铁长时间接触水和空气，表面容易出现红褐色的铁锈。铁锈比较松，和原来坚硬的铁不同。",
+    "explanation_method": "reviewed_upper",
+    "diagram": "path:铁栏杆:接触水和空气:红褐色铁锈"
   },
   {
     "id": "GK3-0542",
@@ -30457,7 +30460,8 @@
     "explanation": "柬埔寨首都金边靠近湄公河和洞里萨河交汇的地方。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "柬埔寨对应的正确答案是金边。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0606",
@@ -30477,7 +30481,8 @@
     "explanation": "老挝首都万象坐落在湄公河边，隔着这条河可以望见泰国。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "老挝对应的正确答案是万象。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0607",
@@ -30497,7 +30502,8 @@
     "explanation": "缅甸把首都从沿海附近的仰光迁到了内陆的内比都。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "缅甸对应的正确答案是内比都。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0608",
@@ -30517,7 +30523,8 @@
     "explanation": "雅加达位于爪哇岛西北岸，面向爪哇海。印尼由许多岛屿组成。",
     "source": "万象探险家·小学情境题",
     "source_explanation": "雅加达位于爪哇岛西北岸，面向爪哇海。印尼由许多岛屿组成。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0609",
@@ -30557,7 +30564,8 @@
     "explanation": "菲律宾首都马尼拉在吕宋岛西边，靠着一个同名的海湾。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "菲律宾对应的正确答案是马尼拉。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0611",
@@ -30617,7 +30625,8 @@
     "explanation": "巴基斯坦首都伊斯兰堡靠近北部山地，卡拉奇则在南部海边。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "巴基斯坦对应的正确答案是伊斯兰堡。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0614",
@@ -30637,7 +30646,8 @@
     "explanation": "蒙古国首都乌兰巴托位于草原和山地之间，图拉河流过这里。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "蒙古国对应的正确答案是乌兰巴托。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0615",
@@ -30657,7 +30667,8 @@
     "explanation": "尼泊尔首都加德满都在喜马拉雅山南侧，周围群山环绕。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "尼泊尔对应的正确答案是加德满都。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0616",
@@ -30698,7 +30709,8 @@
     "explanation": "孟加拉国河流密布，首都达卡就建在河边，城里常能见到人力三轮车。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "孟加拉国对应的正确答案是达卡。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0618",
@@ -30818,7 +30830,8 @@
     "explanation": "葡萄牙首都里斯本靠近特茹河入海口，从这里向西就到了大西洋。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "葡萄牙对应的正确答案是里斯本。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0624",
@@ -30838,7 +30851,8 @@
     "explanation": "荷兰的首都是阿姆斯特丹。政府和议会主要在海牙，两座城市分工不同。",
     "source": "https://european-union.europa.eu/principles-countries-history/eu-countries/netherlands_uk",
     "source_explanation": "阿姆斯特丹是荷兰的首都；荷兰政府和议会主要位于海牙，两者并不相同。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0625",
@@ -30858,7 +30872,8 @@
     "explanation": "比利时首都布鲁塞尔有一座大广场，周围有许多古老的建筑。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "比利时对应的正确答案是布鲁塞尔。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0626",
@@ -30919,7 +30934,8 @@
     "explanation": "沿波兰的维斯瓦河找，可以找到首都华沙。作曲家肖邦曾在这里生活。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "波兰对应的正确答案是华沙。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0629",
@@ -30999,7 +31015,8 @@
     "explanation": "肯尼亚首都内罗毕在东非高原上，城市附近就有国家公园。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "肯尼亚对应的正确答案是内罗毕。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0633",
@@ -31060,7 +31077,8 @@
     "explanation": "加拿大首都渥太华在渥太华河畔。多伦多人口更多，却不是首都。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "加拿大对应的正确答案是渥太华。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0636",
@@ -31100,7 +31118,8 @@
     "explanation": "巴西曾以海边的里约热内卢为首都，后来把首都迁到了内陆的巴西利亚。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "巴西对应的正确答案是巴西利亚。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0638",
@@ -31120,7 +31139,8 @@
     "explanation": "阿根廷首都布宜诺斯艾利斯靠近拉普拉塔河口，隔河与乌拉圭相望。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "阿根廷对应的正确答案是布宜诺斯艾利斯。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0639",
@@ -31140,7 +31160,8 @@
     "explanation": "智利国土南北狭长，首都圣地亚哥在中部，东面是安第斯山脉。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "智利对应的正确答案是圣地亚哥。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0640",
@@ -31180,7 +31201,8 @@
     "explanation": "新西兰首都惠灵顿在北岛南端，隔着库克海峡和南岛相望。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "新西兰对应的正确答案是惠灵顿。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK4-0642",
@@ -31268,39 +31290,40 @@
     "grade": 4,
     "domain": "地理",
     "topic": "经纬与地图",
-    "kind": "填空题",
+    "kind": "单选题",
     "stars": 2,
-    "question": "纬度从赤道向南北两极一般怎样变化？",
+    "question": "从赤道向北读地球仪，依次看到0°、北纬30°、北纬60°。度数怎样变化？",
     "answer": "逐渐增大",
     "options": [
-      "先减小再增大",
-      "保持不变",
       "逐渐增大",
-      "逐渐减小"
+      "逐渐减小",
+      "保持不变",
+      "忽大忽小"
     ],
-    "explanation": "赤道是零度纬线，往北到北极是北纬九十度，往南到南极是南纬九十度。",
-    "source": "https://oceanservice.noaa.gov/facts/biggestocean.html",
-    "source_explanation": "到两极分别为南纬90°和北纬90°。",
-    "explanation_method": "reviewed_upper"
+    "explanation": "从赤道向北，纬线上的度数从0°开始，经过30°、60°，最后到北极点的90°。越往北，北纬的度数越大。",
+    "source": "万象探险家·小学情境题",
+    "source_explanation": "从赤道向北，纬线上的度数从0°开始，经过30°、60°，最后到北极点的90°。越往北，北纬的度数越大。",
+    "explanation_method": "reviewed_upper",
+    "diagram": "path:赤道 0°:北纬 30°:北纬 60°:北极 90°"
   },
   {
     "id": "GK4-0647",
     "grade": 4,
     "domain": "地理",
     "topic": "经纬与地图",
-    "kind": "填空题",
+    "kind": "单选题",
     "stars": 2,
-    "question": "东经和西经通常用哪两个英文字母表示？",
+    "question": "地图图例写着“东 East，西 West”。按英文首字母，东和西依次用什么表示？",
     "answer": "E和W",
     "options": [
-      "S和W",
-      "N和S",
       "E和W",
-      "E和N"
+      "W和E",
+      "N和S",
+      "S和N"
     ],
-    "explanation": "英语里东是 East，西是 West。取两个词的首字母，东经用 E，西经用 W。",
-    "source": "https://oceanservice.noaa.gov/facts/biggestocean.html",
-    "source_explanation": "E是东经，W是西经。",
+    "explanation": "看地图上的方向标，东是 East，西是 West。取单词开头的字母，东经用 E，西经用 W。",
+    "source": "万象探险家·小学情境题",
+    "source_explanation": "看地图上的方向标，东是 East，西是 West。取单词开头的字母，东经用 E，西经用 W。",
     "explanation_method": "reviewed_upper"
   },
   {
@@ -31308,19 +31331,19 @@
     "grade": 4,
     "domain": "地理",
     "topic": "经纬与地图",
-    "kind": "填空题",
+    "kind": "单选题",
     "stars": 2,
-    "question": "北纬和南纬通常用哪两个英文字母表示？",
-    "answer": "N和S",
+    "question": "地图上有一支写着 N 的指北箭头，和箭头正好相反的是哪一方？",
+    "answer": "南方",
     "options": [
-      "E和W",
-      "N和S",
-      "S和W",
-      "N和E"
+      "南方",
+      "北方",
+      "东方",
+      "西方"
     ],
-    "explanation": "北方的英文 North 以 N 开头，南方的英文 South 以 S 开头，纬度也用这两个字母。",
-    "source": "https://oceanservice.noaa.gov/facts/biggestocean.html",
-    "source_explanation": "N是北纬，S是南纬。",
+    "explanation": "地图上 N 表示北，S 表示南。先看北箭头指向哪里，与它相反的方向就是南。",
+    "source": "万象探险家·小学情境题",
+    "source_explanation": "地图上 N 表示北，S 表示南。先看北箭头指向哪里，与它相反的方向就是南。",
     "explanation_method": "reviewed_upper"
   },
   {
@@ -31328,20 +31351,21 @@
     "grade": 4,
     "domain": "地理",
     "topic": "经纬与地图",
-    "kind": "填空题",
+    "kind": "单选题",
     "stars": 2,
-    "question": "地球仪上的北极点纬度是多少度？",
-    "answer": "北纬90°",
+    "question": "小蚂蚁沿地球仪表面从北极爬到南极，哪条线一定会经过？",
+    "answer": "赤道",
     "options": [
-      "北纬45°",
-      "北纬0°",
-      "北纬90°",
-      "南纬90°"
+      "赤道",
+      "某个国家的边界",
+      "某条河流",
+      "某条铁路"
     ],
-    "explanation": "从赤道向北数到北极点，刚好走过四分之一个圆，纬度就是北纬九十度。",
-    "source": "https://oceanservice.noaa.gov/facts/biggestocean.html",
-    "source_explanation": "极点位于地轴北端。",
-    "explanation_method": "reviewed_upper"
+    "explanation": "赤道像地球仪的腰带，把地球分成南北两半。沿着地球仪表面从北极走向南极，一定要跨过这条分界线。",
+    "source": "万象探险家·小学情境题",
+    "source_explanation": "赤道像地球仪的腰带，把地球分成南北两半。沿着地球仪表面从北极走向南极，一定要跨过这条分界线。",
+    "explanation_method": "reviewed_upper",
+    "diagram": "path:北极:赤道:南极"
   },
   {
     "id": "GK4-0650",
@@ -33352,19 +33376,19 @@
     "grade": 4,
     "domain": "信息科技",
     "topic": "信息与安全",
-    "kind": "填空题",
+    "kind": "单选题",
     "stars": 2,
-    "question": "网页地址以“https”开头通常表示使用了什么？",
-    "answer": "加密的HTTP连接",
+    "question": "陌生网页说“连接已加密”，又让你填家庭住址领礼物。你该怎么做？",
+    "answer": "先不填，找家长核实",
     "options": [
-      "不需要网络的离线连接",
-      "只在手机端运行的连接",
-      "加密的HTTP连接",
-      "没有加密的HTTP连接"
+      "先不填，找家长核实",
+      "有加密就直接填写",
+      "换填同学的地址",
+      "把链接发给全班来领"
     ],
-    "explanation": "网址开头的 HTTPS 表示传输途中有加密保护，网页上的消息是否真实还要另外判断。",
-    "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
-    "source_explanation": "HTTPS保护传输，不能单独证明网站可信。",
+    "explanation": "网址开头的 HTTPS 表示传输途中有加密保护。骗子也能给网页加密，遇到索要个人信息的页面要停下来请家长核实。",
+    "source": "万象探险家·小学情境题",
+    "source_explanation": "网址开头的 HTTPS 表示传输途中有加密保护。骗子也能给网页加密，遇到索要个人信息的页面要停下来请家长核实。",
     "explanation_method": "reviewed_upper"
   },
   {
@@ -42639,19 +42663,19 @@
     "grade": 5,
     "domain": "自然科学",
     "topic": "太阳系与天体",
-    "kind": "填空题",
+    "kind": "单选题",
     "stars": 3,
-    "question": "火星表面的红色主要和哪类物质有关？",
-    "answer": "氧化铁",
+    "question": "火星地面有许多像铁锈一样的红色尘土。阳光照上去，远看这颗行星偏什么颜色？",
+    "answer": "红色",
     "options": [
-      "氧化铁",
-      "叶绿素",
-      "液态水覆盖",
-      "高浓度氮气"
+      "红色",
+      "蓝色",
+      "绿色",
+      "紫色"
     ],
-    "explanation": "火星表面的尘土里含有氧化铁，和铁锈一样带红色，因此火星远看偏红。",
-    "source": "https://science.nasa.gov/solar-system/solar-system-facts/",
-    "source_explanation": "富含铁氧化物的尘埃使表面偏红。",
+    "explanation": "火星地面的尘土里有带红色的氧化铁，颜色很像铁锈。阳光照在这些尘土上，火星远远看去就偏红。",
+    "source": "万象探险家·小学情境题",
+    "source_explanation": "火星地面的尘土里有带红色的氧化铁，颜色很像铁锈。阳光照在这些尘土上，火星远远看去就偏红。",
     "explanation_method": "reviewed_upper"
   },
   {
@@ -42980,20 +43004,21 @@
     "grade": 5,
     "domain": "自然科学",
     "topic": "身边的物质与变化",
-    "kind": "填空题",
+    "kind": "单选题",
     "stars": 3,
-    "question": "地球大气中含量最多的气体是什么？",
-    "answer": "氮气",
+    "question": "100份干燥空气里，氮气约78份，氧气约21份。其他气体合起来约多少份？",
+    "answer": "1份",
     "options": [
-      "氮气",
-      "氧气",
-      "二氧化碳",
-      "氩气"
+      "1份",
+      "21份",
+      "57份",
+      "99份"
     ],
-    "explanation": "把干燥空气按体积平均分成一百份，氮气约占七十八份，氧气约占二十一份。",
-    "source": "https://www.ictr.edu.cn/download_center/ywjy.html",
-    "source_explanation": "干燥空气中氮气体积分数约78%。",
-    "explanation_method": "reviewed_upper"
+    "explanation": "按体积把干燥空气分成100份，氮气约占78份，氧气约占21份，两者合起来约占99份。用100减去99，剩下约1份。",
+    "source": "万象探险家·小学情境题",
+    "source_explanation": "按体积把干燥空气分成100份，氮气约占78份，氧气约占21份，两者合起来约占99份。用100减去99，剩下约1份。",
+    "explanation_method": "reviewed_upper",
+    "diagram": "path:78＋21＝99:100－99＝1:约 1 份"
   },
   {
     "id": "GK5-0882",
@@ -43562,20 +43587,21 @@
     "grade": 5,
     "domain": "自然科学",
     "topic": "植物生态与结构",
-    "kind": "填空题",
+    "kind": "单选题",
     "stars": 3,
-    "question": "植物叶片上的气孔主要帮助进行什么？",
-    "answer": "气体交换与蒸腾",
+    "question": "把干燥透明袋套在几片干爽的绿叶上，扎紧袋口。过一会儿袋里有了小水珠，水主要来自哪里？",
+    "answer": "叶子散出的水蒸气",
     "options": [
-      "只产生种子",
-      "只用于存储淀粉",
-      "气体交换与蒸腾",
-      "只用于支撑花朵"
+      "叶子散出的水蒸气",
+      "袋子外面的泥土",
+      "袋子本身变成的水",
+      "照在袋上的光"
     ],
-    "explanation": "气孔像叶片上的小门，二氧化碳等气体能从这里进出，水蒸气也能从这里散出去。",
-    "source": "https://www.ictr.edu.cn/download_center/ywjy.html",
-    "source_explanation": "气孔调节水分和气体交换。",
-    "explanation_method": "reviewed_upper"
+    "explanation": "气孔像叶片上的小门，水蒸气能通过它散到空气里。袋子兜住了这些水蒸气，遇冷就会出现小水珠。",
+    "source": "万象探险家·小学情境题",
+    "source_explanation": "气孔像叶片上的小门，水蒸气能通过它散到空气里。袋子兜住了这些水蒸气，遇冷就会出现小水珠。",
+    "explanation_method": "reviewed_upper",
+    "diagram": "path:叶片:水蒸气:遇冷形成水珠"
   },
   {
     "id": "GK5-0911",
@@ -43702,19 +43728,19 @@
     "grade": 5,
     "domain": "自然科学",
     "topic": "植物生态与结构",
-    "kind": "填空题",
+    "kind": "单选题",
     "stars": 3,
-    "question": "叶绿体是绿色植物细胞进行什么作用的重要场所？",
-    "answer": "光合作用",
+    "question": "要研究光照对豆苗生长的影响，两盆一样大的豆苗该怎样摆放和照料？",
+    "answer": "光照不同，水量和温度相同",
     "options": [
-      "光合作用",
-      "细胞呼吸作用",
-      "形成血红蛋白",
-      "消化吸收"
+      "光照不同，水量和温度相同",
+      "光照相同，浇水量不同",
+      "光照相同，温度不同",
+      "光照和浇水量都不同"
     ],
-    "explanation": "绿叶里的叶绿体能利用阳光，帮助植物把水和二氧化碳制成养分，这就是光合作用。",
-    "source": "https://www.ictr.edu.cn/download_center/ywjy.html",
-    "source_explanation": "叶绿体含有光合色素。",
+    "explanation": "绿叶借助光，把水和二氧化碳制成养分，这叫光合作用。两盆苗其他条件相同，只改变光照，才好比较光的作用。",
+    "source": "万象探险家·小学情境题",
+    "source_explanation": "绿叶借助光，把水和二氧化碳制成养分，这叫光合作用。两盆苗其他条件相同，只改变光照，才好比较光的作用。",
     "explanation_method": "reviewed_upper"
   },
   {
@@ -54811,7 +54837,8 @@
     "explanation": "雅典所在的希腊位于欧洲东南部。看地图，希腊向南伸入地中海的部分就在巴尔干半岛南端。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "雅典位于希腊境内。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK6-1125",
@@ -54851,7 +54878,8 @@
     "explanation": "印刷没有普及时，人们靠抄写保存书籍。欧洲中世纪的修道院和大学都曾收藏、传授知识。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "不同阶段机构作用不同。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK6-1127",
@@ -55153,7 +55181,8 @@
     "explanation": "第一次世界大战从一九一四年持续到一九一八年，两个年份分别表示开始和结束。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "1914年至1918年。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK6-1142",
@@ -55193,7 +55222,8 @@
     "explanation": "第二次世界大战结束的那一年，《联合国宪章》生效，联合国正式成立。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "《联合国宪章》生效。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK6-1144",
@@ -55313,7 +55343,8 @@
     "explanation": "一九五七年，苏联发射了斯普特尼克一号。它绕地球飞行，开启了人造卫星时代。",
     "source": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
     "source_explanation": "1957年由苏联发射。",
-    "explanation_method": "reviewed_upper"
+    "explanation_method": "reviewed_upper",
+    "extension": true
   },
   {
     "id": "GK6-1150",
@@ -55640,19 +55671,19 @@
     "grade": 6,
     "domain": "传统文化",
     "topic": "中国文化与思想",
-    "kind": "填空题",
+    "kind": "单选题",
     "stars": 4,
-    "question": "中国古代“六艺”中的“御”指什么？",
+    "question": "古画里，一人站在马车上，手握缰绳控制前进方向。他展示的“御”是哪种本领？",
     "answer": "驾车",
     "options": [
-      "驾船",
       "驾车",
-      "骑马",
-      "射箭"
+      "划船",
+      "弹琴",
+      "写字"
     ],
     "explanation": "古人出行常乘马车，负责驾车的人要让马车按方向行进，这项本领叫“御”。",
-    "source": "https://young.dpm.org.cn/info/227",
-    "source_explanation": "古代战车驾驭技能。",
+    "source": "万象探险家·小学情境题",
+    "source_explanation": "古人出行常乘马车，负责驾车的人要让马车按方向行进，这项本领叫“御”。",
     "explanation_method": "reviewed_upper"
   },
   {

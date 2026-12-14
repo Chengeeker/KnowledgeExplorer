@@ -7,10 +7,14 @@ if __package__:
 else:
     from specific_notes import CITY_FEATURES, COUNTRY_LOCATION, POEM_NOTES
 
-# Optional reading beyond the core activities.
-EXTENSIONS = {600, 616, 626, 633, 645, 650, 664, 686, 687, 782, 853, 863,
-              866, 886, 908, 931, 946, 956, 966, 968, 978, 986, 1040, 1076,
-              1082, 1103, 1128, 1136, 1170}
+# Keep less familiar place names and specialist terminology out of ordinary rounds.
+EXTENSIONS = {
+    600,
+    605, 606, 607, 608, 610, 613, 614, 615, 616, 617, 623, 624, 625, 626, 628,
+    632, 633, 635, 637, 638, 639, 641, 645, 650, 664, 686, 687, 782,
+    853, 863, 866, 886, 908, 931, 946, 956, 966, 968, 978, 986,
+    1040, 1076, 1082, 1103, 1124, 1126, 1128, 1136, 1141, 1143, 1149, 1170,
+}
 
 
 def _records(filename):
