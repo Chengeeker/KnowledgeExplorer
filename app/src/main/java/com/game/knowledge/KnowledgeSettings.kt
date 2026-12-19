@@ -13,6 +13,7 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +41,7 @@ fun KnowledgeSettings(
     onMusicEnabled:(Boolean)->Unit,onMusicVolume:(Int)->Unit,onSoundEffects:(Boolean)->Unit,
     onVoicePreview: () -> Unit, onBack: () -> Unit
 ) {
+    val feedback = LocalKidFeedback.current
     val available = remember(all,filter) { KnowledgeBank.matching(all, filter).size }
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
         val wide = maxWidth >= 740.dp && maxWidth > maxHeight
@@ -57,6 +59,8 @@ fun KnowledgeSettings(
                         InteractionSettings(autoRead,haptics,pcmVoice,showPinyin,musicEnabled,musicVolume,soundEffects,
                             voiceReady,voiceStatus,onAutoRead,onHaptics,onPcmVoice,onShowPinyin,
                             onMusicEnabled,onMusicVolume,onSoundEffects,onVoicePreview)
+                        Spacer(Modifier.height(12.dp))
+                        GameAppInfo { feedback?.tap() }
                     }
                 }
             } else {
@@ -67,6 +71,7 @@ fun KnowledgeSettings(
                     InteractionSettings(autoRead,haptics,pcmVoice,showPinyin,musicEnabled,musicVolume,soundEffects,
                         voiceReady,voiceStatus,onAutoRead,onHaptics,onPcmVoice,onShowPinyin,
                         onMusicEnabled,onMusicVolume,onSoundEffects,onVoicePreview)
+                    GameAppInfo { feedback?.tap() }
                 }
             }
             Spacer(Modifier.height(10.dp))
@@ -270,5 +275,24 @@ private fun SettingToggle(title:String,desc:String,selected:Boolean,onChange:(Bo
         }
         Switch(checked=selected,onCheckedChange=null,
             colors=SwitchDefaults.colors(checkedTrackColor=Ink,checkedThumbColor=Color.White))
+    }
+}
+
+@Composable
+private fun GameAppInfo(tap: () -> Unit) {
+    val info = dev.chengeeker.appinfo.rememberAppInfo()
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+        .background(Color.White.copy(alpha = .94f)).padding(vertical = 4.dp)) {
+        listOf("检查更新" to info.check, "关于应用" to info.about,
+            "开放源代码许可" to info.licenses, "隐私政策" to info.privacy).forEach { (label, open) ->
+            Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
+                .clickable(role = Role.Button) { tap(); open() }
+                .padding(horizontal = 18.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                PinyinText(label, Modifier.weight(1f), color = Ink,
+                    fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                androidx.compose.material3.Text("›", color = Ink.copy(alpha = .72f), fontSize = 22.sp)
+            }
+        }
     }
 }
