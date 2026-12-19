@@ -291,7 +291,7 @@ private fun GameAppInfo(tap: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically) {
                 PinyinText(label, Modifier.weight(1f), color = Ink,
                     fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                androidx.compose.material3.Text("›", color = Ink.copy(alpha = .72f), fontSize = 22.sp)
+                PinyinText("›", color = Ink.copy(alpha = .72f), fontSize = 22.sp)
             }
         }
     }
