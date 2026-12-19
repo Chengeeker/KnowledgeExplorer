@@ -283,8 +283,8 @@ private fun GameAppInfo(tap: () -> Unit) {
     val info = dev.chengeeker.appinfo.rememberAppInfo()
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
         .background(Color.White.copy(alpha = .94f)).padding(vertical = 4.dp)) {
-        listOf("检查更新" to info.check, "关于应用" to info.about,
-            "开放源代码许可" to info.licenses, "隐私政策" to info.privacy).forEach { (label, open) ->
+        listOf("检查更新" to info.check, "开放源代码许可" to info.licenses,
+            "隐私政策" to info.privacy, "关于应用" to info.about).forEach { (label, open) ->
             Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
                 .clickable(role = Role.Button) { tap(); open() }
                 .padding(horizontal = 18.dp, vertical = 10.dp),
