@@ -280,7 +280,7 @@ private fun SettingToggle(title:String,desc:String,selected:Boolean,onChange:(Bo
 
 @Composable
 private fun GameAppInfo(tap: () -> Unit) {
-    val info = dev.chengeeker.appinfo.rememberAppInfo()
+    val info = dev.chengeeker.appinfo.rememberAppInfo(tap)
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
         .background(Color.White.copy(alpha = .94f)).padding(vertical = 4.dp)) {
         listOf("检查更新" to info.check, "开放源代码许可" to info.licenses,
