@@ -43,7 +43,7 @@ fun KnowledgeSettings(
 ) {
     val feedback = LocalKidFeedback.current
     val available = remember(all,filter) { KnowledgeBank.matching(all, filter).size }
-    BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+    AdaptiveMenuBox { maxWidth, maxHeight ->
         val wide = maxWidth >= 740.dp && maxWidth > maxHeight
         Column(Modifier.fillMaxSize().padding(horizontal=if(wide) 23.dp else 15.dp,vertical=13.dp)) {
             TopLine("⚙️ 探险设置",onBack)
@@ -158,6 +158,34 @@ private fun QuestionSettings(
             color=Ink,fontSize=14.sp,fontWeight=FontWeight.Bold)
         if (filter.domain!="全部" || filter.includeExtension)
             KidLink("恢复当前年级范围的基础题",{ onFilter(QuestionFilter(filter.grade)) })
+        val previewPool = remember(pool, filter.domain, filter.topic) {
+            KnowledgeBank.matching(pool, filter)
+        }
+        if (previewPool.isNotEmpty()) {
+            var showPreview by remember { mutableStateOf(false) }
+            var sampleOffset by remember(previewPool) { mutableIntStateOf(0) }
+            val sample = previewPool[sampleOffset % previewPool.size]
+            KidLink(if (showPreview) "▾ 收起例题预览" else "▸ 👀 预览一道例题", {
+                showPreview = !showPreview
+            })
+            if (showPreview) {
+                StoryCard(Modifier.fillMaxWidth(), Color.White) {
+                    PinyinText("${sample.grade}年级 · ${sample.domain} · ${sample.topic}",
+                        color = Sea, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    PinyinText(sample.question, color = Ink, fontSize = 15.sp,
+                        fontWeight = FontWeight.Black, lineHeight = 22.sp)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        sample.options.forEachIndexed { idx, opt ->
+                            PinyinText("${'A' + idx}. $opt", color = Ink.copy(alpha = .85f), fontSize = 13.sp)
+                        }
+                    }
+                    if (previewPool.size > 1) {
+                        KidLink("↻ 换一道", { sampleOffset = (sampleOffset + 1) % previewPool.size })
+                    }
+                }
+            }
+        }
     }
 }
 

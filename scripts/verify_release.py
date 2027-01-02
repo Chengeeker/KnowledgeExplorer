@@ -131,7 +131,10 @@ def check_apk(apk):
         assert not any(n.startswith("assets/cantonese_audio/") for n in names), "Obsolete audio assets"
         assert not any("cosyvoice" in n.lower() or "mnn" in n.lower() for n in names), "Bundled model"
         assert apk.stat().st_size < 35_000_000, "Unexpected APK size; check for large models"
-        sound_files = [MAIN / f"res/raw/{name}.wav" for name in ("adventure_loop", "tap", "retry", "success")]
+        sound_files = [MAIN / f"res/raw/{name}.wav" for name in (
+            "adventure_loop", "tap", "retry", "success",
+            "cue_reveal", "cue_badge", "cue_step", "cue_coin", "cue_victory", "cue_bookmark"
+        )]
         expected = Counter(hashlib.sha256(path.read_bytes()).digest() for path in sound_files)
         actual = Counter(hashlib.sha256(bundle.read(n)).digest() for n in names
                          if n.startswith("res/") and n.endswith(".wav"))
@@ -172,11 +175,20 @@ def check_ui_routes():
 
     expect("Duel", "DuelRaceNotice.forSide(speed,raceWinner,0)", "DuelRaceNotice.forSide(speed,raceWinner,1)",
            "if(status.isNotBlank())", "对方已抢答成功", "你抢答成功")
-    expect("MainActivity", "LocalShowPinyin provides showPinyin", 'putBoolean("showPinyin",showPinyin)',
-           "CANTONESE -> CantonesePlayground", "JOURNAL -> JournalScreen", "QuestionFilterChoices.restore(")
+    expect("MainActivity", "LocalShowPinyin provides vm.showPinyin",
+           "CANTONESE -> CantonesePlayground", "JOURNAL -> JournalScreen", "BOARD -> ExplorerBoardScreen",
+           "PrivacyNotice", "enableEdgeToEdge", "MusicContinuityPolicy.shouldPauseForLifecycle",
+           "SoundEffectOnInteraction")
+    expect("KnowledgeViewModel", "QuestionFilterChoices.restore(", "SessionCheckpointStore",
+           "ExplorerBoardStore", "LearningStatsStore", "DailyGoalTracker",
+           "fun openSettings()", 'putBoolean("showPinyin", showPinyin)')
+    expect("Visuals", "fun KnowledgeDialog(")
+    expect("ExplorerBoardEngine", "enum class BoardDecisionKind", "fun routeQuestionPool(")
+    expect("BufferedSpeechPlayer", "prefillStaticPcm(")
     expect("KnowledgeSettings", 'SettingToggle("显示拼音"', 'SettingToggle("加入拓展题"')
-    expect("PinyinText", 'Transliterator.getInstance("Han-Latin")', "PinyinPolicy.glyphs(text)",
-           'appendInlineContent("cell-${cell.offset}",cell.value)')
+    expect("PinyinText", 'Transliterator.getInstance("Han-Latin")', "PinyinSpan",
+           "PinyinLineHeightSpan", "PinyinGlyphLayout.scaleFor")
+    expect("TapGuard", "fun block(", "tapGuardBoundary")
     for name, text in code.items():
         if name != "PinyinText" and not name.startswith("Cantonese"):
             assert not re.search(r"(?<!\w)Text\s*\(", text), f"Bypassed shared pinyin text in {name}"

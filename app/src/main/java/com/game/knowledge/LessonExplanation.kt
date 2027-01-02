@@ -17,7 +17,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import java.util.Locale
 
 /** Only mounted once the solution is visible. Text and narration remain self-contained. */
@@ -39,8 +38,12 @@ internal fun LessonExplanation(q:KnowledgeQuestion) {
         }
     }
     if (journal!=null) {
+        val feedback = LocalKidFeedback.current
         KidLink(if(journal.saved(q.id)) "★ 已收藏 · 点此取消" else "☆ 收藏这张知识卡",
-            {journal.toggle(q.id)},Modifier.heightIn(min=48.dp))
+            {
+                feedback?.cue(KnowledgeCue.BOOKMARK)
+                journal.toggle(q.id)
+            },Modifier.heightIn(min=48.dp))
     }
 }
 
@@ -109,7 +112,7 @@ private fun NumberPicture(type:String, values:List<Int>) {
 internal fun RoundReview(questions:List<KnowledgeQuestion>) {
     var show by remember {mutableStateOf(false)}
     KidPill("查看本轮解析",{show=true},Modifier.fillMaxWidth())
-    if (show) Dialog(onDismissRequest={show=false}) {
+    if (show) KnowledgeDialog(onDismissRequest={show=false}) {
         StoryCard(Modifier.fillMaxWidth().fillMaxHeight(.9f)) {
             TopLine("本轮解析",{show=false})
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),

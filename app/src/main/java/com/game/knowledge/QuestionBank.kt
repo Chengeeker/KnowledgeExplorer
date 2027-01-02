@@ -177,6 +177,17 @@ object DuelRules {
         }
         return random.nextLong(min,max + 1)
     }
+    fun aiAccuracy(level: Int): Double = when (level.coerceIn(0, 3)) {
+        0 -> 0.72
+        1 -> 0.84
+        2 -> 0.92
+        else -> 0.97
+    }
+    fun pickAiAnswer(question: KnowledgeQuestion, level: Int, random: Random = Random.Default): String {
+        if (random.nextDouble() < aiAccuracy(level)) return question.answer
+        val distractors = question.options.filter { it != question.answer }
+        return if (distractors.isEmpty()) question.answer else distractors.random(random)
+    }
     fun winnerByAccuracy(left: Int, right: Int, leftMs: Long, rightMs: Long): Int = when {
         left > right -> 0
         right > left -> 1

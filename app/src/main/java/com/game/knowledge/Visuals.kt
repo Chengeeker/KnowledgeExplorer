@@ -1,19 +1,27 @@
 package com.game.knowledge
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.CornerRadius
@@ -22,6 +30,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 
 val Ink = Color(0xFF214E57)
 val Sea = Color(0xFF138F95)
@@ -38,6 +48,18 @@ fun KnowledgeTheme(content: @Composable () -> Unit) {
         primary=Sea, onPrimary=Color.White, secondary=Coral,
         background=Paper, surface=Paper, onBackground=Ink, onSurface=Ink
     ), content=content)
+}
+
+/** Shared dialog wrapper that suppresses Android's duplicate system click sounds inside modal windows. */
+@Composable
+fun KnowledgeDialog(
+    onDismissRequest: () -> Unit,
+    properties: DialogProperties = DialogProperties(),
+    content: @Composable () -> Unit
+) {
+    Dialog(onDismissRequest = onDismissRequest, properties = properties) {
+        SoundEffectOnInteraction(enabled = false, content = content)
+    }
 }
 
 @Composable
@@ -60,10 +82,14 @@ fun LargeAction(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
                 color: Color=Sea, enabled:Boolean=true) {
     val feedback = LocalKidFeedback.current
     val shape = RoundedCornerShape(19.dp)
-    Box(modifier.heightIn(min=56.dp).clip(shape)
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(if (pressed && enabled) 0.97f else 1f, tween(80), label = "press")
+    Box(modifier.graphicsLayer { scaleX = scale; scaleY = scale }
+        .heightIn(min=56.dp).clip(shape)
         .background(if(enabled) color else color.copy(alpha=.38f))
         .border(2.dp,Color.White.copy(alpha=.8f),shape)
-        .clickable(enabled=enabled) { feedback?.tap();onClick() }
+        .clickable(interactionSource=interactionSource,indication=null,enabled=enabled) { feedback?.tap();onClick() }
         .padding(horizontal=16.dp,vertical=11.dp),contentAlignment=Alignment.Center) {
         PinyinText(text,fontSize=18.sp,fontWeight=FontWeight.ExtraBold,
             color=Color.White,textAlign=TextAlign.Center)
@@ -76,9 +102,13 @@ fun KidPill(label:String,onClick:()->Unit,modifier:Modifier=Modifier,
             vibrateOnClick:Boolean=true) {
     val feedback=LocalKidFeedback.current
     val shape=RoundedCornerShape(17.dp)
-    Box(modifier.heightIn(min=height).clip(shape).background(color)
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(if (pressed) 0.97f else 1f, tween(80), label = "press")
+    Box(modifier.graphicsLayer { scaleX = scale; scaleY = scale }
+        .heightIn(min=height).clip(shape).background(color)
         .border(1.5.dp,Color(0xFFD6E9DD),shape)
-        .clickable {if(vibrateOnClick) feedback?.tap();onClick()}
+        .clickable(interactionSource=interactionSource,indication=null) {if(vibrateOnClick) feedback?.tap();onClick()}
         .padding(horizontal=13.dp,vertical=8.dp),contentAlignment=Alignment.Center) {
         PinyinText(label,color=Ink,fontWeight=FontWeight.ExtraBold,fontSize=14.sp,
             textAlign=TextAlign.Center)
@@ -112,11 +142,15 @@ fun TopLine(title:String,onBack:()->Unit, extra: String?=null,
 fun SelectPill(text: String, active:Boolean,onClick:()->Unit) {
     val feedback=LocalKidFeedback.current
     val shape=RoundedCornerShape(16.dp)
-    Box(Modifier.padding(vertical=3.dp).clip(shape)
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(if (pressed) 0.97f else 1f, tween(80), label = "press")
+    Box(Modifier.graphicsLayer { scaleX = scale; scaleY = scale }
+        .padding(vertical=3.dp).clip(shape)
         .background(if(active) Yellow else Color.White)
         .border(if(active) 2.dp else 1.dp,
             if(active) Color(0xFFFFBB5B) else Color(0xFFD4E5DD),shape)
-        .clickable { feedback?.tap();onClick() }
+        .clickable(interactionSource=interactionSource,indication=null) { feedback?.tap();onClick() }
         .padding(horizontal=12.dp,vertical=10.dp),contentAlignment=Alignment.Center) {
         PinyinText(text,fontSize=14.sp,color=Ink,
             fontWeight=if(active) FontWeight.ExtraBold else FontWeight.Medium)
@@ -200,11 +234,15 @@ fun ChoiceButton(label:String,selected:Boolean?,enabled:Boolean,
         false -> Color(0xFFFFD2C5)
         null -> Color.White
     }
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(if (pressed && enabled) 0.97f else 1f, tween(80), label = "press")
     Box(modifier
+        .graphicsLayer { scaleX = scale; scaleY = scale }
         .heightIn(min=if(compact) 53.dp else 63.dp)
         .clip(RoundedCornerShape(if(compact) 14.dp else 18.dp))
         .background(fill).border(1.5.dp,Color(0xFFC9E3DA),RoundedCornerShape(if(compact) 14.dp else 18.dp))
-        .clickable(enabled=enabled,onClick=onClick)
+        .clickable(interactionSource=interactionSource,indication=null,enabled=enabled,onClick=onClick)
         .padding(horizontal=9.dp,vertical=9.dp),
         contentAlignment=Alignment.Center) {
         PinyinText(label,color=Ink,fontSize=if(compact) 15.sp else 18.sp,

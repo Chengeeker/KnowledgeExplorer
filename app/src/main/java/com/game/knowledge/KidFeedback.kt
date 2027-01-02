@@ -40,6 +40,7 @@ class KidFeedback(context: Context, private val audio: WorldAudio) {
     fun tap() {pulse(14);audio.tap()}
     fun success() {pulse(35);audio.success()}
     fun error() {pulse(38,double=true);audio.retry()}
+    fun cue(cue: KnowledgeCue) {audio.playCue(cue)}
 }
 
 val LocalKidFeedback = compositionLocalOf<KidFeedback?> { null }

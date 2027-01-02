@@ -96,10 +96,11 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
     }
     val activity=LocalContext.current as? Activity
     val feedback=LocalKidFeedback.current
+    val journal=LocalJournal.current
     DisposableEffect(activity,vsAi) {
         val previous=activity?.requestedOrientation
         if(!vsAi) activity?.requestedOrientation=ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-        onDispose {if(previous!=null) activity.requestedOrientation=previous}
+        onDispose {if(previous!=null && !activity.isChangingConfigurations) activity.requestedOrientation=previous}
     }
     var raceIndex by remember(questions) {mutableIntStateOf(0)}
     var leftIndex by remember(questions) {mutableIntStateOf(0)}
@@ -129,6 +130,11 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
         val correct=answer==q.answer
         if(!vsAi || side==0) {
             if(correct) feedback?.success() else feedback?.error()
+        }
+        // Single-player AI duels log the human player's answer for review.
+        // Local 2-player pass-and-play duels never pollute personal learning history.
+        if(vsAi && side==0 && (!speed || !wrongLeft)) {
+            journal?.answer(q.id,correct,q.domain)
         }
         val duration=(clock.now()-(if(side==0) leftStarted else rightStarted))
             .coerceAtLeast(0L)
@@ -213,16 +219,23 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
     val aiIndex=if(speed) raceIndex else rightIndex
     // Coroutines can outlive a recomposition. Always submit against the CURRENT
     // score, question, winning side and answer state, not a captured old closure.
-    val submitCurrentAi by rememberUpdatedState(newValue = { correctAnswer: String ->
+    val submitCurrentAi by rememberUpdatedState(newValue = { chosenAnswer: String ->
         if(vsAi && !finished && (!speed || raceWinner<0)) {
-            submit(1,correctAnswer)
+            submit(1,chosenAnswer)
         }
     })
-    // Each question receives a fresh fixed-range randomized response delay.
+    // Each question receives a fresh fixed-range randomized response delay and tiered accuracy.
     LaunchedEffect(aiIndex,vsAi,aiLevel,speed,questions) {
         if(vsAi && !finished && rightQ!=null) {
             clock.waitFor(DuelRules.reactionMs(aiLevel))
-            questions.getOrNull(aiIndex)?.let { submitCurrentAi(it.answer) }
+            questions.getOrNull(aiIndex)?.let { submitCurrentAi(DuelRules.pickAiAnswer(it,aiLevel)) }
+        }
+    }
+    // If AI misses in speed mode, wait out its lock and let it retry once.
+    LaunchedEffect(wrongRight,raceIndex,vsAi,speed) {
+        if(vsAi && speed && wrongRight && raceWinner<0) {
+            clock.waitFor(DuelRules.reactionMs(aiLevel))
+            questions.getOrNull(raceIndex)?.let { submitCurrentAi(it.answer) }
         }
     }
     if(finished) {
@@ -292,7 +305,9 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
                                 PinyinText(when {
                                     rightQ==null -> "AI 已完成全部题目"
                                     rightFeedback==null -> "AI 正在思考中……"
-                                    mayReveal -> "AI 已答对：${rightQ.answer}"
+                                    wrongRight -> "AI 答错了，正在再想想…"
+                                    mayReveal -> if(rightFeedback?.correct==true) "AI 已答对：${rightQ.answer}"
+                                        else "AI 已答错，正确答案：${rightQ.answer}"
                                     else -> "AI 已提交，等你完成同一道题再揭晓"
                                 },fontSize=18.sp,color=Ink,textAlign=TextAlign.Center,
                                     lineHeight=26.sp)
@@ -328,7 +343,9 @@ fun DuelScreen(questions:List<KnowledgeQuestion>,vsAi:Boolean,speed:Boolean,
                 PinyinText(when {
                     rightQ==null -> "AI 已完成全部题目"
                     rightFeedback==null -> "AI 正在思考中……"
-                    mayReveal -> "AI 已答对：${rightQ.answer}"
+                    wrongRight -> "AI 答错了，正在再想想…"
+                    mayReveal -> if(rightFeedback?.correct==true) "AI 已答对：${rightQ.answer}"
+                        else "AI 已答错，正确答案：${rightQ.answer}"
                     else -> "AI 已提交，等你完成同一道题再揭晓"
                 },fontSize=15.sp,color=Ink)
             }

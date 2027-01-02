@@ -15,8 +15,14 @@ import androidx.compose.ui.unit.sp
 @Composable
 internal fun QuizResultScreen(
     total:Int,score:Int,mistakes:List<KnowledgeQuestion>,
-    onAgain:()->Unit,onHome:()->Unit,againLabel:String,onRetry:()->Unit
+    onAgain:()->Unit,onHome:()->Unit,againLabel:String,
+    maxStreak:Int=0,onRetry:()->Unit
 ) {
+    val stars = QuizResultSummary.starsFor(score, total)
+    val starRow = QuizResultSummary.starRow(stars)
+    val headline = QuizResultSummary.headline(stars)
+    val journal = LocalJournal.current
+    val goalReached = journal?.dailyGoal?.isGoalReachedToday() == true
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
         val tabletLandscape=ResponsiveWindowPolicy.tabletLandscape(maxWidth.value,maxHeight.value)
         if(tabletLandscape){
@@ -25,13 +31,17 @@ internal fun QuizResultScreen(
                 Column(Modifier.weight(.8f).fillMaxHeight(),
                     verticalArrangement=Arrangement.SpaceEvenly,
                     horizontalAlignment=Alignment.CenterHorizontally){
+                    PinyinText(starRow,fontSize=38.sp)
                     PinyinText("🏆 闯关完成！",color=Ink,
                         fontWeight=FontWeight.Black,fontSize=31.sp)
+                    PinyinText(headline,color=Sea,fontSize=17.sp,fontWeight=FontWeight.Bold,textAlign=TextAlign.Center)
                     StoryCard(Modifier.fillMaxWidth(),Color(0xFFFFF2D8)){
                         PinyinText("答对 $score/$total 道",fontSize=28.sp,
                             fontWeight=FontWeight.Black,color=Ink)
                         PinyinText("正确率 ${score*100/total}% · 错题 ${mistakes.size} 道",
                             fontSize=17.sp,color=Ink)
+                        if(maxStreak>=2) PinyinText("🔥 最高连对 $maxStreak 题",fontSize=15.sp,color=Coral,fontWeight=FontWeight.Black)
+                        if(goalReached) PinyinText("🎉 今日探险目标已达成！",fontSize=15.sp,color=Sea,fontWeight=FontWeight.Black)
                     }
                     if(mistakes.isNotEmpty()) KidPill("重练本轮错题",onRetry,Modifier.fillMaxWidth())
                     LargeAction(againLabel,onAgain,Modifier.fillMaxWidth(),Coral)
@@ -60,12 +70,16 @@ internal fun QuizResultScreen(
         } else {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
                 .padding(20.dp),verticalArrangement=Arrangement.spacedBy(15.dp)){
+                PinyinText(starRow,fontSize=34.sp,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())
                 PinyinText("🏆 闯关完成！",fontSize=29.sp,fontWeight=FontWeight.Black,color=Ink)
+                PinyinText(headline,color=Sea,fontSize=16.sp,fontWeight=FontWeight.Bold)
                 StoryCard(Modifier.fillMaxWidth(),Color(0xFFFFF2D8)){
                     PinyinText("答对 $score/$total 道",fontWeight=FontWeight.Black,
                         fontSize=26.sp,color=Ink)
                     PinyinText("正确率 ${score*100/total}% · 错题 ${mistakes.size} 道",
                         fontSize=16.sp,color=Ink)
+                    if(maxStreak>=2) PinyinText("🔥 最高连对 $maxStreak 题",fontSize=15.sp,color=Coral,fontWeight=FontWeight.Black)
+                    if(goalReached) PinyinText("🎉 今日探险目标已达成！",fontSize=15.sp,color=Sea,fontWeight=FontWeight.Black)
                 }
                 if(mistakes.isNotEmpty()) StoryCard(Modifier.fillMaxWidth()){
                     PinyinText("📌 本轮错题回顾",fontSize=20.sp,fontWeight=FontWeight.Black)

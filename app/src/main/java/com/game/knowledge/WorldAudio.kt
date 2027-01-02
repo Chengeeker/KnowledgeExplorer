@@ -10,8 +10,8 @@ import android.os.SystemClock
 import android.util.Log
 
 /**
- * Original Math Planet music/effects reused in the user's other game.
- * Keeps playback on the UI thread; pauses background music for speech and app background.
+ * Original Math Planet music/effects reused in Knowledge Explorer.
+ * Keeps playback on the main looper; pauses background music for speech and app background.
  */
 internal object WorldMusicLevels {
     fun gain(musicEnabled:Boolean,volumePercent:Int,foreground:Boolean,speaking:Boolean):Float {
@@ -23,9 +23,29 @@ internal object WorldMusicLevels {
     }
 }
 
+internal object MusicContinuityPolicy {
+    /** Do not pause BGM during orientation/configuration changes; only when truly backgrounded. */
+    fun shouldPauseForLifecycle(isChangingConfigurations: Boolean): Boolean =
+        !isChangingConfigurations
+
+    /** Restore saved position only if the platform reset playback back to 0 on resume. */
+    fun shouldRestorePosition(currentPositionMs: Int, savedPositionMs: Int): Boolean =
+        savedPositionMs > 250 && currentPositionMs == 0
+}
+
+enum class KnowledgeCue(val rawName: String, val volume: Float) {
+    REVEAL("cue_reveal", 0.55f),
+    BADGE("cue_badge", 0.65f),
+    STEP("cue_step", 0.42f),
+    COIN("cue_coin", 0.58f),
+    VICTORY("cue_victory", 0.68f),
+    BOOKMARK("cue_bookmark", 0.48f)
+}
+
 class WorldAudio(context: Context) {
     private val main = Handler(Looper.getMainLooper())
     private var disposed = false
+    private var configured = false
     private var foreground = false
     private var musicEnabled = true
     private var effectsEnabled = true
@@ -33,6 +53,7 @@ class WorldAudio(context: Context) {
     private var narratorSpeaking = false
     private var fadeSerial = 0
     private var currentVolume = 0f
+    private var pausedMusicPositionMs = 0
     private var lastClickAt = 0L
 
     private val player = runCatching {
@@ -47,7 +68,7 @@ class WorldAudio(context: Context) {
     }.onFailure { Log.w("KnowledgeMusic", "Background music unavailable", it) }.getOrNull()
 
     private val soundPool = runCatching {
-        SoundPool.Builder().setMaxStreams(2)
+        SoundPool.Builder().setMaxStreams(4)
             .setAudioAttributes(AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_GAME)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
@@ -56,11 +77,20 @@ class WorldAudio(context: Context) {
     private val tapId = soundPool?.load(context, R.raw.tap, 1) ?: 0
     private val successId = soundPool?.load(context, R.raw.success, 1) ?: 0
     private val retryId = soundPool?.load(context, R.raw.retry, 1) ?: 0
+    private val cueIds: Map<KnowledgeCue, Int> = KnowledgeCue.entries.associateWith { cue ->
+        val resId = context.resources.getIdentifier(cue.rawName, "raw", context.packageName)
+        if (resId != 0) soundPool?.load(context, resId, 1) ?: 0 else 0
+    }
 
     fun configure(music: Boolean, percent: Int, effects: Boolean) {
         if (disposed) return
+        val clamped = percent.coerceIn(0, 100)
+        if (configured && musicEnabled == music && volumePercent == clamped && effectsEnabled == effects) {
+            return
+        }
+        configured = true
         musicEnabled = music
-        volumePercent = percent.coerceIn(0, 100)
+        volumePercent = clamped
         effectsEnabled = effects
         refresh()
     }
@@ -90,6 +120,7 @@ class WorldAudio(context: Context) {
             runCatching {
                 p.setVolume(0f, 0f)
                 if (p.isPlaying) {
+                    pausedMusicPositionMs = runCatching { p.currentPosition }.getOrDefault(pausedMusicPositionMs)
                     p.pause()
                     if (narratorSpeaking)
                         Log.i("KnowledgeMusic", "BGM paused before speech")
@@ -101,10 +132,14 @@ class WorldAudio(context: Context) {
             if (!p.isPlaying) {
                 currentVolume = 0f
                 p.setVolume(0f, 0f)
+                val currentPos = runCatching { p.currentPosition }.getOrDefault(0)
+                if (MusicContinuityPolicy.shouldRestorePosition(currentPos, pausedMusicPositionMs)) {
+                    runCatching { p.seekTo(pausedMusicPositionMs) }
+                }
                 p.start()
                 Log.i("KnowledgeMusic", "BGM resumed between speech requests")
             }
-            fadeTo(target, 240L)
+            fadeTo(target, 220L)
         }.onFailure { Log.w("KnowledgeMusic", "Start failed", it) }
     }
 
@@ -144,9 +179,16 @@ class WorldAudio(context: Context) {
         runCatching {soundPool?.play(retryId, .53f, .53f, 1, 0, 1f)}
     }
 
+    fun playCue(cue: KnowledgeCue) {
+        if (disposed || !foreground || !effectsEnabled || narratorSpeaking) return
+        val id = cueIds[cue] ?: 0
+        if (id != 0) runCatching { soundPool?.play(id, cue.volume, cue.volume, 1, 0, 1f) }
+    }
+
     fun close() {
         disposed = true
         fadeSerial++
+        pausedMusicPositionMs = 0
         runCatching {
             player?.stop()
             player?.release()

@@ -20,7 +20,7 @@ def check_ui_routes():
     assert 'TopLine("🤖 AI 知识对决",onBack,"🔵 $leftScore : $rightScore 🤖",vibrateOnBack=false)' in duel
     assert 'KidLink("← 返回",onBack,vibrateOnClick=false)' in duel
     assert 'KidPill("← 退出对决",onBack,vibrateOnClick=false)' in duel
-    handler=activity.split("BackHandler(enabled=!exitConfirm && !noQuestions)",1)[1].split("CompositionLocalProvider",1)[0]
+    handler=activity.split("BackHandler(enabled=!exitConfirm && !vm.noQuestions)",1)[1].split("CompositionLocalProvider",1)[0]
     assert "feedback.tap()" not in handler
     assert "if(vibrateOnClick) feedback?.tap()" in visual
     assert "vibrateOnBack:Boolean=true" in visual

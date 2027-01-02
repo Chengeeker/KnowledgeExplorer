@@ -37,6 +37,20 @@ internal object TabletPcmPolicy {
         !started && current
 }
 
+// MODE_STATIC is normally empty after construction. Its first successful write
+// transitions it to INITIALIZED. A second write replaces the start of the clip,
+// so a short write must fail before playback, while fallback is still safe.
+internal inline fun prefillStaticPcm(bytes: Int, state: () -> Int, write: () -> Int) {
+    val initial = state()
+    check(initial == AudioTrack.STATE_NO_STATIC_DATA || initial == AudioTrack.STATE_INITIALIZED) {
+        "Static AudioTrack init failed: state=$initial"
+    }
+    val written = write()
+    check(written == bytes && state() == AudioTrack.STATE_INITIALIZED) {
+        "Static AudioTrack prefill failed: $written/$bytes"
+    }
+}
+
 internal data class SpeechPlaybackResult(val completed:Boolean,val started:Boolean)
 
 internal class BufferedSpeechPlayer {
@@ -286,12 +300,9 @@ internal class BufferedSpeechPlayer {
                 .setTransferMode(AudioTrack.MODE_STATIC)
                 .setBufferSizeInBytes(data.size)
                 .build()
-            check(track.state==AudioTrack.STATE_INITIALIZED)
-            var written=0
-            while(written<data.size && current(token)){
-                val n=track.write(data,written,data.size-written,AudioTrack.WRITE_BLOCKING)
-                check(n>0) {"Static PCM write failed: "+n}
-                written+=n
+            if(!current(token)) return false
+            prefillStaticPcm(data.size, { track.state }) {
+                track.write(data,0,data.size,AudioTrack.WRITE_BLOCKING)
             }
             if(!current(token)) return false
             track.setVolume(1f)

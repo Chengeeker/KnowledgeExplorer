@@ -45,6 +45,14 @@ internal fun TabletStudyBody(
                     if(waitSeconds>0) "🧠 先猜一猜。还有 ${waitSeconds} 秒就能揭晓。"
                     else "✨ 现在可以揭晓答案啦！",
                     color=Ink,fontSize=17.sp,lineHeight=25.sp)
+                if(waitSeconds>0) {
+                    androidx.compose.material3.LinearProgressIndicator(
+                        progress = { ((3L - waitSeconds).coerceIn(0L, 3L) / 3f) },
+                        modifier = Modifier.fillMaxWidth().height(5.dp),
+                        color = Sea,
+                        trackColor = Color(0xFFD5EADD)
+                    )
+                }
             }
         }
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,
@@ -69,6 +77,9 @@ internal fun TabletStudyBody(
                 },Modifier.fillMaxWidth(),Sea,enabled=waitSeconds==0L)
     }
 }
+
+internal fun challengeReadAllSpeech(q: KnowledgeQuestion, options: List<String>): String =
+    q.question + "。" + options.mapIndexed { idx, opt -> "选项${'A' + idx}，$opt" }.joinToString("。")
 
 @Composable
 internal fun TabletChallengeBody(
@@ -120,7 +131,10 @@ internal fun TabletChallengeBody(
         } else {
             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,
                 horizontalArrangement=Arrangement.SpaceBetween) {
-                KidLink("🔊 朗读题目",{narrator.say(q.question)},enabled=narrator.ready)
+                Row(verticalAlignment=Alignment.CenterVertically) {
+                    KidLink("🔊 读题目",{narrator.say(q.question)},enabled=narrator.ready)
+                    KidLink("🔊 读选项",{narrator.say(challengeReadAllSpeech(q,options))},enabled=narrator.ready)
+                }
                 KidLink(if(waitSeconds>0) "🔒 ${waitSeconds} 秒后可跳过"
                     else "💡 看答案",{
                     if(ExplanationGate.canReveal(startedAt,SystemClock.elapsedRealtime(),

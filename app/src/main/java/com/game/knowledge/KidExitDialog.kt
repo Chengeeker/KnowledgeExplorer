@@ -18,14 +18,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 
 /** Math Planet's illustrated modal language, without Material AlertDialog UI. */
 @Composable
 fun KidExitDialog(isExitApp: Boolean, onStay: () -> Unit, onConfirm: () -> Unit) {
     val compact = LocalConfiguration.current.screenHeightDp < 530
     val shape = RoundedCornerShape(29.dp)
-    Dialog(onDismissRequest = onStay) {
+    KnowledgeDialog(onDismissRequest = onStay) {
         Column(
             Modifier.fillMaxWidth().widthIn(max = 420.dp)
                 .heightIn(max = (LocalConfiguration.current.screenHeightDp - 35).coerceAtLeast(210).dp)

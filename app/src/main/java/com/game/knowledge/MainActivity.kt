@@ -3,271 +3,271 @@ package com.game.knowledge
 import android.app.Activity
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 class MainActivity : ComponentActivity() {
-    @Suppress("DEPRECATION")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = android.graphics.Color.rgb(216,247,233)
-        window.navigationBarColor = android.graphics.Color.rgb(255,249,240)
-        setContent { KnowledgeTheme { WorldApp() } }
+        val clear = android.graphics.Color.TRANSPARENT
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(clear, clear),
+            navigationBarStyle = SystemBarStyle.light(clear, clear)
+        )
+        setContent {
+            SoundEffectOnInteraction(enabled = false) {
+                KnowledgeTheme { PrivacyNotice { WorldApp() } }
+            }
+        }
     }
 }
 
-private const val HOME = "home"
-private const val SETTINGS = "settings"
-private const val STUDY = "study"
-private const val QUIZ = "quiz"
-private const val DUEL = "duel"
-private const val JOURNAL = "journal"
-private const val CANTONESE = "cantonese"
+private const val HOME = SCREEN_HOME
+private const val SETTINGS = SCREEN_SETTINGS
+private const val STUDY = SCREEN_STUDY
+private const val QUIZ = SCREEN_QUIZ
+private const val DUEL = SCREEN_DUEL
+private const val JOURNAL = SCREEN_JOURNAL
+private const val CANTONESE = SCREEN_CANTONESE
+private const val BOARD = SCREEN_BOARD
 
 @Composable
-private fun WorldApp() {
-    val context=LocalContext.current
-    val activity=context as? Activity
-    val prefs=remember {context.getSharedPreferences("knowledge_game",0)}
-    val narrator=remember { MandarinNarrator(context.applicationContext) }
-    val audio=remember { WorldAudio(context.applicationContext) }
-    val feedback=remember { KidFeedback(context.applicationContext,audio) }
-    val lifecycle=LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(lifecycle,narrator,audio) {
-        narrator.onSpeakingChanged = audio::setNarrating
-        val observer = LifecycleEventObserver { _,event ->
-            when(event) {
-                Lifecycle.Event.ON_START -> audio.setForeground(true)
-                Lifecycle.Event.ON_STOP -> {
-                    narrator.stop()
-                    audio.setForeground(false)
+private fun WorldApp(vm: KnowledgeViewModel = viewModel()) {
+    val context = LocalContext.current
+    val activity = context as? Activity
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+
+    DisposableEffect(lifecycle, vm, activity) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> vm.audio.setForeground(true)
+                Lifecycle.Event.ON_PAUSE, Lifecycle.Event.ON_STOP -> {
+                    vm.persistCheckpointOnPause()
+                    if (MusicContinuityPolicy.shouldPauseForLifecycle(activity?.isChangingConfigurations == true)) {
+                        vm.narrator.stop()
+                        vm.audio.setForeground(false)
+                    }
                 }
                 else -> Unit
             }
         }
         lifecycle.addObserver(observer)
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            vm.audio.setForeground(true)
+        }
         onDispose {
             lifecycle.removeObserver(observer)
-            narrator.onSpeakingChanged=null
-            narrator.close()
-            audio.close()
         }
     }
-    val journal = remember { LearningJournal(prefs) }
-    val loading by produceState<List<KnowledgeQuestion>?>(null) {
-        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { KnowledgeBank.load(context.applicationContext) }.getOrElse { emptyList() }
-        }
-    }
-    val bank = loading
+
+    val bank = vm.bank
     if (bank == null) {
         PaintedBackground {
-            Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center) {
-                PinyinText("正在打开知识库…",color=Ink,fontSize=20.sp)
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                PinyinText("正在打开知识库…", color = Ink, fontSize = 20.sp)
             }
         }
         return
     }
-    var screen by rememberSaveable {mutableStateOf(HOME)}
-    var filter by remember(bank) {
-        mutableStateOf(QuestionFilterChoices.restore(bank, QuestionFilter(
-            grade=prefs.getInt("grade",1),
-            domain=prefs.getString("domain","全部") ?: "全部",
-            topic=prefs.getString("topic","全部") ?: "全部",
-            includeExtension=prefs.getBoolean("includeExtension",false))))
-    }
-    var count by rememberSaveable {
-        mutableIntStateOf(prefs.getInt("count",10).takeIf { it in listOf(5,10,20,30) } ?: 10)
-    }
-    val available = remember(bank,filter) { KnowledgeBank.matching(bank,filter) }
-    val tablet=remember {
-        val c=context.resources.configuration
-        c.smallestScreenWidthDp>=600 ||
-            (c.screenLayout and android.content.res.Configuration.SCREENLAYOUT_SIZE_MASK)>=
-                android.content.res.Configuration.SCREENLAYOUT_SIZE_LARGE
-    }
-    var pcmVoice by rememberSaveable {mutableStateOf(prefs.getBoolean("pcmVoice",tablet))}
-    LaunchedEffect(pcmVoice) {narrator.setPcmEnabled(pcmVoice)}
-    var showPinyin by rememberSaveable {mutableStateOf(prefs.getBoolean("showPinyin",false))}
-    var autoRead by rememberSaveable {mutableStateOf(prefs.getBoolean("autoRead",true))}
-    var haptics by rememberSaveable {mutableStateOf(prefs.getBoolean("haptics",true))}
-    var musicEnabled by rememberSaveable {mutableStateOf(prefs.getBoolean("musicEnabled",true))}
-    var musicVolume by rememberSaveable {mutableIntStateOf(prefs.getInt("musicVolume",55))}
-    var soundEffects by rememberSaveable {mutableStateOf(prefs.getBoolean("soundEffects",true))}
-    var withAi by rememberSaveable {mutableStateOf(prefs.getBoolean("withAi",false))}
-    var duelMode by rememberSaveable {mutableStateOf(prefs.getString("duelMode","速度优先") ?: "速度优先")}
-    var aiLevel by rememberSaveable {mutableIntStateOf(prefs.getInt("aiLevel",0))}
-    var deck by remember {mutableStateOf<List<KnowledgeQuestion>>(emptyList())}
-    var remaining by remember { mutableStateOf<List<KnowledgeQuestion>>(emptyList()) }
-    var targeted by remember { mutableStateOf(false) }
-    var sessionNonce by rememberSaveable {mutableIntStateOf(0)}
-    var exitConfirm by remember {mutableStateOf(false)}
-    var noQuestions by remember {mutableStateOf(false)}
-    var roundCompleted by remember { mutableStateOf(false) }
-    feedback.enabled = haptics
-    LaunchedEffect(musicEnabled,musicVolume,soundEffects) {
-        audio.configure(musicEnabled,musicVolume,soundEffects)
-    }
+    val screen = vm.screen
+    val filter = vm.filter
+    val count = vm.count
+    val available = remember(bank, filter) { KnowledgeBank.matching(bank, filter) }
+    val deck = vm.deck
+    val remaining = vm.remaining
+    val targeted = vm.targeted
+    val sessionNonce = vm.sessionNonce
+    val roundCompleted = vm.roundCompleted
+    var exitConfirm by remember { mutableStateOf(false) }
 
-
-    fun save() {
-        prefs.edit().putInt("grade",filter.grade).putString("domain",filter.domain)
-            .putString("topic",filter.topic).remove("kind")
-            .putBoolean("includeExtension",filter.includeExtension).putInt("count",count)
-            .putBoolean("showPinyin",showPinyin)
-            .putBoolean("autoRead",autoRead).putBoolean("pcmVoice",pcmVoice)
-            .putBoolean("haptics",haptics)
-            .putBoolean("musicEnabled",musicEnabled).putInt("musicVolume",musicVolume)
-            .putBoolean("soundEffects",soundEffects)
-            .putBoolean("withAi",withAi).putString("duelMode",duelMode)
-            .putInt("aiLevel",aiLevel).apply()
-    }
-    fun launchDeck(next:String, selected:List<KnowledgeQuestion>, practice:Boolean=true) {
-        if(selected.isEmpty()) {noQuestions=true;return}
-        narrator.stop()
-        targeted=practice
-        remaining=if(practice && next==QUIZ) selected.drop(count) else emptyList()
-        deck=selected.take(count)
-        roundCompleted=false
-        sessionNonce++
-        screen=next
-    }
-    fun start(next:String) {
-        val ids=prefs.getString("recentQuestionIds","").orEmpty().split(',')
-            .filter { it.isNotBlank() }
-        val previous=KnowledgeBank.recentIds(ids,
-            if (prefs.getBoolean("recentNewestFirst",false)) 0 else minOf(available.size,count))
-        val selected=KnowledgeBank.round(bank,filter,count,avoidIds=previous)
-        if(selected.isEmpty()) {noQuestions=true;return}
-        prefs.edit().putBoolean("recentNewestFirst",true).putString("recentQuestionIds",
-            (selected.asReversed().map { it.id }+previous).distinct().take(120).joinToString(",")).apply()
-        launchDeck(next,selected,practice=false)
-    }
-    fun home() {narrator.stop();audio.setNarrating(false);screen=HOME}
-    LaunchedEffect(screen,deck) {
-        if(screen !in listOf(STUDY,QUIZ)) narrator.stop()
-        if(screen in listOf(STUDY,QUIZ,DUEL) && deck.isEmpty()) screen=HOME
+    fun home() = vm.navigate(HOME)
+    LaunchedEffect(screen, deck) {
+        if (screen !in listOf(STUDY, QUIZ)) vm.narrator.stop()
+        if (screen in listOf(STUDY, QUIZ, DUEL) && deck.isEmpty()) vm.navigate(HOME)
     }
     // Opening an exit confirmation is not yet navigation: do not vibrate here.
     // The confirmation button emits the one intended vibration on actual exit.
     // When a Dialog is visible, let that dialog handle Android's back gesture.
-    BackHandler(enabled=!exitConfirm && !noQuestions) {
+    BackHandler(enabled=!exitConfirm && !vm.noQuestions) {
         when(screen) {
             HOME -> exitConfirm=true
             STUDY,QUIZ,DUEL -> if(roundCompleted) home() else exitConfirm=true
-            else -> {save();home()}
+            SETTINGS -> vm.exitSettings()
+            else -> {vm.savePrefs();home()}
         }
     }
 
-    CompositionLocalProvider(LocalKidFeedback provides feedback, LocalJournal provides journal,
-        LocalShowPinyin provides showPinyin) {
+    CompositionLocalProvider(
+        LocalKidFeedback provides vm.feedback,
+        LocalJournal provides vm.journal,
+        LocalShowPinyin provides vm.showPinyin
+    ) {
         PaintedBackground {
-            when(screen) {
-                HOME -> HomeScreen(bank.size,prefs.getInt("played",0),
-                    scopeSummary = QuestionFilterChoices.summary(filter,count,available.size),
-                    onJournal={screen=JOURNAL},onStudy={start(STUDY)},
-                    onQuiz={start(QUIZ)},
-                    onDuel={start(DUEL)},
-                    onCantonese={narrator.stop();screen=CANTONESE},
-                    onSettings={screen=SETTINGS})
-                JOURNAL -> JournalScreen(available,QuestionFilterChoices.summary(filter,count,available.size),
-                    onBack={home()},onOpen={items,quiz->launchDeck(if(quiz) QUIZ else STUDY,items)})
-                SETTINGS -> KnowledgeSettings(
-                    all=bank,filter=filter,count=count,
-                    withAi=withAi,duelMode=duelMode,aiLevel=aiLevel,
-                    autoRead=autoRead,haptics=haptics,pcmVoice=pcmVoice,
-                    showPinyin=showPinyin,
-                    musicEnabled=musicEnabled,musicVolume=musicVolume,soundEffects=soundEffects,
-                    voiceReady=narrator.ready,voiceStatus=narrator.message,
-                    onFilter={filter=QuestionFilterChoices.restore(bank,it);save()},
-                    onCount={count=it;save()},
-                    onWithAi={withAi=it;save()},
-                    onDuelMode={duelMode=it;save()},
-                    onAiLevel={aiLevel=it;save()},
-                    onShowPinyin={showPinyin=it;save()},
-                    onAutoRead={autoRead=it;save()},
-                    onPcmVoice={pcmVoice=it;save()},
-                    onHaptics={haptics=it;feedback.enabled=it;save()},
-                    onMusicEnabled={musicEnabled=it;save()},
-                    onMusicVolume={musicVolume=it;save()},
-                    onSoundEffects={soundEffects=it;save()},
-                    onVoicePreview={narrator.say("你好！我是万象探险家，一起探索奇妙世界吧。")},
-                    onBack={save();home()}
+            when (screen) {
+                HOME -> {
+                    val todayCount = vm.dailyGoal.currentTodayCount()
+                    val streakDays = vm.dailyGoal.currentStreakDays()
+                    val dueCount = remember(available, todayCount) { vm.dueCount(available) }
+                    val rankLabel = remember(bank, todayCount) {
+                        val explored = bank.count { vm.journal.learned(it.id) }
+                        val mastered = bank.count { vm.journal.mastered(it.id) }
+                        ExplorerBadges.rankTitle(mastered, explored)
+                    }
+                    HomeScreen(
+                        bank.size, vm.prefs.getInt("played", 0),
+                        scopeSummary = QuestionFilterChoices.summary(filter, count, available.size),
+                        onJournal = { vm.navigate(JOURNAL) },
+                        onStudy = { vm.start(STUDY) },
+                        onQuiz = { vm.start(QUIZ) },
+                        onDuel = { vm.start(DUEL) },
+                        onCantonese = { vm.navigate(CANTONESE) },
+                        onSettings = { vm.openSettings() },
+                        resumeSummary = vm.pendingCheckpoint?.summary(),
+                        onResume = vm::resumeCheckpoint,
+                        onDiscardResume = vm::discardCheckpoint,
+                        onBoard = { vm.navigate(BOARD) },
+                        boardSubtitle = vm.boardSummary(),
+                        dueCount = dueCount,
+                        todayCount = todayCount,
+                        dailyGoal = vm.dailyGoal.state.dailyGoal,
+                        streakDays = streakDays,
+                        rankTitle = rankLabel
+                    )
+                }
+                JOURNAL -> JournalScreen(
+                    available, QuestionFilterChoices.summary(filter, count, available.size),
+                    fullBank = bank,
+                    onBack = { home() },
+                    onOpen = { items, quiz -> vm.launchDeck(if (quiz) QUIZ else STUDY, items) }
                 )
-                STUDY -> key(sessionNonce) {StudyScreen(deck,narrator,autoRead,
-                    onBack={exitConfirm=true},onAgain={start(STUDY)},onPractice={launchDeck(QUIZ,deck.shuffled())},onHome={home()},
-                    onCompleted={roundCompleted=true})}
-                QUIZ -> key(sessionNonce) {ChallengeScreen(deck,narrator,autoRead,
-                    onBack={exitConfirm=true},againLabel=when {
-                        remaining.isNotEmpty() -> "继续练习 · 还剩${remaining.size}题"
-                        targeted -> "返回我的探索"
-                        else -> "再挑战一轮"
-                    },
-                    onAgain={
-                        when {
-                            remaining.isNotEmpty() -> launchDeck(QUIZ,remaining)
-                            targeted -> { narrator.stop(); screen=JOURNAL }
-                            else -> start(QUIZ)
-                        }
-                    },
-                    onRetry={
-                        val pending=remaining
-                        launchDeck(QUIZ,it.shuffled())
-                        remaining=pending
-                    },onHome={home()},
-                    onCompleted={roundCompleted=true},
-                    onFinished={correct->
-                        prefs.edit().putInt("played",prefs.getInt("played",0)+1)
-                            .putInt("correct",prefs.getInt("correct",0)+correct).apply()
-                    })}
+                SETTINGS -> KnowledgeSettings(
+                    all = bank, filter = filter, count = count,
+                    withAi = vm.withAi, duelMode = vm.duelMode, aiLevel = vm.aiLevel,
+                    autoRead = vm.autoRead, haptics = vm.haptics, pcmVoice = vm.pcmVoice,
+                    showPinyin = vm.showPinyin,
+                    musicEnabled = vm.musicEnabled, musicVolume = vm.musicVolume, soundEffects = vm.soundEffects,
+                    voiceReady = vm.narrator.ready, voiceStatus = vm.narrator.message,
+                    onFilter = vm::updateFilter,
+                    onCount = vm::updateCount,
+                    onWithAi = vm::updateWithAi,
+                    onDuelMode = vm::updateDuelMode,
+                    onAiLevel = vm::updateAiLevel,
+                    onShowPinyin = vm::updateShowPinyin,
+                    onAutoRead = vm::updateAutoRead,
+                    onPcmVoice = vm::updatePcmVoice,
+                    onHaptics = vm::updateHaptics,
+                    onMusicEnabled = vm::updateMusicEnabled,
+                    onMusicVolume = vm::updateMusicVolume,
+                    onSoundEffects = vm::updateSoundEffects,
+                    onVoicePreview = { vm.narrator.say("你好！我是万象探险家，一起探索奇妙世界吧。") },
+                    onBack = { vm.exitSettings() }
+                )
+                STUDY -> key(sessionNonce) {
+                    StudyScreen(
+                        deck, vm.narrator, vm.autoRead,
+                        onBack = { exitConfirm = true },
+                        onAgain = { vm.start(STUDY) },
+                        onPractice = { vm.launchDeck(QUIZ, deck.shuffled()) },
+                        onHome = { home() },
+                        onCompleted = vm::markCompleted,
+                        startIndex = vm.initialIndex,
+                        startRevealed = vm.initialRevealed,
+                        onProgress = { idx, rev -> vm.updateActiveProgress(STUDY, idx, rev, 0, emptyList()) }
+                    )
+                }
+                QUIZ -> key(sessionNonce) {
+                    ChallengeScreen(
+                        deck, vm.narrator, vm.autoRead,
+                        onBack = { exitConfirm = true },
+                        againLabel = when {
+                            remaining.isNotEmpty() -> "继续练习 · 还剩${remaining.size}题"
+                            targeted -> "返回我的探索"
+                            else -> "再挑战一轮"
+                        },
+                        onAgain = {
+                            when {
+                                remaining.isNotEmpty() -> vm.launchDeck(QUIZ, remaining)
+                                targeted -> vm.navigate(JOURNAL)
+                                else -> vm.start(QUIZ)
+                            }
+                        },
+                        onRetry = vm::retryMistakes,
+                        onHome = { home() },
+                        onCompleted = vm::markCompleted,
+                        onFinished = vm::recordQuizFinished,
+                        startIndex = vm.initialIndex,
+                        startScore = vm.initialScore,
+                        startMistakes = vm.initialMistakes,
+                        onProgress = { idx, sc, mis -> vm.updateActiveProgress(QUIZ, idx, false, sc, mis) }
+                    )
+                }
                 CANTONESE -> CantonesePlayground(
-                    onBack={home()},onNarrating={audio.setNarrating(it)})
-                DUEL -> key(sessionNonce) {DuelScreen(deck,withAi,duelMode=="速度优先",aiLevel,
-                    onBack={exitConfirm=true},paused=exitConfirm,onAgain={start(DUEL)},onHome={home()},
-                    onCompleted={roundCompleted=true})}
+                    onBack = { home() },
+                    onNarrating = { vm.audio.setNarrating(it) }
+                )
+                BOARD -> ExplorerBoardScreen(
+                    questionPool = available.ifEmpty { bank },
+                    store = vm.boardStore,
+                    narrator = vm.narrator,
+                    onOpenSettings = { vm.openSettings() },
+                    onBack = { home() }
+                )
+                DUEL -> key(sessionNonce) {
+                    DuelScreen(
+                        deck, vm.withAi, vm.duelMode == "速度优先", vm.aiLevel,
+                        onBack = { exitConfirm = true },
+                        paused = exitConfirm,
+                        onAgain = { vm.start(DUEL) },
+                        onHome = { home() },
+                        onCompleted = vm::markCompleted
+                    )
+                }
             }
-            if(bank.isEmpty()) {
-                Column(Modifier.fillMaxSize().padding(24.dp),
-                    horizontalAlignment=Alignment.CenterHorizontally,
-                    verticalArrangement=Arrangement.Center) {
-                    PinyinText("题库读取失败",fontSize=24.sp)
+            if (bank.isEmpty()) {
+                Column(
+                    Modifier.fillMaxSize().padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    PinyinText("题库读取失败", fontSize = 24.sp)
                     PinyinText("请确认 questions.json 已打包进入应用。")
                 }
             }
         }
-        if(exitConfirm) {
-            KidExitDialog(isExitApp=screen==HOME,
-                onStay={exitConfirm=false},
-                onConfirm={
-                    exitConfirm=false
-                    // KidExitDialog's own KidPill already played the tap haptic.
-                    if(screen==HOME) activity?.finish() else home()
-                })
+        if (exitConfirm) {
+            KidExitDialog(
+                isExitApp = screen == HOME,
+                onStay = { exitConfirm = false },
+                onConfirm = {
+                    exitConfirm = false
+                    if (screen == HOME) activity?.finish() else home()
+                }
+            )
         }
-        if(noQuestions) {
-            Dialog(onDismissRequest={noQuestions=false}) {
-                StoryCard(Modifier.fillMaxWidth(),PaleMint) {
-                    PinyinText("📭 还没有匹配的题目",fontSize=22.sp,
-                        fontWeight=FontWeight.Black,color=Ink)
-                    PinyinText("当前年级、领域或主题的组合没有题目，可以回到设置里放宽范围。",
-                        color=Ink)
-                    LargeAction("⚙️ 前往设置",{
-                        noQuestions=false;screen=SETTINGS
-                    },Modifier.fillMaxWidth())
-                    KidPill("先留在首页",{noQuestions=false},Modifier.fillMaxWidth())
+        if (vm.noQuestions) {
+            KnowledgeDialog(onDismissRequest = { vm.noQuestions = false }) {
+                StoryCard(Modifier.fillMaxWidth(), PaleMint) {
+                    PinyinText("📭 还没有匹配的题目", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Ink)
+                    PinyinText("当前年级、领域或主题的组合没有题目，可以回到设置里放宽范围。", color = Ink)
+                    LargeAction("⚙️ 前往设置", {
+                        vm.noQuestions = false; vm.openSettings()
+                    }, Modifier.fillMaxWidth())
+                    KidPill("先留在首页", { vm.noQuestions = false }, Modifier.fillMaxWidth())
                 }
             }
         }
